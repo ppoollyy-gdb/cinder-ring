@@ -7449,7 +7449,16 @@ function travelBot(g,p,level){
 function travelBottle(g,p,danger,forecast){
   const index=p.trip.potions.findIndex(id=>{
     const bottle=travelGoods[id]
-    if(bottle.guard)return !p.kit.noBlock&&danger.lose>0&&danger.damage-(danger.direct||0)>danger.shield
+    if(bottle.guard){
+      if(p.kit.noBlock||!danger.lose||danger.damage-(danger.direct||0)<=danger.shield)return false
+      if(forecast&&(g.rules.format==='trio'||g.rules.format==='chaos')){
+        // The existing guard may already cover every attacker separately,
+        // leaving only poison. Avoid spending a bottle for no HP saved.
+        const n=p.guard+bottle.guard*(p.kit.round.doubleGuard?2:1)
+        return forecast(g,{...p,guard:n}).lose<danger.lose
+      }
+      return true
+    }
     return bottle.energy?p.hand.length>2:bottle.draw?p.hand.length<6&&p.energy>0:true
   })
   if(index!==-1||!p.trip.foul)return index
@@ -7552,7 +7561,231 @@ function suggestions(pack,p){
 }
 
 ;
+// core/ffa-ai
+
+
+
+
+
+
+// Use the same public position for target selection, card forecasts and
+// comparisons. In Echo, even a newly committed card belongs to a later wave.
+function meleeTable(g,me){
+  const hidden=g.rules.mode==='echo'
+  const players=g.players.map(t=>{
+    if(t.id===me.id)return me
+    const v=revealedFoe(g,t)
+    return {...v,hand:[],pile:[],bin:[],spent:[],deck:[],kit:kitView(v),
+      burden:0,passiveLoss:0,played:hidden?[]:v.played,moves:hidden?[]:v.moves}
+  })
+  return {...g,players,undo:players.map(()=>[])}
+}
+
+// Read-only resolution, including separate block budgets, unguardable loss,
+// damage caps, Osty, buffer and execution. The small custom pack uses the
+// game's simpler shared shield and two-stack poison decay.
+function meleeImpact(g,t,packets,penalty=0){
+  if(t.kit)return impact(g,t,packets,t.guard,penalty,packetDamage)
+  let left=t.guard,stacks=t.venom,loss=0
+  const hits=[],sources=new Set()
+  for(const [pos,m] of packets.entries()){
+    stacks=Math.min(24,stacks+(m.poison||0))
+    const value=packetDamage(t,m)
+    if(!value)continue
+    const blocked=Math.min(left,value)
+    hits.push(hitRecord(m,pos,value,blocked))
+    sources.add(m.from);left-=blocked;loss+=value-blocked
+  }
+  const limit=g.rules.cap?Math.ceil(t.max*g.rules.cap/100):Infinity
+  const lose=Math.min(t.hp,limit,loss+Math.max(0,penalty-left)+stacks)
+  return {hits,sources,lose,left:Math.max(0,left-penalty),stacks,poison:stacks,effects:[]}
+}
+
+function keepBlock(t,first){
+  if(first||t.kit?.powers.壁垒||t.kit?.round.holdGuard)return Infinity
+  return (t.trait==='retain'?5:0)+(t.relics.includes('tower')?8:0)
+}
+
+// Resolve only the *previous* wave in Echo. A target that can still put
+// up block might survive this turn. Do not treat a speculative save as a KO.
+function echoLanding(g,t,inbound,fatigue){
+  const first=g.round===1
+  let x=meleeImpact(g,t,inbound),uncertain=false
+  if(x.lose+fatigue>=t.hp&&t.energy>0&&!t.kit?.noBlock){
+    x=meleeImpact(g,{...t,guard:t.guard+5*Math.min(t.energy,3)},inbound)
+    uncertain=true
+  }
+  const hp=Math.max(0,t.hp-x.lose-fatigue)
+  const kit=t.kit&&{...t.kit,round:{},buffer:x.buffer,doom:x.doom,
+    osty:t.kit.osty-x.pet,wuppy:(t.kit.wuppy||0)-x.wuppy,
+    intangible:Math.max(0,t.kit.intangible-1),amplify:Math.max(x.amplify,t.kit.amplify-1,0)}
+  return {landing:{...t,hp,kit,lock:true,thorns:0,guard:uncertain?0:Math.min(x.left,keepBlock(t,first)),
+    venom:Math.max(0,x.stacks-(kit?1:2)),vulnerable:landingVulnerability(g,t)},uncertain}
+}
+
+function reflectedAt(t,x,id){
+  let n=x.sources.has(id)?t.thorns:0
+  for(const e of x.effects){
+    if(e.kind==='reflect'&&e.id===id||e.kind==='retaliate')n+=e.n
+  }
+  return n
+}
+
+// An assist is not a guaranteed point. Compare unblocked contributions of
+// living sources against the same health and damage budgets as the referee.
+function leadingSource(t,x,packets){
+  const damage=new Map()
+  const add=(id,n)=>{if(id!=null&&id!==t.id&&n>0)damage.set(id,(damage.get(id)||0)+n)}
+  for(const h of x.hits)add(h.id,h.value-h.blocked-(h.buffered||0)-(h.pet||0)-(h.wuppy||0)+(h.coated||0))
+  if(x.poison){
+    add(t.poisoner,t.venom)
+    for(const m of packets)add(m.from,m.poison)
+  }
+  if(x.capLimit)for(const [id,n] of damage)damage.set(id,Math.min(n,x.capLimit))
+  for(const m of packets){
+    if(m.direct&&!x.bufferedDirect)add(m.from,t.kit?.intangible?1:m.direct)
+    if(x.executed&&(m.doom||m.immediateDoom||m.execute&&t.hp<=m.execute))add(m.from,m.doom||t.hp)
+  }
+  let best=0,leader=null
+  for(const [id,total] of damage){
+    const n=Math.min(total,t.hp)
+    if(n>best){best=n;leader=id}
+    else if(n===best)leader=null
+  }
+  return leader
+}
+
+function meleePlan(g,p,foes,level,rng){
+  const {cards}=gamePack(g),mode=g.rules.mode,open=mode==='clash',echo=mode==='echo'
+  const first=echo&&g.round===1,carry=keepBlock(p,first)
+  const fatigue=hpLoss(g)
+  const scores=g.series?.scores,goal=g.rules.scoreGoal
+  const alive=g.players.filter(t=>t.hp)
+  const stats=open?turnStats(alive.filter(t=>t.id!==p.id)):[]
+  const incoming=g.players.map(t=>t.incoming.filter(m=>g.players[m.from]?.hp))
+  if(open)for(const actor of alive)if(actor.id!==p.id){
+    for(const m of actor.moves)incoming[m.to].push(turnAttack(g,m,stats))
+  }
+  const mine=incoming[p.id]
+  const retained=q=>Math.min(16,carry,q.left)
+  const penalty=q=>q.hand.reduce((n,id)=>n+(cards[id].burden||0),0)
+  const exposed=meleeImpact(g,p,mine,penalty(p))
+  const danger=p.hp-exposed.lose-fatigue
+  const risk=danger<=Math.max(6,p.max*.23)
+  // Estimate one plausible strike per still-open seat separately. Unspent
+  // energy is a reason to keep some protection, never a guaranteed attack.
+  const possible=[]
+  if(open)for(const t of foes){
+    if(t.lock||t.energy<=0)continue
+    const dmg=Math.max(0,6+t.power)*Math.min(2,t.energy)
+    const hits=mine.concat({from:t.id,to:p.id,attack:true,dmg,round:g.round})
+    const extra=meleeImpact(g,p,hits,penalty(p)).lose-exposed.lose
+    if(extra>0)possible.push({hits,extra})
+  }
+  const style=random(rng)
+  const caution=[.65+style*.72,.93+style*.13,1.04][level]
+  const seats=foes.map(t=>{
+    const queued=incoming[t.id]
+    const {landing,uncertain}=echo?echoLanding(g,t,queued,fatigue):{landing:t}
+    const packets=echo?[]:queued
+    const before=meleeImpact(g,landing,packets)
+    const over=landing.hp<=before.lose
+    const lead=scores?Math.max(0,scores[t.team]-scores[p.team]):0
+    const point=!!(lead&&scores[t.team]>=goal-1)
+    // One stable roll per seat and round, never a clockwise preference.
+    // Give leaders and publicly growing attackers a modest extra priority.
+    const variance=[.32,.16,.08][level]
+    const attention=(random(rng)*2-1)*variance
+    const strength=Math.max(0,t.power-(t.kit?.round.tempPower||0))
+    const threat=Math.min(.22,strength*.028+Math.max(0,t.dex)*.014)
+    // A seat that can still block isn't an automatic kill. Only discount
+    // a finishing bonus when that response could actually save the target.
+    const energy=echo||!open&&t.lock?g.rules.energy:t.lock?0:t.energy
+    const response=t.kit?.noBlock>(echo?1:0)?0:5*Math.min(2,energy)
+    const urgency=threat+Math.min(.13,.055*lead)+(point?.19:0)
+    const priority=1+attention+[.35,.77,1][level]*urgency
+    // Preserve the referee's packet order around our own seat. In Relay,
+    // packets already queued come first regardless of the attacker's seat.
+    const after=open?packets.findIndex((m,i)=>i>=t.incoming.length&&m.from>p.id):-1
+    return {t:landing,before,packets,after,over,priority,uncertain,response}
+  })
+  const reserve=(risk?1.62:1.03)*caution
+  function evaluatePlan(q){
+    let score=0,reflected=0
+    // Sap changes the attacker's already announced hits in Clash. In Echo
+    // attacks that have arrived were fixed at the previous commitment.
+    const sap=!echo&&q.moves.some(m=>m.sap)
+    const adjust=sap?turnStats([q]):null
+    let inbound=sap?mine.map(m=>turnAttack(g,m,adjust)):mine
+    if(open&&q.moves.some(m=>m.to===p.id))inbound=inbound.concat(q.moves.filter(m=>m.to===p.id))
+    const debt=penalty(q)
+    const self=meleeImpact(g,q,inbound,debt)
+    const freed=exposed.lose-self.lose
+    score+=freed*reserve+Math.min(0,q.hp-p.hp)*reserve+Math.max(0,q.hp-p.hp)*1.1
+    if(q.kit){
+      score+=(exposed.wuppy-self.wuppy)*.6
+      if(q.kit.counters.suddenDeath&&!p.kit.counters.suddenDeath)score-=Math.min(16,p.hp*.28)
+      score-=Math.max(0,q.kit.noBlock-Math.max(1,p.kit.noBlock))*4
+    }
+    score+=(retained(self)-retained(exposed))*(first?.76:.56)
+    // Repeated blocks or thorns only count on packets that trigger them.
+    score+=Math.min(q.thorns,12)*self.sources.size
+    for(const e of self.effects)if(e.kind==='reflect')score+=e.n*.8
+    if(possible.length&&(self.left>0||self.shield>exposed.shield||q.kit?.intangible||q.kit?.buffer)){
+      let saved=0
+      for(const {hits,extra} of possible){
+        const more=meleeImpact(g,q,hits,debt).lose-self.lose
+        saved+=Math.max(0,extra-more)
+      }
+      score+=Math.min(12,saved/foes.length)*caution*(risk?.95:.65)
+    }
+    for(const {t,before,packets,after,over,priority,uncertain,response} of seats){
+      const attacks=q.moves.filter(m=>m.to===t.id)
+      if(!attacks.length)continue
+      const added=stats[p.id]?attacks.map(m=>turnAttack(g,m,stats)):attacks
+      if(over&&!open)continue
+      // In simultaneous play the engine collects packets in seat order.
+      const wave=after>=0?packets.slice(0,after).concat(added,packets.slice(after)):packets.length?packets.concat(added):added
+      const x=meleeImpact(g,t,wave)
+      if(open)reflected+=reflectedAt(t,x,p.id)
+      if(over)continue
+      const net=x.lose-before.lose
+      const pet=(x.pet||0)+(x.wuppy||0)-(before.pet||0)-(before.wuppy||0)
+      const buffer=(before.buffer||0)-(x.buffer||0)
+      const poison=Math.max(0,x.stacks-before.stacks)
+      let value=net+pet*.58+buffer*2.6+Math.min(10,poison*.9)
+      const killed=x.lose>=t.hp
+      if(killed){
+        const winner=leadingSource(t,x,wave)
+        const claim=winner===p.id
+        const match=claim&&scores&&scores[p.team]>=goal-1
+        const givesWin=winner!=null&&!claim&&scores&&scores[g.players[winner].team]>=goal-1
+        const bonus=match?38:claim?17:winner==null?3:-2
+        const canSave=response&&meleeImpact(g,{...t,guard:t.guard+response},wave).lose<t.hp
+        const certainty=canSave?(echo?.35:.55):echo?.75:1
+        value+=bonus*certainty
+        if(givesWin&&foes.length>1)value-=[6,21,42][level]*certainty
+      }else{
+        value+=Math.min(t.hp-x.lose,Math.max(0,(x.doom||0)-(before.doom||0)))*.75
+        let debuff=0
+        for(const m of attacks)debuff+=Math.min(2,m.vulnerable||0)*4+Math.min(2,m.frail||0)*2+
+          (m.weak?4:0)+(m.strDown||0)*2+(m.stun||0)*4+(m.sap||0)*.65
+        value+=Math.min(11,debuff)
+      }
+      score+=value*priority*(uncertain?.35:1)
+    }
+    const hp=q.hp-self.lose-reflected-fatigue
+    score-=reflected*reserve
+    // A delayed strike from a fallen attacker is cancelled. A simultaneous
+    // trade still scores, but prefer a line that leaves us in the game.
+    return {score:score-(hp<=0?10000:0),after:self}
+  }
+  return {evaluatePlan,risk,exposed}
+}
+
+;
 // core/ai
+
 
 
 
@@ -7621,9 +7854,13 @@ function chooseDraft(g,p,rng,level) {
 // Value reusable resources at their expected contribution over the next
 // few actions. This keeps e.g. a summon competitive with an immediate hit
 // even if its companion attack is not in the current hand.
-function storedValue(k,urgent){
-  let value=k.osty*(urgent?1.7:1.15)+Math.min(4,k.stars)*1.75+Math.min(k.forge,30)*.52+
-    Math.min(4,k.stretch)*.7+k.plated*2.4+k.buffer*7+k.intangible*10+Math.min(15,k.aim)*.32+
+function storedValue(k,urgent,after){
+  // A defense that was just spent has already been valued through HP saved.
+  const pet=after?(k.osty-after.pet)*.85:k.osty*(urgent?1.7:1.15)
+  const buffer=after?.buffer??k.buffer
+  const intangible=Math.max(0,k.intangible-Number(!!after))
+  let value=pet+Math.min(4,k.stars)*1.75+Math.min(k.forge,30)*.52+
+    Math.min(4,k.stretch)*.7+k.plated*2.4+buffer*7+intangible*10+Math.min(15,k.aim)*.32+
     Math.min(2,k.arrows)*1.7+k.stuck.reduce((n,a)=>n+(3-a.left)*.45,0)+
     k.vigor*.38+k.slots*1.25+k.focus*1.6
   for(const orb of k.orbs){
@@ -7643,70 +7880,41 @@ function supportValue(m){
     (f.card?2:0)+(f.choir||0)*4+(f.plasma||0)*6+(f.search||0)*3+(f.forge||0)*.6
 }
 
-// Only revealed hits count. In particular, echo's new moves belong to
-// another round and a different shield, so never predict them here.
-function splitPressure(g,p,ctx){
-  const attacks=new Map()
-  for(const h of ctx.danger.hits){
-    attacks.set(h.id,(attacks.get(h.id)||0)+h.value)
-  }
-  const rivals=new Map()
-  if(g.rules.mode!=='echo'){
-    for(const t of ctx.foes){
-      const hits=new Map()
-      let poison=t.venom,loss=0
-      const count=m=>{
-        if(m.to!==t.id)return
-        hits.set(m.from,(hits.get(m.from)||0)+packetDamage(t,m))
-        poison+=m.poison||0
-        loss+=m.direct||0
-      }
-      t.incoming.forEach(count)
-      if(ctx.clash)for(const other of ctx.foes)other.moves.forEach(count)
-      let pending=poison
-      for(const [id,n] of hits)if(id!==p.id)pending+=Math.max(0,n-t.guard)
-      rivals.set(t.id,{pending,loss,own:hits.get(p.id)||0})
-    }
-  }
-  return {attacks:[...attacks.values()],stripped:ctx.danger.inbound.some(m=>m.strip),rivals}
-}
-
 // A bot reads only revealed threats and its own cards. The search stops at
 // unknown draws: no ordering information from either player's deck is scored.
 function evaluate(g,p,q,ctx,draws) {
   const {danger,foes,mates,clash,first,expert,potential}=ctx
-  let score=0
-  const expected=Math.max(0,danger.damage-(danger.direct||0)-(danger.shield-p.guard)+potential)
-  const limit=g.rules.cap?Math.ceil(q.max*g.rules.cap/100):Infinity
-  const before=Math.min(limit,expected+danger.poison)
-  const risk=q.hp<=before+hpLoss(g)+4
-  const guardValue=q.guard+(q.kit?passiveGuard(q)-passiveGuard(p):0)
-  let exposed=Math.max(0,expected-guardValue)
-  if(ctx.split?.stripped)exposed=expected
-  else if(ctx.split?.attacks.length>1){
-    // Each additional opponent grants another use of the shield. The
-    // remaining damage, including poison, still shares one round cap.
-    const shield=Math.max(0,danger.shield-p.guard+guardValue)
-    const unblocked=ctx.split.attacks.reduce((s,n)=>s+Math.max(0,n-shield),0)
-    const spent=ctx.split.attacks.reduce((s,n)=>s+Math.min(n,shield),0)
-    exposed=unblocked+Math.max(0,danger.penalty+potential-Math.max(0,shield-spent))
+  let score=0,risk,after
+  if(ctx.melee){
+    const result=ctx.melee.evaluatePlan(q)
+    score=result.score
+    risk=ctx.melee.risk
+    after=result.after
+  }else{
+    const expected=Math.max(0,danger.damage-(danger.direct||0)-(danger.shield-p.guard)+potential)
+    const limit=g.rules.cap?Math.ceil(q.max*g.rules.cap/100):Infinity
+    const before=Math.min(limit,expected+danger.poison)
+    risk=q.hp<=before+hpLoss(g)+4
+    const guardValue=q.guard+(q.kit?passiveGuard(q)-passiveGuard(p):0)
+    const covered=before-Math.min(limit,Math.max(0,expected-guardValue)+danger.poison)
+    score+=covered*(risk?2:1.02)
+    const retain=first?16:((q.trait==='retain'?5:0)+(q.relics.includes('tower')?8:0))
+    score+=Math.min(retain,Math.max(0,q.guard-expected))*(first?.64:.54)
+    score+=Math.min(q.thorns,12)*(expected?1:.28)
+    score+=(q.hp-p.hp)*(risk?1.5:.9)
+    if(expert&&risk&&q.hp>Math.min(limit,Math.max(0,expected-q.guard-(q.kit?.osty||0))+danger.poison)+hpLoss(g))score+=15
   }
-  const covered=before-Math.min(limit,exposed+danger.poison)
-  score+=covered*(risk?2:1.02)
-  const retain=first?16:((q.trait==='retain'?5:0)+(q.relics.includes('tower')?8:0))
-  score+=Math.min(retain,Math.max(0,q.guard-expected))*(first?.64:.54)
-  score+=Math.min(q.thorns,12)*(expected?1:.28)
-  score+=(q.hp-p.hp)*(risk?1.5:.9)+(q.power-p.power)*5
+  score+=(q.power-p.power)*5
   score+=(q.dex-p.dex)*4+(p.vulnerable&&!q.vulnerable?5:0)+(p.frail&&!q.frail?3:0)
   score+=(q.charge-p.charge)*1.1+(q.soul-p.soul)*.95
   score+=(q.next-p.next)*5+(p.venom-q.venom)*1.4+(p.weak&&!q.weak?4:0)
   score+=draws*(q.energy>0?2.2:1.1)
   if(q.relics.includes('bell')&&q.energy)score+=3
   if(q.kit){
-    score+=storedValue(q.kit,risk)-storedValue(p.kit,risk)
+    score+=storedValue(q.kit,risk,after)-storedValue(p.kit,risk,ctx.melee?.exposed)
     score-=((q.kit.round.tempPower||0)-(p.kit.round.tempPower||0))*4.65
     score-=((q.kit.round.tempDex||0)-(p.kit.round.tempDex||0))*3.75
-    score+=(q.kit.round.barrier||0)*Math.min(3,danger.inbound.length)
+    if(!ctx.melee)score+=(q.kit.round.barrier||0)*Math.min(3,danger.inbound.length)
     for(let j=p.played.length;j<q.played.length;j++){
       const c=ctx.cards[q.played[j].key]
       if(c.ability&&c.aura)score+=risk?1:Math.min(10,3+c.cost*2)
@@ -7714,10 +7922,9 @@ function evaluate(g,p,q,ctx,draws) {
       if(c.search||c.randomFree||c.playX)score+=4
     }
     for(const m of q.moves)score+=supportValue(m)
-    if(risk&&q.kit.intangible)score+=15
+    if(!ctx.melee&&risk&&q.kit.intangible)score+=15
   }
-  const dangerLeft=ctx.split?exposed:expected-q.guard
-  if(expert&&risk&&q.hp>Math.min(limit,Math.max(0,dangerLeft-(q.kit?.osty||0))+danger.poison)+hpLoss(g))score+=15
+  if(ctx.melee)return score
   for(const t of foes){
     let dmg=0,venom=0,weak=false,breaks=0,doom=0,direct=0
     for(const m of q.moves)if(m.to===t.id){
@@ -7739,27 +7946,19 @@ function evaluate(g,p,q,ctx,draws) {
     const poison=t.incoming.reduce((n,m)=>n+(m.poison||0),t.venom)
     const defense=t.lock?0:Math.min(t.energy,2)*(expert?6:4)
     const guard=delayed?8:t.guard+defense
-    const rival=ctx.split?.rivals.get(t.id)
-    const pending=rival?rival.pending:(delayed?Math.max(0,queued-t.guard-defense):queued)+poison
+    const pending=(delayed?Math.max(0,queued-t.guard-defense):queued)+poison
     const maximum=g.rules.cap?Math.ceil(t.max*g.rules.cap/100):Infinity
-    const remaining=t.hp-(t.kit?.doom||0)-doom-direct-Math.min(pending,maximum)-(rival?.loss||0)
-    // A rival uses up the damage cap but does not break the target's
-    // guard against us. Poison and debuffs can bypass that guard.
-    if(rival)dmg=Math.max(0,dmg+rival.own-t.guard)
-    const room=rival?maximum-pending:maximum
-    const kill=rival?Math.max(0,Math.min(room,remaining+defense)):
-      Math.max(0,Math.min(room,remaining)+guard-incoming-allyPoison)
+    const remaining=t.hp-(t.kit?.doom||0)-doom-direct-Math.min(pending,maximum)
+    const kill=Math.max(0,Math.min(maximum,remaining)+guard-incoming-allyPoison)
     if(remaining<=0&&(doom||direct))score+=12
-    if(remaining<=0||allyPoison>=remaining||!kill&&!rival)continue
-    const focus=(g.rules.format==='chaos'||g.rules.format==='trio')?
-      .15*(t.hp/t.max)+.06*((t.id-p.id+g.players.length)%g.players.length===1):
-      .12*(1-t.hp/t.max)
+    if(remaining<=0||allyPoison>=remaining||!kill)continue
+    const focus=.12*(1-t.hp/t.max)
     const marked=g.focus?.[p.team]===t.id
     score+=Math.min(11,breaks)
     score+=Math.min(kill,dmg+venom)*(1+focus+(marked?.55:0))+(weak?4:0)
     score+=Math.min(venom*1.2,12)
     if(expert&&clash&&dmg>0)score-=t.thorns*.85
-    if(kill&&(dmg+venom>=kill||venom+allyPoison>=remaining)&&room>=remaining)score+=clash?14:4
+    if(kill&&(dmg+venom>=kill||venom+allyPoison>=remaining)&&maximum>=remaining)score+=clash?14:4
   }
   for(const mate of mates){
     // Allies also keep their hands private, including passive hand damage.
@@ -7807,7 +8006,8 @@ function botEnd(g,p,level=p.level){
 function botAction(g,id,override) {
   const {cards}=gamePack(g)
   const p=g.players[id], level=override??p.level
-  const rng={seed:(g.seed+Math.imul(p.rev+1,491)+Math.imul(id+1,314159)+g.round*121)>>>0}
+  const base=(g.seed+Math.imul(id+1,314159)+g.round*121)>>>0
+  const rng={seed:(base+Math.imul(p.rev+1,491))>>>0}
   if(g.phase==='break')return {type:'end'}
   if(g.phase==='journey')return travelBot(g,p,level)
   if(g.phase!=='play')return chooseDraft(g,p,rng,level)
@@ -7817,24 +8017,32 @@ function botAction(g,id,override) {
     const index=p.hand.reduce((best,k,i)=>weight(cards[k])<weight(cards[p.hand[best]])?i:best,0)
     return {type:'discard',index}
   }
-  if(p.trip?.potions.length||p.trip?.foul){
-    const index=travelBottle(g,p,preview(g,p),preview)
+  const melee=g.rules.format==='trio'||g.rules.format==='chaos'
+  if(melee)g=meleeTable(g,p)
+  const thirsty=p.trip?.potions.length||p.trip?.foul
+  const danger=(!melee||thirsty)?preview(g,p):undefined
+  if(thirsty){
+    const index=travelBottle(g,p,danger,preview)
     if(index!==-1)return {type:'drink',index}
   }
   const open=g.rules.mode==='clash'
   const ctx={cards,expert:level===2,clash:open,first:g.round===1&&g.rules.mode==='echo',
-    danger:preview(g,p),foes:enemies(g,p).map(t=>open?t:g.undo[t.id][0]||t),mates:allies(g,p)}
-  ctx.potential=open?ctx.foes.reduce((n,t)=>n+(t.lock?0:t.energy*5.4/enemies(g,t).length),0):0
-  if(g.rules.focusGuard&&p.kit&&['trio','chaos'].includes(g.rules.format))ctx.split=splitPressure(g,p,ctx)
+    danger,foes:enemies(g,p).map(t=>open?t:g.undo[t.id][0]||t),mates:allies(g,p)}
+  if(melee){
+    // Unchanged targets retain their tie-break for the entire round. A
+    // second identical card should not by itself make the bot change seats.
+    rng.seed=(base+491+Math.imul((g.series?.bout||1)-1,65537))>>>0
+    ctx.melee=meleePlan(g,p,ctx.foes,level,rng)
+  }else ctx.potential=open?ctx.foes.reduce((n,t)=>n+(t.lock?0:t.energy*5.4/enemies(g,t).length),0):0
   const end=botEnd(g,p,level)
-  if(level===0&&random(rng)<.68){
+  if(!melee&&level===0&&random(rng)<.68){
     const options=candidates(g,p)
     if(p.played.length>=2&&random(rng)<.24)return end
     return options[Math.floor(random(rng)*options.length)]||end
   }
   let best={score:evaluate(g,p,p,ctx,0),action:end}
   let beam=[{p,draws:0}]
-  const depth=Math.min([1,3,6][level],p.hand.length)
+  const depth=Math.min([ctx.melee?.risk?2:1,3,6][level],p.hand.length)
   for(let i=0;i<depth&&beam.length;i++){
     const layer=[]
     for(const branch of beam){
@@ -7843,7 +8051,7 @@ function botAction(g,id,override) {
         const target=ctx.foes.find(t=>t.id===action.to)||g.players[action.to]
         const q=afterCard(g,from,action.index,target,true)
         const draws=branch.draws+(cards[from.hand[action.index]].draw||0)
-        const score=evaluate(g,p,q,ctx,draws)+random(rng)*(level===2?.09:4)
+        const score=evaluate(g,p,q,ctx,draws)+(melee?0:random(rng)*(level===2?.09:4))
         const item={p:q,action:branch.action||action,score,draws}
         // Save good zero-cost openers, even if they need a follow-up card.
         item.rank=score+q.energy*5.8
