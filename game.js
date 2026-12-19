@@ -5224,9 +5224,13 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
     if(m.doom)result.doom+=m.doom
     if(m.direct)result.direct+=k.intangible?1:m.direct
     if(m.poison)poisonRate=Math.max(poisonRate,m.catalyst||0,catalyst(m.from))
-    // Each burst detonates the poison already applied at this point. Later
-    // poison does not retroactively increase it or carry a burst multiplier.
-    if(m.burst)burstDamage+=Math.min(24,result.stacks)
+    // An immediate tick spends one stack before the next packet. The
+    // ordinary end-of-round tick spends its own stack in receiveImpact.
+    if(m.burst){
+      const tick=Math.min(24,result.stacks)
+      burstDamage+=tick
+      result.stacks=Math.max(0,tick-1)
+    }
     if(m.execute&&p.hp<=m.execute)execute=true
     if(m.immediateDoom&&result.doom>=p.hp)execute=true
     result.power+=(m.giftStrength||0)-(m.strDown||0)
