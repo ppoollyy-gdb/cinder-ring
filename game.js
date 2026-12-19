@@ -8843,7 +8843,8 @@ function createWebRoom(Peer){
   let rooms,code,owner,tick,peer,channel,opening,cancelOpen,retry,cancelLocal,drained
   let closed=false,serial=0,lostSince=0
   const clients=new Set(),waiting=new Map()
-  const lost=()=>webRoomError('与房主的连接中断，请稍后重试')
+  const transient=message=>Object.assign(webRoomError(message),{transient:true})
+  const lost=()=>transient('与房主的连接中断，请稍后重试')
   const expired=()=>webRoomError('房间已失效')
   const abort=()=>new DOMException('已取消','AbortError')
 
@@ -8942,13 +8943,13 @@ function createWebRoom(Peer){
 
   // A signaling outage need not interrupt an established WebRTC game. The
   // host restores its public ID so new joins and guest reloads can find it.
-  function dial(signal){
+  function dial(signal,timeout=15000){
     return new Promise((resolve,reject)=>{
       const host=!!rooms
       const guestId=()=>webRoomPrefix+'guest-'+Array.from(crypto.getRandomValues(new Uint32Array(4)),n=>n.toString(36)).join('-')
       const p=peer=new Peer(host?webRoomPrefix+code:guestId(),{debug:0})
-      const network=()=>webRoomError('联机服务暂时无法连接，请切换网络再试')
-      const timer=setTimeout(()=>disconnect(channel?webRoomError('直连超时，请换个网络或使用外网邀请'):network()),15000)
+      const network=()=>transient('联机服务暂时无法连接，请切换网络再试')
+      const timer=setTimeout(()=>disconnect(channel?transient('直连超时，请换个网络或使用外网邀请'):network()),timeout)
       const cancel=()=>disconnect(abort())
       signal?.addEventListener('abort',cancel,{once:true})
       function finish(error){
@@ -8988,6 +8989,15 @@ function createWebRoom(Peer){
         }catch{disconnect(network())}
       })
     })
+  }
+  // Retry only the initial WebRTC handshake. No seat request or game action
+  // has been sent yet, so a delayed offer cannot claim a second seat.
+  async function openGuest(signal){
+    try{await dial(signal,6000)}
+    catch(error){
+      if(closed||signal?.aborted||!error.transient)throw error
+      await dial(signal,10000)
+    }
   }
   function remote(body,signal){
     return new Promise((resolve,reject)=>{
@@ -9051,7 +9061,7 @@ function createWebRoom(Peer){
     }
     try{
       if(!channel?.open){
-        opening??=dial(signal).finally(()=>{opening=null})
+        opening??=openGuest(signal).finally(()=>{opening=null})
         await opening
       }
       if(signal?.aborted)throw abort()
