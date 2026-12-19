@@ -9416,13 +9416,17 @@ function notifyDisconnect(msg){
   if(!reconnect)toast(msg,4000)
   reconnect=true
   document.body.classList.add('reconnecting')
-  if(!document.querySelector('#disconnect')){
-    const b=document.createElement('button')
-    b.textContent='正在重连 · 返回主菜单'
+  showDisconnect('正在重连 · 返回主菜单')
+}
+function showDisconnect(label){
+  let b=document.querySelector('#disconnect')
+  if(!b){
+    b=document.createElement('button')
     b.id='disconnect'
     b.addEventListener('click',detach)
     document.body.append(b)
   }
+  b.textContent=label
 }
 function setConnected(){
   reconnect=false
@@ -10248,6 +10252,9 @@ const invitationCode=(params.get('room')||'').toUpperCase()
 const auth=entry?.auth||((server||onPages)&&load('room'))
 if(auth?.token&&(entry||!invitationCode||auth.code===invitationCode)){
   app.innerHTML='<div class="loading">正在同步房间…</div>'
+  // An old guest tab may outlive the host. Let players go straight to solo
+  // even before the first signaling timeout.
+  if(onPages)showDisconnect('取消重连 · 返回主菜单')
   connect(auth)
 }
 else if((server||onPages)&&/^[A-Z0-9]{6}$/.test(invitationCode)){joinCode=invitationCode;show('join')}
