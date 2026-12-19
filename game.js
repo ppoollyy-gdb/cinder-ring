@@ -3037,17 +3037,22 @@ function beginSeries(g){
 function scoringFrame(g,frame){
   if(g.series)frame.bout=g.series.bout
   const alive=g.players.filter(p=>p.hp>0)
+  const melee=['trio','chaos'].includes(g.rules.format)
+  const startHp=g.players.map(p=>p.hp)
   const previous=alive.map(p=>({id:p.id,owner:p.poisoner,stacks:p.venom}))
   const pressure=new Map()
-  function credit(source,target,n){
+  function credit(source,target,n,capped=false){
     if(!source||!target||source.team===target.team||!(n>0))return
     let ledger=pressure.get(target.id)
     if(!ledger)pressure.set(target.id,ledger=new Map())
-    ledger.set(source.id,(ledger.get(source.id)||0)+n)
+    const amounts=ledger.get(source.id)||{regular:0,other:0}
+    if(capped)amounts.regular+=n
+    else amounts.other+=n
+    ledger.set(source.id,amounts)
   }
   function record(target,e){
     for(const hit of e.hits){
-      credit(g.players[hit.id],target,hit.value-hit.blocked-(hit.pet||0)-(hit.wuppy||0)-(hit.buffered||0))
+      credit(g.players[hit.id],target,hit.value-hit.blocked-(hit.pet||0)-(hit.wuppy||0)-(hit.buffered||0),true)
     }
     const otherBuffer=(e.buffered||0)-(e.bufferedDirect||0)-e.hits.reduce((n,h)=>n+(h.buffered||0),0)
     if(e.poison){
@@ -3063,7 +3068,7 @@ function scoringFrame(g,frame){
       for(const h of e.hits)if(h.coated)sources[h.id]+=h.coated
       const total=sources.reduce((a,b)=>a+b,0)
       const damage=Math.max(0,e.poison-otherBuffer)
-      if(total)for(const p of g.players)credit(p,target,damage*sources[p.id]/total)
+      if(total)for(const p of g.players)credit(p,target,damage*sources[p.id]/total,true)
       ledger[target.id]=sources
     }
     for(const m of target.incoming){
@@ -3078,17 +3083,29 @@ function scoringFrame(g,frame){
     const kos=[],rewards=[]
     for(const victim of alive){
       if(victim.hp>0)continue
-      // In duels and team games a fall (including fatigue) benefits the
-      // opposite side. A free-for-all needs a unique contributor.
-      const best=[...(pressure.get(victim.id)||[])].sort((a,b)=>b[1]-a[1])
-      const killer=best.length&&(!best[1]||best[0][1]-best[1][1]>1e-8)?g.players[best[0][0]]:null
+      // Compare each source against the same pre-settlement HP budget.
+      // Spending that budget in packet order would favor the first seat.
+      const event=frame.events.find(e=>e.id===victim.id)
+      const limit=melee&&event?.capLimit||Infinity
+      const hp=melee?startHp[victim.id]:Infinity
+      const best=[...(pressure.get(victim.id)||[])].map(([id,{regular,other}])=>
+        [id,Math.min(hp,Math.min(limit,regular)+other)]).sort((a,b)=>b[1]-a[1]||a[0]-b[0])
+      const leaders=best.filter(([,n])=>best[0][1]-n<=1e-8)
+      const standing=leaders.filter(([id])=>g.players[id].hp>0)
+      const tieBreak=melee&&leaders.length>1&&standing.length===1
+      const winner=tieBreak?standing[0]:leaders.length===1?leaders[0]:null
+      const killer=winner&&!(melee&&event?.fatigue)?g.players[winner[0]]:null
+      if(melee&&(scores||killer)){
+        const details=frame.koDetails??={}
+        details[victim.id]={best,reason:event?.fatigue?'fatigue':tieBreak?'standing':leaders.length>1?'tie':''}
+      }
       if(scores){
         const team=scores.length===2?1-victim.team:killer?.team??null
         if(team!=null)scores[team]++
         kos.push({victim:victim.id,team})
       }
       // Fatigue resolves after attacks. It can score a point, but has no killer.
-      if(!killer||frame.events.some(e=>e.id===victim.id&&e.fatigue))continue
+      if(!killer||event?.fatigue)continue
       const wallet=killer.kit||killer
       const gold=25
       wallet.gold=(wallet.gold||0)+gold
@@ -3105,6 +3122,12 @@ function scoringFrame(g,frame){
     }
     if(rewards.length)frame.killRewards=rewards
     if(kos.length){
+      // This point is independent of the knockouts and grants no loot.
+      const remaining=alive.filter(p=>p.hp>0)
+      if(melee&&alive.length>1&&remaining.length===1){
+        frame.survivor=remaining[0].id
+        scores[remaining[0].team]++
+      }
       frame.kos=kos
       frame.scores=scores.slice()
     }
@@ -3137,7 +3160,7 @@ function endBout(g){
   if(g.catalog?.handbook)for(const p of g.players)ageGuilty(p)
   const s=g.series,top=Math.max(...s.scores)
   // Repeated scoreless stalemates must also terminate in unattended play.
-  const blank=!g.history.some(f=>f.bout===s.bout&&f.kos?.some(k=>k.team!=null))
+  const blank=!g.history.some(f=>f.bout===s.bout&&(f.survivor!=null||f.kos?.some(k=>k.team!=null)))
   g.scoreless=blank?(g.scoreless||0)+1:0
   g.active=null;g.epoch++
   if(top>=g.rules.scoreGoal||g.scoreless>=3){
@@ -6517,7 +6540,7 @@ function matchSettings(r){
   <div class="pace-picker" role="group" aria-label="胜负规则">
     <h4>胜负规则</h4>
     ${pills('scoreGoal',ruleValues.scoreGoal.map(n=>[n,scoreLabel(n)]),r.scoreGoal??0)}
-    ${r.scoreGoal?'<p>'+scoreText+'</p>':''}
+    ${r.scoreGoal?'<p>'+(['trio','chaos'].includes(r.format)?'每次击倒 +1 分，最后独自存活再得 1 分。小局结束后回满生命，保留构筑。':scoreText)+'</p>':''}
   </div>`
 }
 function starterSummary(i,r={}){
@@ -6724,7 +6747,9 @@ function guide(web=false){
     <p>图鉴包含每个分类。战斗中可右键或长按卡牌查阅原始效果、升级版与对战调整。任务、诅咒、状态、衍生牌不直接加入构筑。仅多人牌需要有队友。详细设置可给所有人加入相同的随机诅咒。</p>`:''}
     <h3>胜负规则</h3>
     <p>单局模式由最后存活的一方获胜。计分局先拿到 3 分或 5 分的一方获胜。${scoreText}</p>
-    <p><b>击杀奖励</b>　击杀者获得 25 金币，存活时回复生命上限的 10%（向上取整）。按本次结算的有效伤害判定，最高并列或疲劳致死不发奖。</p>
+    <p><b>混战计分</b>　每小局最后独自存活再得 1 分。全员同时倒下没有生存分。疲劳致死不算混战击倒。</p>
+    <p><b>击倒归属</b>　比较本次结算各自的有效伤害，不看提交顺序。混战中每人最多计到目标剩余生命，攻击与毒伤合计还受承伤上限限制。最高并列时，若其中仅一人存活，击倒归他，否则无人得分。</p>
+    <p><b>击杀奖励</b>　击杀者获得 25 金币，存活时回复生命上限的 10%（向上取整）。无归属、疲劳致死或仅获生存分时不发奖。</p>
     <h3>对战节奏</h3>
     <p>经典使用原生命，延长战局将全员生命调至 160%。防爆发将全员生命调至 130%，承伤上限设为 25%。也可以在详细设置中分别调整。${capExplanation}</p>
     ${activePack.handbook?'<p><b>防集火</b>　混战沿用防爆发的生命和承伤上限。两个人各打 8 点，你的 5 格挡对两人各挡 5 点，共掉 6 血。同一个人连击只扣同一份格挡。</p><p><b>留牌</b>　点「留牌」再点一张高亮手牌。留到下轮会少抽 1 张，不耗能，可取消。虚无、状态、诅咒、任务和自带保留的牌不能选。防集火默认开启，其他模式可在详细设置打开。</p>':''}
@@ -8713,12 +8738,18 @@ function killRewardNotice(before,g){
   return (mine.length===1?'击杀':'击杀 '+mine.length+' 人')+'！'+killRewardText(sum(mine,'gold'),sum(mine,'heal'))
 }
 function knockoutLines(f,names,teams){
-  return (f.kos||f.killRewards||[]).map(({victim,team})=>{
+  const lines=(f.kos||f.killRewards||[]).map(({victim,team})=>{
     const reward=f.killRewards?.find(r=>r.victim===victim)
     const score=!f.scores?'':team==null?'无人得分':teamName(team,names,teams,f.scores)+' +1 分'
     const bonus=reward?(score?'<br>':'')+esc(names[reward.id])+' '+killRewardText(reward.gold,reward.heal):''
-    return `<p class="knockout"><small>第 ${f.round} 轮</small><span>${esc(names[victim])} 倒下</span><b>${score}${bonus}</b></p>`
+    const detail=f.koDetails?.[victim]
+    const reason={standing:'同额，存活者优先',tie:'贡献并列',fatigue:'疲劳致死'}[detail?.reason]
+    const amounts=detail?.best.length>1?'贡献　'+detail.best.map(([id,n])=>esc(names[id])+' '+Number(n.toFixed(2))).join(' · '):''
+    const note=[amounts,reason].filter(Boolean).join('　')
+    return `<p class="knockout"><small>第 ${f.round} 轮</small><span>${esc(names[victim])} 倒下</span><b>${score}${bonus}</b>${note?'<small style="grid-column:1/-1">'+note+'</small>':''}</p>`
   }).join('')
+  if(f.survivor==null)return lines
+  return lines+`<p class="knockout"><small>第 ${f.round} 轮</small><span>最后存活</span><b>${esc(names[f.survivor])} +1 分</b></p>`
 }
 function scoreReport(f,names,teams){
   if(!f.scores?.length)return knockoutLines(f,names,teams)
