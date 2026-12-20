@@ -5470,7 +5470,21 @@ function isActive(g,p) {
 }
 function botStandingBy(g,p){
   return g.phase==='play'&&g.active===null&&p.bot&&isActive(g,p)&&
-    p.rev!=null&&g.waitingBots?.[p.id]===p.rev
+    p.rev!=null&&g.waitingBots?.[p.id]===p.rev&&
+    (!g.duoWait?.[p.id]||g.duoWait[p.id].signal===duoSignal(g,p))
+}
+// Revisit held cards only after a visible change. Hidden enemy plays in Echo
+// cannot wake a partner and an idle room does not poll the search every tick.
+function duoSignal(g,p){
+  if(!p.hand.length)return ''
+  const mate=allies(g,p)[0]
+  const signal=[mate?.rev,mate?.lock,g.focus?.[p.team]]
+  if(g.rules.mode==='clash')for(const t of enemies(g,p))signal.push(t.played.length,t.guard,t.moves.length,t.lock)
+  return signal.join('/')
+}
+function waitingForLead(g,p){
+  const wait=g.duoWait?.[p.id]
+  return !!wait?.lead&&isActive(g,p)&&wait.rev===p.rev&&wait.signal===duoSignal(g,p)
 }
 function targets(g,p,card) {
   const special=actualTargets(g,p,card)
@@ -5632,6 +5646,7 @@ function start(g){
 function beginRound(g){
   g.round++;g.phase='play';g.epoch++
   delete g.waitingBots
+  delete g.duoWait
   // Rotate the initiative in a free-for-all while three or more remain.
   // In a duel keep strict alternation so nobody gets two turns in a row.
   if(g.round>1&&g.catalog?.handbook&&g.rules.mode==='relay'&&
@@ -5796,7 +5811,7 @@ function cancelFallen(g){
     }
   }
 }
-function preview(g,p) {
+function preview(g,p,detailed=false) {
   const stats=p.kit?turnStats(g.players):[]
   const queues=g.players.map(q=>({incoming:livePackets(g,q.incoming)})),intercepts=[],next=[]
   for(const q of g.players){
@@ -5819,6 +5834,7 @@ function preview(g,p) {
   const shield=inbound.reduce((s,m)=>s+(m.applied?0:m.aid||0),p.guard+turnBlock(p,stats))
   if(p.kit){
     const a=impact(g,p,inbound,shield,penalty,packetDamage)
+    if(detailed===true)return {...a,inbound,next}
     return {inbound,next,damage:a.damage+a.direct+penalty,poison:a.poison,shield:a.shield,hits:a.hits,blocked:a.blocked,
       capLimit:a.capLimit,capSaved:a.capSaved,extraBlocked:a.extraBlocked,buffered:a.buffered,bufferedDirect:a.bufferedDirect,
       lose:a.lose,penalty,pet:a.pet,wuppy:a.wuppy,direct:a.direct,doom:a.doom,executed:a.executed,execution:a.execution}
@@ -6372,6 +6388,7 @@ function viewOf(g,viewer){
       delete out.rev
       if(p.team===team&&p.bot&&g.phase==='play'&&p.hp){
         out.standby=botStandingBy(g,p)
+        if(waitingForLead(g,p))out.waitingForLead=true
         out.handCount=hand.length
       }
       delete out.visit
@@ -6820,7 +6837,7 @@ function guide(web=false){
     <p>轮流应战中，其他玩家开局获得补偿格挡，数值见开局规则。${activePack.handbook?'三人和四人混战时，每轮把先手交给下一位存活的玩家，剩两人后按固定次序交替。':''}隔轮回响中，首轮格挡可留到第二轮。若最后几队同时倒下，比较本次结算的净伤害（包含溢出伤害、毒伤和反震），相同则平局。</p>
     <h3>组队与混战</h3>
     <p>蓝方是队友，红方是对手。每名玩家独立行动、独立血条，群攻只打敌人。阵亡后可以观战，队友仍能替你赢得胜利。混战中每人各自为战。</p>
-    <p>点敌人可「标记集火」，AI 队友会优先攻击该目标。仅队友可见，再点可取消。</p>
+    <p>2v2 里「等你先手」时，点敌人「标记集火」或直接出牌。队友优先跟打，也会救人、补刀。标记仅队内可见，可取消。</p>
     <p>「待援」表示 AI 队友还没结束行动。点它查看剩余手牌数，给能量或抽牌后它会重新选牌。轮流应战中，混编队伍由真人先行动。</p>
     <p>以一敌二和以一敌三中，1 号位获得额外生命、力量、敏捷，每轮额外获得 1 或 2 点能量和同等数量的抽牌。使用原始起始牌组时，生命与力量补偿会根据单人方的角色和结算方式调整。具体加成显示在席位上方，单人方的生命可在详细设置中调整。人机对战时，点击任意 AI 席位可以交换位置。</p>
     <p>三人和四人混战可选「防集火」。例如有 10 点格挡，甲打 12、乙打 8，分别挡 10 和 8，只掉 2 点生命。若 20 点全来自甲，仍只挡 10。中毒和直接失血仍无视格挡。</p>
@@ -8296,7 +8313,200 @@ function meleePlan(g,p,foes,level,rng){
 }
 
 ;
+// core/duo-ai
+
+
+
+
+
+// Compare the same offers as a human. Leave room for attacks and personal
+// defense, especially after a support card has already been drafted.
+function duoDraftValue(c,used){
+  const mult=c.teamMult||Number(c.code==='夹击')*2
+  const n=(c.friendEnergy||0)*2.65+(c.teamEnergy||0)*5.45+
+    (c.teamDraw||0)*(c.code==='筹划'?4:5.3)+(c.friendSearch||0)*6+
+    (c.friendTempPower||0)*1.92+(c.friendDex||0)*.83+(c.friendPoison||0)*1.5+
+    (c.teamSummon||0)*1.68+(c.teamShivs||0)*5+(mult?Math.min(18,(mult-1)*13):0)
+  if(!n)return 0
+  const helpers=used.filter(x=>x.target==='ally'||x.team||x.teamMult||x.code==='夹击').length
+  return n*(helpers===0?1.16:helpers===1?.85:.46)
+}
+
+// Share played cards and counts, never the ally's card identities or draw order.
+// In Echo only the incoming wave and our own team's new plans are known.
+function duoTable(g,me){
+  const players=g.players.map(t=>{
+    if(t.id===me.id)return me
+    const partner=t.team===me.team,hidden=!partner&&g.rules.mode==='echo'
+    const v=hidden?revealedFoe(g,t):t
+    const open={...v,hand:[],pile:[],bin:[],spent:[],deck:[],kit:kitView(v),
+      burden:0,passiveLoss:0,played:hidden?[]:v.played,moves:hidden?[]:v.moves}
+    if(partner)Object.assign(open,{handCount:t.hand.length,stock:t.pile.length+t.bin.length,
+      pileCount:t.pile.length,noDraw:!!t.kit?.round.noDraw})
+    return open
+  })
+  return {...g,players,undo:players.map(()=>[])}
+}
+
+// Estimate how many additional plays the *combined* gift enables. Drawing into
+// an empty hand with spare energy is valuable, as is supplying both together.
+// Neither a full hand nor a second grant can sell us the same free slot twice.
+function duoGifts(g,p,q,mate){
+  if(!mate)return {friend:null,value:0,early:0}
+  const limit=Math.max(0,g.rules.limit-mate.played.length)
+  let hand=mate.handCount,stock=mate.stock,pile=mate.pileCount,energy=mate.energy
+  let value=0,early=0,summon=0,feedback=0
+  const beacon=mate.kit?.powers.希望灯塔&&!mate.lock&&g.active==null
+  const usable=()=>Math.min(hand,energy,limit)
+  const start=usable()
+  for(let i=p.moves.length;i<q.moves.length;i++){
+    const m=q.moves[i],f=m.gift
+    if(m.to!==mate.id||m.applied||!f)continue
+    if(beacon&&m.aid&&!f.beacon)feedback+=Math.floor(m.aid/2)
+    const fast=!mate.lock&&!f.deferred
+    summon+=f.summon||0
+    value+=(f.power||0)*4.6+(f.choir||0)*4+(f.plasma||0)*6+(f.vigor||0)*.75+
+      (f.stretch||0)*.6+(f.forge||0)*.55+(f.souls||0)*1.7+(f.zero||0)*4
+    if(!fast){
+      value+=(f.energy||0)*3.4+(f.draw||0)*1.8+(f.search||0)*3+
+        ((f.shivs||0)+(f.joys||0)+(f.card?1:0))*2
+      continue
+    }
+    if(!limit)continue
+    const before=usable()
+    const draw=Math.min(mate.noDraw?0:f.draw||0,stock,10-hand)
+    hand+=draw;stock-=draw;pile=Math.max(0,pile-draw)
+    const search=Math.min(f.search||0,pile,10-hand)
+    hand+=search;stock-=search;pile-=search
+    const extra=Math.min((f.shivs||0)+(f.joys||0)+(f.card?1:0),10-hand)
+    hand+=extra;energy+=f.energy||0
+    value+=draw*1.35+search*3.3+extra*2.9
+    // A player who has not acted yet can still use a temporary stat on an
+    // unknown play. Already committed attacks and blocks are priced below.
+    if(hand&&energy)value+=.23*((f.tempPower||0)+(f.dex||0)+(f.poison||0))
+    if(m.step===p.played.length&&(usable()>before||search||extra||draw))early=.35
+  }
+  value+=(usable()-start)*5.7
+  if(hand&&limit)value+=Math.min(energy-mate.energy,Math.max(0,Math.min(hand,limit)*2-mate.energy))*.7
+  const ghost=mate.kit?.powers.鬼祟||0
+  const attacks=(q.kit?.round.attacks||0)-(p.kit?.round.attacks||0)
+  const block=ghost*attacks
+  if(beacon)feedback+=attacks*Math.floor(ghost/2)
+  const friend=summon||block?{...mate,guard:mate.guard+block,
+    kit:{...mate.kit,osty:mate.kit.osty+summon}}:mate
+  return {friend,value,early,feedback}
+}
+
+function duoImpact(g,t){
+  const x=preview(g,t,true)
+  if(t.kit)return x
+  return {...x,...meleeImpact(g,{...t,guard:x.shield},x.inbound,x.penalty)}
+}
+
+function duoPlan(g,p,foes,mate,level,rng){
+  const echo=g.rules.mode==='echo',relay=g.rules.mode==='relay',first=echo&&g.round===1
+  const fatigue=hpLoss(g),mark=g.focus?.[p.team]
+  const open=echo||relay?0:foes.reduce((n,t)=>n+(t.lock?0:t.energy),0)
+  const targets=foes.map(t=>{
+    const follow=mate&&(relay?t.incoming:mate.moves).some(m=>
+      m.from===mate.id&&m.to===t.id&&(m.dmg||m.poison||m.doom||m.direct))
+    const focus=mark===t.id?.74:follow&&mark==null?.36:0
+    const attention=1+focus+(random(rng)-.5)*[.24,.10,.04][level]
+    const landing=echo?echoLanding(g,t,t.incoming,fatigue).landing:t
+    const later=echo||relay&&t.lock
+    const budget=later?g.rules.energy:t.lock?0:t.energy
+    const response=t.kit?.noBlock>Number(later)?0:Math.min(2,budget)*5
+    const strength=Math.max(0,t.power-(t.kit?.round.tempPower||0))
+    const pressure=1+level*(.055*Number(t.hp<t.max*.4)+Math.min(.08,strength*.012))
+    return {t,landing,attention,pressure,response}
+  })
+  // Only simulate the new branch. The referee already knows how to share a
+  // shield, redirect an attack and apply a partner's multiplier exactly once.
+  function position(q){
+    const {friend,value,early,feedback}=duoGifts(g,p,q,mate)
+    if(feedback)q={...q,guard:q.guard+feedback}
+    const players=g.players.slice()
+    players[p.id]=q
+    if(friend)players[friend.id]=friend
+    const sim={...g,players}
+    const me=duoImpact(sim,q),ally=friend&&duoImpact(sim,friend)
+    const health=(t,x)=>t.hp-x.lose-fatigue
+    let own=health(q,me),partner=friend?health(friend,ally):0
+    const enemies=targets.map(({t,landing,response})=>{
+      const raw=duoImpact(sim,t)
+      const packets=echo?raw.next:relay?raw.inbound.concat(raw.next):raw.inbound
+      const x=echo||relay?meleeImpact(sim,landing,packets):raw
+      if(!echo&&!relay){
+        own-=reflectedAt(t,x,p.id)
+        if(friend)partner-=reflectedAt(t,x,friend.id)
+      }
+      let hp=landing.hp-x.lose-(echo?0:fatigue)
+      if(!relay){
+        hp-=reflectedAt(q,me,t.id)
+        if(friend)hp-=reflectedAt(friend,ally,t.id)
+      }
+      // A queued hit can still meet fresh block. Test a plausible reply
+      // only on lethal lines, without reading a single opposing card.
+      let surviving=hp
+      if(response&&hp<=0&&landing.hp>0){
+        const guarded=meleeImpact(sim,{...landing,guard:landing.guard+response},packets)
+        surviving+=x.lose-guarded.lose
+      }
+      return {x,hp,surviving}
+    })
+    return {me,ally,friend,own,partner,enemies,value,early}
+  }
+  const before=position(p)
+  const risk=before.own<=p.max*.25||!!mate&&before.partner<=mate.max*.25
+  function safety(t,prior,now,x,y){
+    const saved=Number(now>0)-Number(prior>0)
+    const close=prior<=t.max*.32
+    let n=saved*240+(Math.max(0,now)-Math.max(0,prior))*(close?1.62:1.12)
+    const spare=z=>Math.min(z.left,keepBlock(t,first))
+    n+=(spare(y)-spare(x))*(first?.65:.5)
+    // Still-open enemies can act in Clash. Don't encourage surplus block
+    // against a finished opponent, poison, or life loss.
+    if(open)n+=(Math.min(y.left,open*2.5)-Math.min(x.left,open*2.5))*(close?.6:.27)
+    if(relay&&t.lock)n+=(y.left-x.left)*.32
+    return n
+  }
+  function evaluatePlan(q){
+    if(q===p)return {score:0,after:p.kit&&before.me}
+    const now=position(q)
+    let score=now.value+now.early+safety(p,before.own,now.own,before.me,now.me)
+    if(mate){
+      score+=safety(mate,before.partner,now.partner,before.ally,now.ally)
+      if(mate.kit)score+=((now.friend.kit.osty-now.ally.pet)-(mate.kit.osty-before.ally.pet))*.85+
+        (now.ally.buffer-before.ally.buffer)*6
+    }
+    for(const [i,{t,attention,landing,pressure}] of targets.entries()){
+      const b=before.enemies[i],a=now.enemies[i]
+      if(!landing.hp||b.surviving<=0&&a.surviving<=0)continue
+      const dealt=Math.max(0,b.hp)-Math.max(0,a.hp)
+      const finish=e=>e.hp>0?0:e.surviving>0?[9,5,4][level]:echo||relay?22:32
+      let value=dealt*pressure+(a.x.stacks-b.x.stacks)*1.45+
+        ((a.x.pet||0)-(b.x.pet||0)+(a.x.wuppy||0)-(b.x.wuppy||0))*.73+
+        ((b.x.buffer||0)-(a.x.buffer||0))*5
+      if(a.hp>0){
+        value+=Math.min(a.hp,Math.max(0,(a.x.doom||0)-(b.x.doom||0)))*.62
+        for(let j=p.moves.length;j<q.moves.length;j++){
+          const m=q.moves[j]
+          if(m.to!==t.id)continue
+          value+=Math.min(2,m.weak||0)*2.9+Math.min(2,m.vulnerable||0)*2.8+
+            Math.min(2,m.frail||0)*1.3+(m.strDown||0)*3+(m.stun||0)*4
+        }
+      }
+      if((echo||relay)&&now.own<=0)continue
+      score+=value*attention+finish(a)-finish(b)
+    }
+    return {score,after:p.kit&&now.me}
+  }
+  return {risk,exposed:p.kit&&before.me,evaluatePlan}
+}
+
+;
 // core/ai
+
 
 
 
@@ -8319,6 +8529,7 @@ function chooseDraft(g,p,rng,level) {
     if(ideas.length)return {type:'load-deck',indices:ideas[Math.floor(random(rng)*ideas.length)].indices}
   }
   const used=p.deck.map(k=>cards[k])
+  const partnered=g.rules.format==='duo'&&allies(g,p).length>0
   const atk=used.filter(c=>c.hit||c.venom).length,def=used.filter(c=>c.guard||c.aid).length
   const ammo=used.some(c=>c.arrows),stars=used.some(c=>c.stars||c.starsNext)
   const channels=used.some(c=>c.lightning||c.frost||c.dark||c.plasma)
@@ -8341,6 +8552,7 @@ function chooseDraft(g,p,rng,level) {
       extra+=(c.forge||0)*.75+(c.stars||0)*2+(c.arrows||0)*3+(c.aim||0)*.6+(c.ability?5:0)+
         (c.buffer||0)*7+(c.intangible||0)*11+(c.souls||0)*3+(c.teamGuard||0)*2+
         (c.friendPower||0)*4+(c.friendDraw||0)*2+(c.drawNext||0)*2+(c.focus||0)*3-(c.pay||0)*.65
+      if(partnered)extra+=duoDraftValue(c,used)
       if(c.xCost)cost=1.7
       if(c.starCost||c.xStars)cost+=(c.starCost||2)*(stars?.3:.65)
       if(c.shoot&&!ammo&&used.some(x=>x.shoot))cost+=1.6
@@ -8397,10 +8609,11 @@ function supportValue(m){
 function evaluate(g,p,q,ctx,draws) {
   const {danger,foes,mates,clash,first,expert,potential}=ctx
   let score=0,risk,after
-  if(ctx.melee){
-    const result=ctx.melee.evaluatePlan(q)
+  const tactics=ctx.duo||ctx.melee
+  if(tactics){
+    const result=tactics.evaluatePlan(q)
     score=result.score
-    risk=ctx.melee.risk
+    risk=tactics.risk
     after=result.after
   }else{
     const expected=Math.max(0,danger.damage-(danger.direct||0)-(danger.shield-p.guard)+potential)
@@ -8423,20 +8636,20 @@ function evaluate(g,p,q,ctx,draws) {
   score+=draws*(q.energy>0?2.2:1.1)
   if(q.relics.includes('bell')&&q.energy)score+=3
   if(q.kit){
-    score+=storedValue(q.kit,risk,after)-storedValue(p.kit,risk,ctx.melee?.exposed)
+    score+=storedValue(q.kit,risk,after)-storedValue(p.kit,risk,tactics?.exposed)
     score-=((q.kit.round.tempPower||0)-(p.kit.round.tempPower||0))*4.65
     score-=((q.kit.round.tempDex||0)-(p.kit.round.tempDex||0))*3.75
-    if(!ctx.melee)score+=(q.kit.round.barrier||0)*Math.min(3,danger.inbound.length)
+    if(!tactics)score+=(q.kit.round.barrier||0)*Math.min(3,danger.inbound.length)
     for(let j=p.played.length;j<q.played.length;j++){
       const c=ctx.cards[q.played[j].key]
       if(c.ability&&c.aura)score+=risk?1:Math.min(10,3+c.cost*2)
       if(c.souls)score+=2*c.souls
       if(c.search||c.randomFree||c.playX)score+=4
     }
-    for(const m of q.moves)score+=supportValue(m)
-    if(!ctx.melee&&risk&&q.kit.intangible)score+=15
+    if(!ctx.duo)for(const m of q.moves)score+=supportValue(m)
+    if(!tactics&&risk&&q.kit.intangible)score+=15
   }
-  if(ctx.melee)return score
+  if(tactics)return score
   for(const t of foes){
     let dmg=0,venom=0,weak=false,breaks=0,doom=0,direct=0
     for(const m of q.moves)if(m.to===t.id){
@@ -8530,9 +8743,11 @@ function botAction(g,id,override) {
     return {type:'discard',index}
   }
   const melee=g.rules.format==='trio'||g.rules.format==='chaos'
+  const duo=g.rules.format==='duo'
   if(melee)g=meleeTable(g,p)
+  if(duo)g=duoTable(g,p)
   const thirsty=p.trip?.potions.length||p.trip?.foul
-  const danger=(!melee||thirsty)?preview(g,p):undefined
+  const danger=(!(melee||duo)||thirsty)?preview(g,p):undefined
   if(thirsty){
     const index=travelBottle(g,p,danger,preview)
     if(index!==-1)return {type:'drink',index}
@@ -8540,21 +8755,22 @@ function botAction(g,id,override) {
   const open=g.rules.mode==='clash'
   const ctx={cards,expert:level===2,clash:open,first:g.round===1&&g.rules.mode==='echo',
     danger,foes:enemies(g,p).map(t=>open?t:g.undo[t.id][0]||t),mates:allies(g,p)}
-  if(melee){
+  if(melee||duo){
     // Unchanged targets retain their tie-break for the entire round. A
     // second identical card should not by itself make the bot change seats.
     rng.seed=(base+491+Math.imul((g.series?.bout||1)-1,65537))>>>0
-    ctx.melee=meleePlan(g,p,ctx.foes,level,rng)
+    if(duo)ctx.duo=duoPlan(g,p,ctx.foes,ctx.mates[0],level,rng)
+    else ctx.melee=meleePlan(g,p,ctx.foes,level,rng)
   }else ctx.potential=open?ctx.foes.reduce((n,t)=>n+(t.lock?0:t.energy*5.4/enemies(g,t).length),0):0
   const end=botEnd(g,p,level)
-  if(!melee&&level===0&&random(rng)<.68){
+  if(!melee&&!duo&&level===0&&random(rng)<.68){
     const options=candidates(g,p)
     if(p.played.length>=2&&random(rng)<.24)return end
     return options[Math.floor(random(rng)*options.length)]||end
   }
   let best={score:evaluate(g,p,p,ctx,0),action:end}
   let beam=[{p,draws:0}]
-  const depth=Math.min([ctx.melee?.risk?2:1,3,6][level],p.hand.length)
+  const depth=Math.min([ctx.melee?.risk||ctx.duo?.risk?2:1,3,6][level],p.hand.length)
   for(let i=0;i<depth&&beam.length;i++){
     const layer=[]
     for(const branch of beam){
@@ -8562,8 +8778,15 @@ function botAction(g,id,override) {
         const from=branch.p
         const target=ctx.foes.find(t=>t.id===action.to)||g.players[action.to]
         const q=afterCard(g,from,action.index,target,true)
-        const draws=branch.draws+(cards[from.hand[action.index]].draw||0)
-        const score=evaluate(g,p,q,ctx,draws)+(melee?0:random(rng)*(level===2?.09:4))
+        const c=cards[from.hand[action.index]]
+        let added=c.draw||0
+        if(duo&&from.kit){
+          if(c.teamDraw&&c.code!=='筹划')added+=c.teamDraw
+          const room=Math.max(0,10-q.hand.length-branch.draws)
+          added=from.kit.round.noDraw?0:Math.min(added,room,Math.max(0,from.pile.length+from.bin.length-branch.draws))
+        }
+        const draws=branch.draws+added
+        const score=evaluate(g,p,q,ctx,draws)+(melee||duo?0:random(rng)*(level===2?.09:4))
         const item={p:q,action:branch.action||action,score,draws}
         // Save good zero-cost openers, even if they need a follow-up card.
         item.rank=score+q.energy*5.8
@@ -8603,6 +8826,7 @@ function simulate(g){
 
 
 
+
 // Commit enemy AI before rendering the first human decision. There is no
 // animation timer between its actions and it cannot react to later human plays.
 // In a mixed PvP room a bot can be both someone's opponent and someone
@@ -8614,33 +8838,65 @@ function prepareIntents(g){
   for(let step=0;step<128&&g.phase==='play';step++){
     const epoch=g.epoch
     if(!g.players.some(p=>p.hp&&!p.bot&&!p.lock))break
-    let moved=false
+    let moved=false,waiting
     for(const id of g.order){
       const p=g.players[id]
       if(!p.bot||!isActive(g,p))continue
       if(g.active===null&&humans.some(q=>q.team===p.team))continue
-      takeBotStep(g,id)
+      if(g.active===null&&g.rules.format==='duo'){
+        // Two automated partners have the same opportunity to use a last
+        // gift as a human pair. Commit one end only after both pass.
+        const action=botAction(g,id)
+        if(action.type==='end'){
+          waiting??={id,action}
+          continue
+        }
+        doAction(g,id,action)
+      }else takeBotStep(g,id)
       moved=true
       if(g.epoch!==epoch)break
     }
-    if(!moved)break
+    if(!moved){
+      if(!waiting)break
+      doAction(g,waiting.id,waiting.action)
+    }
   }
+}
+
+// When there is a sequence to plan and two targets to choose from, let the
+// human lead the first targeted attack. Never hold a rescue or a resource.
+function letPartnerLead(g,p,partner,action){
+  if(action.type!=='play'||p.hand.length<2||partner.played.length||
+     !partner.energy||!partner.hand.length||g.focus?.[p.team]!=null)return false
+  const c=gamePack(g).cards[p.hand[action.index]]
+  return c.target==='enemy'&&!c.all&&enemies(g,p).length>1
 }
 
 // A normal end would run turn-end triggers, discard the hand and defer
 // gifts. Wait instead, keeping the already played cards on the table.
 // Real support changes the receiver's revision, which wakes it up once.
 function partnerStep(g,p,delegated){
-  const partner=g.players.some(q=>q.team===p.team&&!q.bot&&isActive(g,q)&&!delegated(q.id))
+  const partner=g.players.find(q=>q.team===p.team&&!q.bot&&isActive(g,q)&&!delegated(q.id))
+  if(partner&&waitingForLead(g,p))return false
   if(botStandingBy(g,p)){
     if(partner)return false
     doAction(g,p.id,botEnd(g,p))
     return true
   }
   const action=botAction(g,p.id)
-  if(partner&&action.type==='end'&&p.played.length<g.rules.limit){
-    g.waitingBots??={}
-    g.waitingBots[p.id]=p.rev
+  const duo=g.rules.format==='duo'
+  const lead=duo&&partner&&letPartnerLead(g,p,partner,action)
+  if(g.duoWait)delete g.duoWait[p.id]
+  if(g.waitingBots)delete g.waitingBots[p.id]
+  if(lead||partner&&action.type==='end'&&p.played.length<g.rules.limit){
+    if(duo){
+      g.duoWait??={}
+      g.duoWait[p.id]={rev:p.rev,signal:duoSignal(g,p),lead:!!lead}
+    }
+    if(!lead){
+      g.waitingBots??={}
+      g.waitingBots[p.id]=p.rev
+    }
   }else doAction(g,p.id,action)
   return true
 }
@@ -9276,6 +9532,7 @@ function info(g,id){
     ${publicDeckLink(g,p)}
     <div class="live-stats"><b>${icon('heart')} ${p.hp} / ${p.max}</b><b>${icon('shield')} ${x.hidden?'?':x.shield}</b><b>${icon('bolt')} ${p.energy}</b></div>
     ${embeddedArrows(g,p).map(a=>'<p><b>扎穿</b>　'+esc(a.label)+'。</p>').join('')}
+    ${p.waitingForLead?'<p><b>等你先手</b>　点敌人标记集火，或直接出牌。你结束回合时，队友会自动打完。</p>':''}
     ${p.standby?'<p><b>待援 · 手牌 '+p.handCount+' 张</b>　补充能量或手牌后，AI 会在本轮继续出牌。</p>':''}
     ${unitDebuffs(g,p,orders).map(({name,label})=>`<p><b>${esc(label)}</b>　${glossary.find(x=>x[0]===name)[1]}</p>`).join('')}
     ${plan.plays.length||plan.rows.length?'<h4>'+sequenceTitle(g,plan)+'</h4>'+planDetails(g,p,plan):''}
@@ -9284,7 +9541,7 @@ function info(g,id){
     ${attackParts(g,p,x)?'<p>来袭明细　'+attackParts(g,p,x)+'</p>':''}
     ${p.kit?kitPanel(g,p):p.gold?'<p>金币 '+p.gold+'</p>':''}
     ${opponentHistory(g,p)}
-    ${mark?btn('focus',icon('flag',16)+(g.focus===id?'取消集火':'标记集火'),'secondary wide',`data-i="${id}"`)+'<p>只有我方能看见标记，AI 队友会优先攻击该目标。</p>':''}
+    ${mark?btn('focus',icon('flag',16)+(g.focus===id?'取消集火':'标记集火'),'secondary wide',`data-i="${id}"`)+'<p>仅队友可见。AI 优先跟打，必要时救人或补刀。</p>':''}
     ${btn('intent',icon('deck',16)+(g.players.length>2?'全场出牌':'对手出牌'),'secondary wide')}
     ${x.penalty?'<p>滞留在手中的牌将造成 '+x.penalty+' 伤害，已计入预计掉血。</p>':''}
     ${incoming.length?'<h4>本轮收到的攻击与援护</h4>'+incoming.map(a=>packetLine(g,a)).join(''):''}
@@ -9604,10 +9861,10 @@ function unit(g,p,eligible,armed,room,x,orders,index=-1){
   const arrows=embeddedArrows(g,p)
   const summary=routes.map(t=>t.text).join('，')||(multi?'无攻击':intent.text)
   const label=`${on?'选择目标':'查看'} ${marked?'集火 ':''}${playerLabel(g,p)}，生命 ${p.hp}，${esc(summary)}，格挡 ${guard}，来袭 ${x.incoming}${x.hidden?'':'，预计掉血 '+x.lose}`+
-    (delta?'，'+delta:'')+(p.standby?'，队友待援，手牌 '+p.handCount+' 张':'')+debuffs.map(d=>'，'+esc(d.label)).join('')+
+    (delta?'，'+delta:'')+(p.waitingForLead?'，等你先手':p.standby?'，队友待援，手牌 '+p.handCount+' 张':'')+debuffs.map(d=>'，'+esc(d.label)).join('')+
     arrows.map(a=>'，'+esc(a.label)).join('')
   const classes=`unit ${ally?'friend':'rival'} ${!p.hp?'dead':''} ${marked?'marked':''} ${on?'eligible':armed?'dim':''} ${p.id===g.me?'mine':''} ${p.id===g.active?'acting':''}`
-  const allyLabel=p.standby?'<b class="standby">待援</b>':'队友'
+  const allyLabel=p.waitingForLead?'<b class="standby">等你先手</b>':p.standby?'<b class="standby">待援</b>':'队友'
   const name=multi?seatPin(p.id)+'<span>'+esc(p.name)+'</span>'+(p.id===g.me?'· 我':ally?allyLabel:p.bot?icon('bot',15):''):playerLabel(g,p)
   const idleText=!p.hp?'出局':g.rules.mode==='relay'&&idle&&!p.lock?'待行动':'—'
   return `<div class="${classes}" data-i="${p.id}" ${routeData(routes)}>
