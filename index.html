@@ -1,17 +1,55 @@
 <!doctype html>
-<html lang="zh-CN" data-hosting="pages">
+<html lang="zh-CN" data-hosting="pages" data-portraits="./art/heroes.webp?v=80dad7470dd297eb">
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://0.peerjs.com wss://0.peerjs.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10192c">
   <meta name="description" content="烬环对决，一款支持 1 到 4 人、好友开房与 AI 混编的策略构筑卡牌游戏。">
   <title>烬环对决 · Cinder Ring</title>
   <style>
-    .boot-help{position:fixed;top:60%;left:0;right:0;text-align:center;color:#ffd48e;animation:boot-delay 10s step-end}
+    html,body{margin:0;background:#10182b}
+    .boot{position:fixed;inset:0;display:flex;overflow:auto;isolation:isolate;text-align:center;
+      color:#ffedc7;font:15px/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif;
+      background:radial-gradient(ellipse at 50% 42%,#8543304d,transparent 52%),linear-gradient(#0c1529,#242338 67%,#513137)}
+    .boot:before,.boot:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:min(100%,105vw);background:#1a2035;
+      clip-path:polygon(0 61%,8% 68%,13% 67%,29% 80%,35% 79%,47% 86%,64% 76%,70% 78%,87% 66%,91% 67%,100% 59%,100% 100%,0 100%)}
+    .boot:after{background:linear-gradient(#172138,#0e1729);clip-path:polygon(0 74%,12% 80%,19% 79%,34% 87%,43% 88%,63% 96%,82% 81%,86% 82%,100% 73%,100% 100%,0 100%)}
+    .boot-center{display:grid;justify-items:center;margin:auto;padding:40px 0 8px}
+    .boot-seal{display:block;width:clamp(144px,min(42vw,25vh),224px);height:auto;
+      background:radial-gradient(closest-side,#ff903550 38%,#f7902e14 73%,transparent)}
+    .boot-orbit{transform-origin:100px 100px;animation:boot-orbit 5s linear infinite}
+    .boot h1{margin:clamp(14px,2.6vh,28px) 0 0;font:700 clamp(19px,min(6.3vw,4.5vh),38px)/1.16 Georgia,serif;
+      letter-spacing:.15em;padding-left:.15em;color:#fff3cf;text-shadow:0 2px #874735,0 4px 12px #0c1024}
+    .boot h1 span{color:#ffc36d}
+    .boot-line{width:clamp(186px,57vw,310px);height:3px;border-radius:3px;background:#ffce8738;position:relative;margin:clamp(32px,6vh,60px) 0 16px}
+    .boot-line:before,.boot-line:after{content:"";position:absolute;inset:-2px auto auto -10px;width:7px;height:7px;background:#ffcb7c;transform:rotate(45deg)}
+    .boot-line:after{left:auto;right:-10px}
+    .boot-line i{display:block;height:100%;width:38%;border-radius:inherit;background:linear-gradient(90deg,#ffa638,#fff1bd,#ffa638);
+      box-shadow:0 0 12px #ff9323b0;animation:boot-sweep 1.7s ease-in-out infinite alternate}
+    .boot-status{font-size:14px;letter-spacing:.15em;padding-left:.15em}
+    .boot-help{display:grid;place-items:center;min-height:44px;color:#ffcb81;text-underline-offset:4px;animation:boot-delay 9s step-end}
+    .boot-help:focus-visible{outline:2px solid #ffcb81;outline-offset:3px}
+    [data-portraits] .hero-piece{position:relative}
+    [data-portraits] .hero-piece:before,[data-portraits] .hero-piece:after{content:"";position:absolute;inset:19%;border:1px solid #efbc6d70;border-radius:50%}
+    [data-portraits] .hero-piece:after{inset:33%;border:0;border-radius:0;background:#ffc572;
+      clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+    @media(prefers-reduced-motion:no-preference){
+      [data-portraits^="./"] .hero-piece:before{border-top-color:#ffe6a3;animation:boot-orbit 2.2s linear infinite}
+    }
+    @keyframes boot-orbit{to{transform:rotate(1turn)}}
+    @keyframes boot-sweep{to{transform:translateX(163%)}}
     @keyframes boot-delay{from{visibility:hidden}to{visibility:visible}}
+    @media(max-height:460px){
+      .boot-center{padding-top:24px}.boot-seal{width:30vh}.boot h1{font-size:6.5vh;margin-top:7px}
+      .boot-line{margin:7vh 0 10px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .boot-orbit,.boot-line i{animation:none}.boot-line i{margin:auto;background:linear-gradient(90deg,transparent,#ffdf97,transparent);box-shadow:none}
+    }
   </style>
+  <noscript><style>.boot-status,.boot-help,.boot-line{display:none}.boot-center p{margin-top:2em}</style></noscript>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjMTExZDMxIi8+CjxwYXRoIGZpbGw9IiNmZmI5NTciIGQ9Ik0zMyA0YzQgMTItNiAxNCA2IDIybDQtMTFjMTMgOSAxOCAyNiA1IDM4LTYgNC0xMCA1LTE3IDYtMTMtMS0yMy04LTIzLTIwIDAtMTAgNC0xNiAxMi0yM2wxIDEyQzI4IDIzIDI1IDEzIDMzIDRaIi8+CjxwYXRoIGQ9Ik0yMCA0MmgyNE0yNiA0OGw2LTI1IDYgMjUtNiA4WiIgZmlsbD0iIzE3MjEzOSIgc3Ryb2tlPSIjMTcyMTM5IiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4K" type="image/svg+xml">
 
 
@@ -19,13 +57,48 @@
 
 
 
-  <script type="module" src="./game.js?v=de04d7cc52d6387d" integrity="sha256-3gTXzFLWOH0trFVKD3onQqJNJyed0Pvg8DcGYNMjWwo="></script>
+  <script type="module" fetchpriority="high" src="./game.js?v=acd9e9c3fafda759" integrity="sha256-rNnpw/r9p1mllXicTlQPSdm9y1LByvSXLASTZg0VGxA="></script>
+  <link rel="preload" as="image" href="./art/sunset.webp?v=832cd1a33b8842fb">
 </head>
 <body>
-  <main id="app"><div class="loading">正在载入游戏…</div><a class="boot-help" href="">载入过久？点击重试</a></main>
+  <main id="app">
+    <div class="boot">
+      <div class="boot-center">
+        <svg class="boot-seal" aria-hidden="true" viewBox="0 0 200 200" fill="none">
+          <defs>
+            <linearGradient id="boot-sun" x2="0" y2="1">
+              <stop stop-color="#ffe090"/><stop offset=".5" stop-color="#ff9f46"/><stop offset="1" stop-color="#c94c35"/>
+            </linearGradient>
+            <clipPath id="boot-medal"><circle cx="100" cy="100" r="66"/></clipPath>
+          </defs>
+          <circle cx="100" cy="100" r="90" stroke="#edb26b" stroke-opacity=".28"/>
+          <circle cx="100" cy="100" r="79" stroke="#ffc67d" stroke-opacity=".63" stroke-dasharray="1 6.76"/>
+          <g clip-path="url(#boot-medal)">
+            <circle cx="100" cy="100" r="66" fill="url(#boot-sun)"/>
+            <path fill="#fff0b6" d="M28 74q16 0 26-4t29 2l8 2zm77 17q20-2 28-5t22 0l25 5z"/>
+            <path fill="#aa4d39" d="m27 99 30 12 11-3 39 10 31-13 7 2 25-12v76H27Z"/>
+            <path fill="#252038" d="m25 114 31 5 18-7 4-23 6-4 1 19 5-12 5-36 9-7 2 41 5 14 3-26 6 6 3 24 15 6 34-6v67H25Z"/>
+            <path fill="#ffd180" d="M99 66h2v9h-2zm-18 28h1v5h-1zm35-4 2 2v5h-2z"/>
+            <path fill="#47314a" d="m30 121 39-5 33 2 29 5 36-11v56H30Z"/>
+            <path fill="#131b31" d="m30 117 41 15 23 2 29-5 44-13v56H30Z"/>
+          </g>
+          <circle cx="100" cy="100" r="70" stroke="#ffcc86"/>
+          <path fill="#ffcf85" d="m100 3 4 7-4 7-4-7zm0 180 4 7-4 7-4-7zM3 100l7-4 7 4-7 4zm180 0 7-4 7 4-7 4z"/>
+          <g class="boot-orbit">
+            <path stroke="#ffb557" stroke-width="2" stroke-linecap="round" d="M27 47A90 90 0 0 1 100 10m73 143a90 90 0 0 1-73 37"/>
+            <path fill="#fff4c5" d="m100 0 2 8 8 2-8 2-2 8-2-8-8-2 8-2zm0 180 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+          </g>
+        </svg>
+        <h1>CINDER <span>RING</span></h1>
+        <div class="boot-line" aria-hidden="true"><i></i></div>
+        <div class="boot-status" role="status">正在载入游戏</div>
+        <a class="boot-help" href="">载入过久？点击重试</a>
+        <noscript><p>请启用 JavaScript 后重新打开游戏。</p></noscript>
+      </div>
+    </div>
+  </main>
   <div id="layers"></div>
   <div id="toasts" role="status" aria-live="polite"></div>
   <div id="fx" aria-hidden="true"></div>
-  <noscript>请使用启用 JavaScript 的浏览器。</noscript>
 </body>
 </html>
