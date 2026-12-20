@@ -24,7 +24,7 @@ const modes = {
   clash:{label:'同步交锋', icon:'swords', text:'AI 先亮出本轮攻击和格挡，你再出牌应对。真人同时出牌，行动实时可见。攻防在本轮结算。',brief:'本轮攻防一起结算 · 点角色查看意图'},
   relay:{label:'轮流应战', icon:'cycle', text:'依次行动，在自己回合末承伤。先手首轮少 1 能量。',brief:'轮流出牌，在自己回合末承伤'}
 }
-// Only rotating free-for-alls have a public, sequential bot presentation.
+// Free-for-all relay matches show each bot action in turn.
 function relayBrawl(g){
   return g.rules.mode==='relay'&&(g.rules.format==='trio'||g.rules.format==='chaos')
 }
@@ -5683,11 +5683,13 @@ function nextBout(g){
   s.bout++
   const seed=(g.seed^Math.imul(s.bout,0x9e3779b1))>>>0
   g.players=g.players.map(old=>carryFighter(newFighter(g.rules,pack,old,old.id,old.school,seed),old,g.round))
-  // Rotate initiative without moving a solo boss out of its second slot.
-  const fixed=g.rules.mode==='relay'&&g.players[0].boss
-  if(fixed)g.order.splice(1,1)
-  g.order.push(g.order.shift())
-  if(fixed)g.order.splice(1,0,0)
+  // Free-for-all relay seats keep the same cycle for the whole match.
+  if(!relayBrawl(g)){
+    const fixed=g.rules.mode==='relay'&&g.players[0].boss
+    if(fixed)g.order.splice(1,1)
+    g.order.push(g.order.shift())
+    if(fixed)g.order.splice(1,0,0)
+  }
   g.round=0;g.last=null;g.focus={};g.undo=g.players.map(()=>[])
   delete g.practice;delete g.rehearsal;delete g.venomShares
   start(g)
@@ -5723,11 +5725,8 @@ function beginRound(g){
   g.round++;g.phase='play';g.epoch++
   delete g.waitingBots
   delete g.duoWait
-  // Rotate the initiative in a free-for-all while three or more remain.
-  // In a duel keep strict alternation so nobody gets two turns in a row.
-  if(g.round>1&&g.catalog?.handbook&&relayBrawl(g)&&g.players.filter(p=>p.hp).length>2){
-    do{g.order.push(g.order.shift())}while(!g.players[g.order[0]].hp)
-  }
+  // Preserve the turn cycle, including in resumed games. Reordering at a
+  // round boundary lets an opponent attack twice between two defenses.
   g.active=g.rules.mode==='relay'?g.order.find(id=>g.players[id].hp>0):null
   for(const p of g.players){
     if(p.hp<=0)continue
@@ -6758,7 +6757,7 @@ function rulesForm(r,online,level=1,locked=false){
     ' 多人方随机一人先手，单人方第二。单人方开局格挡 '+secondGuard(r,activePack,true)+'，其余后手 '+secondGuard(r,activePack)+'。':
     activePack.handbook&&r.format==='duo'&&r.build==='quick'?' 后手三人依次补偿 25、15、25 格挡。':
     ' 随机先手，其他人开局获得 '+secondGuard(r,activePack)+' 格挡。'+
-    (activePack.handbook&&['trio','chaos'].includes(r.format)?' 存活至少三人时，每轮轮换先手。':'')
+    (['trio','chaos'].includes(r.format)?' 整场顺序固定，跳过出局者。':'')
   const modeHint=r.mode==='clash'?
     (online?'真人同步出牌，行动可见。AI 先亮牌，本轮结算。':'AI 先亮出攻防，你再出牌。本轮一起结算。'):
     modes[r.mode].text+(r.mode==='relay'?relay:'')
@@ -6976,7 +6975,7 @@ function guide(web=false){
       <p><b>回响单挑</b>自己头顶看下轮攻击，对手头顶看本轮来袭。格挡和预计掉血都算本轮。</p>
       <p><b>轮流应战</b>黄圈标出行动者。箭头指向目标，攻击在目标结束行动时结算。目标这轮已行动，就等下轮。点角色头上的牌可回放。</p>
       <p>混战中，AI 逐张亮牌，真人提交后亮牌。「待防守」是你要应对的攻击，「待命中」是你打出的攻击。</p>
-      <p>轮流应战的后手补偿格挡见开局规则。${handbook?'混战剩至少三人时，每轮轮换先手。':''}</p>
+      <p>混战开局随机决定先手，整场顺序固定，跳过出局者。计分赛下一小局仍沿用原顺序。</p>
       <p><b>虚弱与降力</b>立即削弱目标尚未结算的来袭。每段先减力量，再算虚弱。20 点受虚弱后变成 15 点。</p>
       <p><b>易伤</b>「+」表示你的后续攻击已能受益。「待」表示仍待结算。先痛击再打击可造成 8＋9＝17 点伤害。</p>
       ${handbook?`<p>隔轮回响首轮没有来袭，临时降力作用于首批攻击。之后只影响当轮来袭。队友能量和抽牌可在行动结束前使用。</p>
@@ -9789,9 +9788,8 @@ function simulate(g){
 // In a mixed PvP room a bot can be both someone's opponent and someone
 // else's partner. Only fully automated teams commit before the humans.
 function prepareIntents(g){
-  // In a free-for-all a turn can move from the last seat to the first
-  // across the round boundary. Let advance show each bot step in order,
-  // including the opening turns before the first human.
+  // Let advance show each relay bot step in order, including the opening
+  // turns before the first human in a free-for-all.
   if(g.phase!=='play'||relayBrawl(g))return
   const humans=g.players.filter(p=>p.hp&&!p.bot)
   if(!humans.length)return
