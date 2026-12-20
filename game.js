@@ -4334,12 +4334,19 @@ function cardTools(s,c,t,v){
       if(n)make(s,cardNamed(s,id),n,c.dazePile||c.ash?'pile':'bin')
   }
 }
-function orbWork(s,c,v){
+function orbWork(s,c,v,play){
   const {p,g,k,r,w,o}=s
+  // Record the actual change for this cast, before any copy of it is
+  // played. A partially capped expansion can grant fewer slots than printed.
+  const before=k.slots
   if(c.slots)k.slots=Math.min(12,k.slots+c.slots)
   if(c.loseSlots){
     k.slots=Math.max(0,k.slots-c.loseSlots)
     while(k.orbs.length>k.slots)k.orbs.shift()
+  }
+  if(c.slots||c.loseSlots){
+    play.slotsBefore=before
+    play.slotsAfter=k.slots
   }
   if(c.focus)k.focus+=c.focus
   const inc=(c.tempFocus||0)+(c.focusEach||0)*orbKinds(k)-(c.focusDrop||0)
@@ -4691,7 +4698,7 @@ function cast(s,c,t,opts={}){
   if(c.forge)forge(s,c.forge+(c.forgeCombo||0)*beforeHits,name==='征召上前')
   if(c.summon||c.summonX)summon(k,(c.summon||0)+(c.summonX||0)*v.x)
   if(c.healPet)k.osty=Math.min(k.ostyMax,k.osty+c.healPet)
-  if(k.slots||c.slots||c.tempFocus||c.focus||c.focusDrop||c.rod)orbWork(s,c,v)
+  if(k.slots||c.slots||c.tempFocus||c.focus||c.focusDrop||c.rod)orbWork(s,c,v,play)
   const drawn=deal(s,v.count,false,{keep:name==='独门技术'&&!c.beta,scrape:name==='刮削'})
   if(c.escape&&drawn.length&&skill(cards[drawn[0]]))block(s,c.escape)
   if(c.extraTurn){p.energy+=g.rules.energy;deal(s,g.rules.draw)}
@@ -7193,7 +7200,71 @@ function detailBody(key){
 }
 
 ;
+// orbs
+
+
+
+function orbSlotText(before,after){
+  return before===after&&after>0?'上限 '+after:before+' → '+after
+}
+
+// Keep the shapes distinct even when colour is hard to see.
+const orbGlyphs={
+  lightning:'<path d="M14 1 3.8 14H11L9 23 20.4 9H13Z"/>',
+  frost:'<path fill="none" d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.7-1-1-4M20 13l-3.7 1 1 4M4 13l3.7 1-1 4M20 11l-3.7-1 1-4"/>',
+  dark:'<path d="M17 3a10 10 0 1 0 4 13A8 8 0 0 1 17 3Z"/><path d="m17 7 1.1 2.9L21 11l-2.9 1.1L17 15l-1.1-2.9L13 11l2.9-1.1Z" stroke="none"/>',
+  plasma:'<circle cx="12" cy="12" r="2.4"/><g fill="none" transform="rotate(42 12 12)"><ellipse cx="12" cy="12" rx="4.3" ry="11"/><ellipse cx="12" cy="12" rx="11" ry="4.3"/></g>',
+  glass:'<path fill="none" d="M2 9 7 3h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18"/>'
+}
+function orbReadout(k,o){
+  const scale=o.type==='frost'&&k.round.doubleGuard?2:1
+  const name=orbNames[o.type],passive=orbValue(k,o)*scale,evoke=orbValue(k,o,true)*scale
+  const [pass,burst]={
+    lightning:['随机敌人 '+passive+' 伤害','随机敌人 '+evoke+' 伤害'+(k.powers.雷霆?'，雷霆再打 '+k.powers.雷霆:'')],
+    frost:['格挡 '+passive,'格挡 '+evoke],
+    dark:['蓄能 +'+passive,'生命最低的敌人 '+evoke+' 伤害'],
+    plasma:['轮初能量 +'+passive,'能量 +'+evoke],
+    glass:['群伤 '+passive+'，随后衰减 1','群伤 '+evoke]
+  }[o.type]
+  // Dark accumulates damage. Its stored charge is more useful than the
+  // constant growth rate when deciding whether to evoke it now.
+  const value=o.type==='dark'?evoke:passive
+  return {name,pass,burst,value}
+}
+function orbIcon(type,value){
+  return `<span class="orb-core ${type}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${orbGlyphs[type]}</svg><b>${value}</b></span>`
+}
+function orbRack(p){
+  const k=p.kit
+  if(!k?.slots||!p.hp)return ''
+  const rows=k.slots>6?Math.ceil(k.slots/2):k.slots
+  const labels=[]
+  const slots=Array.from({length:k.slots},(_,i)=>{
+    const o=k.orbs[i]
+    if(!o)return '<span class="orb-slot vacant" aria-hidden="true"></span>'
+    const {name,pass,burst,value}=orbReadout(k,o)
+    const label=(i===0?'最右侧 · 下次激发 · ':i===k.orbs.length-1?'最左侧 · ':'')+name+'球　被动 '+pass+'　激发 '+burst
+    labels.push(label)
+    return `<span class="orb-slot" data-orb="${o.type}" title="${esc(label)}">${orbIcon(o.type,value)}</span>`
+  }).join('')
+  const label='充能球 '+k.orbs.length+'/'+k.slots+'，集中 '+k.focus+'。'+labels.join('。')
+  return `<span class="orb-space"><button type="button" class="orb-rack${k.slots>6?' double':''}" data-act="unit" data-i="${p.id}" aria-label="${esc(label)}" style="--rows:${rows}">${slots}</button></span>`
+}
+function orbDetails(k){
+  if(!k?.slots)return ''
+  const rows=k.orbs.map((o,i)=>{
+    const {name,pass,burst,value}=orbReadout(k,o)
+    const edge=i===0?'最右侧':i===k.orbs.length-1?'最左侧':''
+    return `<div class="orb-entry">${orbIcon(o.type,value)}<b>${name}${edge?'<small>'+edge+'</small>':''}</b><span>${pass}</span><span>${burst}</span></div>`
+  }).join('')
+  return `<section class="orb-details"><h4>充能球 ${k.orbs.length} / ${k.slots}　集中 ${k.focus}</h4>
+    ${rows?'<div class="orb-entry orb-heading"><span>激发顺序</span><span>被动</span><span>激发</span></div>'+rows+
+      '<p>金圈是牌面所说的「最右侧」，槽满时优先激发。球上数字是被动值，黑暗球显示已蓄伤害。</p>':'<p>球位全空。生成充能球后，从第一颗开始激发。</p>'}</section>`
+}
+
+;
 // orders
+
 
 
 
@@ -7370,6 +7441,7 @@ function orderTarget(g,p,play,c,rows){
 }
 function playChanges(play){
   const changes=[]
+  if(play.slotsBefore!=null)changes.push('球位 '+orbSlotText(play.slotsBefore,play.slotsAfter))
   if(play.guard)changes.push('自身格挡 '+signed(play.guard))
   const c=cards[play.key]
   if(play.vulStacks!=null)changes.push('易伤 '+play.vulStacks+' 层')
@@ -7834,6 +7906,7 @@ function retimeCues(factor){
 
 
 
+
 function seatPin(id){
   return `<i class="seat-pin pin-${id}">${id+1}</i>`
 }
@@ -7904,7 +7977,8 @@ function traceStep(g,p,step,index,live){
     const aid=g.players[play.to].team===p.team
     routes.push({id:play.to,kind:aid?'aid':play.to===g.me?'danger':'strike',value:'',text:'→ '+seatText(g,play.to)})
   }
-  const detail=[play.guard&&'格挡 +'+play.guard,play.power&&'力量 '+(play.power>0?'+':'')+play.power,play.draw&&'抽 '+play.draw,
+  const detail=[play.slotsBefore!=null&&'球位 '+orbSlotText(play.slotsBefore,play.slotsAfter),
+    play.guard&&'格挡 +'+play.guard,play.power&&'力量 '+(play.power>0?'+':'')+play.power,play.draw&&'抽 '+play.draw,
     play.hp&&'生命 '+(play.hp>0?'+':'')+play.hp].find(Boolean)
   const label=(c?.name||'卡牌')+(detail?' · '+detail:'')
   const text=[index+1+' '+label,...routes.map(t=>t.text)].join(' ')
@@ -10362,66 +10436,8 @@ function travelScreen(g,p,top){
 }
 
 ;
-// orbs
-
-
-
-// Keep the shapes distinct even when colour is hard to see.
-const orbGlyphs={
-  lightning:'<path d="M14 1 3.8 14H11L9 23 20.4 9H13Z"/>',
-  frost:'<path fill="none" d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l3.7-1-1-4M20 13l-3.7 1 1 4M4 13l3.7 1-1 4M20 11l-3.7-1 1-4"/>',
-  dark:'<path d="M17 3a10 10 0 1 0 4 13A8 8 0 0 1 17 3Z"/><path d="m17 7 1.1 2.9L21 11l-2.9 1.1L17 15l-1.1-2.9L13 11l2.9-1.1Z" stroke="none"/>',
-  plasma:'<circle cx="12" cy="12" r="2.4"/><g fill="none" transform="rotate(42 12 12)"><ellipse cx="12" cy="12" rx="4.3" ry="11"/><ellipse cx="12" cy="12" rx="11" ry="4.3"/></g>',
-  glass:'<path fill="none" d="M2 9 7 3h10l5 6-10 12ZM2 9h20M7 3l5 18 5-18"/>'
-}
-function orbReadout(k,o){
-  const scale=o.type==='frost'&&k.round.doubleGuard?2:1
-  const name=orbNames[o.type],passive=orbValue(k,o)*scale,evoke=orbValue(k,o,true)*scale
-  const [pass,burst]={
-    lightning:['随机敌人 '+passive+' 伤害','随机敌人 '+evoke+' 伤害'+(k.powers.雷霆?'，雷霆再打 '+k.powers.雷霆:'')],
-    frost:['格挡 '+passive,'格挡 '+evoke],
-    dark:['蓄能 +'+passive,'生命最低的敌人 '+evoke+' 伤害'],
-    plasma:['轮初能量 +'+passive,'能量 +'+evoke],
-    glass:['群伤 '+passive+'，随后衰减 1','群伤 '+evoke]
-  }[o.type]
-  // Dark accumulates damage. Its stored charge is more useful than the
-  // constant growth rate when deciding whether to evoke it now.
-  const value=o.type==='dark'?evoke:passive
-  return {name,pass,burst,value}
-}
-function orbIcon(type,value){
-  return `<span class="orb-core ${type}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${orbGlyphs[type]}</svg><b>${value}</b></span>`
-}
-function orbRack(p){
-  const k=p.kit
-  if(!k?.slots||!p.hp)return ''
-  const rows=k.slots>6?Math.ceil(k.slots/2):k.slots
-  const labels=[]
-  const slots=Array.from({length:k.slots},(_,i)=>{
-    const o=k.orbs[i]
-    if(!o)return '<span class="orb-slot vacant" aria-hidden="true"></span>'
-    const {name,pass,burst,value}=orbReadout(k,o)
-    const label=(i===0?'最右侧 · 下次激发 · ':i===k.orbs.length-1?'最左侧 · ':'')+name+'球　被动 '+pass+'　激发 '+burst
-    labels.push(label)
-    return `<span class="orb-slot" data-orb="${o.type}" title="${esc(label)}">${orbIcon(o.type,value)}</span>`
-  }).join('')
-  const label='充能球 '+k.orbs.length+'/'+k.slots+'，集中 '+k.focus+'。'+labels.join('。')
-  return `<span class="orb-space"><button type="button" class="orb-rack${k.slots>6?' double':''}" data-act="unit" data-i="${p.id}" aria-label="${esc(label)}" style="--rows:${rows}">${slots}</button></span>`
-}
-function orbDetails(k){
-  if(!k?.slots)return ''
-  const rows=k.orbs.map((o,i)=>{
-    const {name,pass,burst,value}=orbReadout(k,o)
-    const edge=i===0?'最右侧':i===k.orbs.length-1?'最左侧':''
-    return `<div class="orb-entry">${orbIcon(o.type,value)}<b>${name}${edge?'<small>'+edge+'</small>':''}</b><span>${pass}</span><span>${burst}</span></div>`
-  }).join('')
-  return `<section class="orb-details"><h4>充能球 ${k.orbs.length} / ${k.slots}　集中 ${k.focus}</h4>
-    ${rows?'<div class="orb-entry orb-heading"><span>激发顺序</span><span>被动</span><span>激发</span></div>'+rows+
-      '<p>金圈是牌面所说的「最右侧」，槽满时优先激发。球上数字是被动值，黑暗球显示已蓄伤害。</p>':'<p>球位全空。生成充能球后，从第一颗开始激发。</p>'}</section>`
-}
-
-;
 // aim
+
 
 
 
@@ -10538,7 +10554,12 @@ function dragForecast(g,index,to){
         if(freed||after<left)values.push({label:'拔箭',n:left+' → '+(freed?'收回':after),tone:'up'})
       }
     }
-    for(const [key,label] of Object.entries(aimResources))add(own+label,actor.kit[key]-p.kit[key])
+    for(const [key,label] of Object.entries(aimResources)){
+      const delta=actor.kit[key]-p.kit[key]
+      if(key==='slots'&&(c.slots||delta)){
+        values.push({label:own+label,n:orbSlotText(p.kit.slots,actor.kit.slots),tone:delta>0?'up':delta<0?'down':''})
+      }else add(own+label,delta)
+    }
     for(const [key,label] of Object.entries({guard:'格挡',draw:'抽牌',summon:'召唤',stars:'辉星',blast:'群伤'})){
       add(own+'下轮'+label,(actor.kit.next[key]||0)-(p.kit.next[key]||0))
     }
@@ -11308,6 +11329,10 @@ function liveText(g,p,c,index){
   })
   const v=values[0]
   if(!v)return ''
+  if(c.code==='扩容'&&index!=null&&p.kit){
+    const slots=dragForecast(g,index,p.id)?.values.find(a=>a.label==='球位')
+    if(slots)return '球位 '+slots.n
+  }
   if(values.some(e=>e.randomReplay))return '复打伤害随机'
   if(c.hit||c.type==='攻击'&&v.hit){
     if(c.random&&v.replayHits&&values.length>1)return '随机目标 · 复打'
@@ -11364,6 +11389,8 @@ function turnButton(g,p,orders){
     }
     return button('turn','我的出牌','已出 0 / '+g.rules.limit)
   }
+  if(play.slotsBefore!=null&&card?.code==='扩容')
+    return button('turn',esc(card.name),playChanges(play).split(' · ')[0])
   const shots=attackRows(currentOrders(g,p,orders))
   const delayed=g.rules.mode!=='clash'
   const hits=delayed?shots:shots.filter(a=>a.m.step===count-1)
@@ -13077,7 +13104,7 @@ function render(){
     if(input){input.focus({preventScroll:true});input.setSelectionRange(...selection)}
   }
   if(screen==='fight'&&prefs.assist)showAdvice(app,game,selected)
-  if(!pop)markSpaceConfirmation()
+  markSpaceConfirmation(app)
   handScrollControls()
   refreshClock()
 }
@@ -13792,7 +13819,7 @@ function show(id){
     const input=document.querySelector(id==='profile'||joinCode?'#nickname':'#roomcode')
     input.focus();input.select()
   }else{
-    const confirm=markSpaceConfirmation()
+    const confirm=markSpaceConfirmation(layers)
     const entry=confirm||layers.querySelector('button')
     entry?.focus({preventScroll:true})
   }
@@ -14127,8 +14154,8 @@ document.addEventListener('click',e=>{
   const el=actOf(e.target)
   if(el&&!el.disabled)clickAction(el)
 })
-function markSpaceConfirmation(){
-  const confirm=spaceConfirmation()
+function markSpaceConfirmation(root){
+  const confirm=spaceConfirmation(root)
   if(confirm){
     confirm.setAttribute('aria-keyshortcuts','Space')
     if(prefs.keys)confirm.setAttribute('data-space-hint','')
@@ -14137,8 +14164,8 @@ function markSpaceConfirmation(){
 }
 // Only opt in deliberate confirmations. The enabled button owns validation,
 // including incomplete rewards, shop purchases and mandatory card choices.
-function spaceConfirmation(){
-  if(pop){
+function spaceConfirmation(root){
+  if(root===layers){
     if(pop==='seat'&&!editing?.away)return layers.querySelector('[data-act="confirm-seat"]:enabled')
     if(pop==='advanced'||pop==='lobby-rules')return layers.querySelector('[data-act="adv-ok"]:enabled')
     return null
@@ -14183,7 +14210,7 @@ document.addEventListener('keydown',e=>{
   }
   if(pop){
     if(space){
-      const confirm=spaceConfirmation()
+      const confirm=spaceConfirmation(layers)
       // A rules pill keeps focus after a change. Pressing it again would
       // just re-select the same value. Other controls retain native Space.
       if(confirm&&(!actOf(e.target)||e.target.closest?.('[data-act="choose"][aria-pressed="true"]'))&&
@@ -14211,7 +14238,7 @@ document.addEventListener('keydown',e=>{
       app.querySelector('.unit.eligible:hover .unit-face')?.click()
       return
     }
-    spaceConfirmation()?.click()
+    spaceConfirmation(app)?.click()
     return
   }
   if(!game)return
