@@ -1,5 +1,337 @@
-{const s=document.createElement("style");s.textContent="*{box-sizing:border-box}\n:root{color-scheme:dark;--ink:#10182b;--paper:#fff4d7;--light:#ffe7af;--gold:#ffc36b;--pale:#ffe09a;--panel:#19273c;--edge:#ffffff24;--muted:#b4bfd2;--font:\"Microsoft YaHei UI\",\"PingFang SC\",\"Noto Sans CJK SC\",sans-serif;--serif:\"STKaiti\",\"KaiTi\",\"Kaiti SC\",\"SimSun\",serif;--mono:Georgia,serif}\nbody{margin:0;background:var(--ink);font:15px/1.55 var(--font);color:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}\nh1,h2,h3,h4,p,nav{margin:0}\nstrong,b{font-weight:700}\nh2,h3{font-weight:bold}\nh2{font-size:23px;letter-spacing:1px}\nh3{font-size:18px}\nh4{font-size:14px;font-weight:500;color:#d1dced}\nbutton,input{font:inherit;color:inherit}\nbutton{background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;transition:color .15s,background-color .15s,box-shadow .15s,transform .15s,border-color .15s;line-height:1.35;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}\nbutton:focus-visible,input:focus-visible{outline:3px solid #ffe797;outline-offset:3px}\nbutton:hover:enabled{color:#fff5c9}\nbutton:active:enabled{transform:translateY(2px)}\nbutton:disabled{opacity:.48;cursor:default}\n.ico{flex-shrink:0;align-self:center;vertical-align:middle}\nbutton small{display:block}\nsmall{font-size:12px;color:var(--muted)}\n*{scrollbar-width:thin;scrollbar-color:#5f728a transparent}\n#app{isolation:isolate}\n.screen,.loading{width:100%;height:100vh;height:100dvh;position:relative;overflow:auto}\n.loading{display:grid;place-items:center;color:var(--gold)}\n.screen>header,.tools,.tool,.profile,.subnav,.home footer,.topline>div,.hud>div,.live-stats,.live-stats b,.section-title,.seat-strip,.lineup,.dialog>header,.option,.seat-head,.invitation,.share>div,.seat-action,.bio,.result-actions,.result-links{display:flex;align-items:center}\n.screen>header,.home footer,.section-title,.lineup,.dialog>header,.option,.seat-head,.invitation{justify-content:space-between}\n.pawn,.art{display:inline-block;flex-shrink:0;aspect-ratio:1;background-image:url(\"./art/pawns.webp?v=38cdf0dea2cf0b49\");background-position:var(--x) var(--y);background-size:300% 200%;background-repeat:no-repeat;vertical-align:middle;pointer-events:none}\n.pawn.hero-piece{background-image:url(\"./art/heroes.webp?v=80dad7470dd297eb\")}\n.art{background-image:url(\"./art/ink.webp?v=a2a34fa06218b8ba\");background-size:600% 600%}\n.unknown{background:none;display:grid;place-items:center}\n.tools{gap:10px}\n.tool{width:40px;height:40px;border:1px solid var(--edge);background:#132037b0;color:#fcebcf;border-radius:10px;flex-shrink:0}\n.tool:hover:enabled,.secondary:hover:enabled{background-color:#344661;border-color:#d6b474}\n.text-btn{color:#eed19b;font-size:14px;min-height:30px}\n.primary,.secondary{border-radius:8px;min-height:42px;padding:9px 20px;font-size:16px;font-weight:600;letter-spacing:.04em}\n.primary,.menu-btn.gold{background:linear-gradient(175deg,#ffda88,#ffb654 65%,#fa9a46);color:#35211b;text-shadow:0 1px #fff3bf5c;border:1px solid #ffdf9a;box-shadow:inset 0 0 0 2px #db88391c,0 3px #a45431,0 6px 12px #04081966}\n.primary{min-height:49px}\n.primary:hover:enabled,.menu-btn.gold:hover:enabled{color:#24170e;background:linear-gradient(175deg,#ffeab0,#ffc262 70%,#ffaf51);box-shadow:0 3px #ba6537,0 0 24px #ffc46930}\n.secondary{border:1px solid #58667d;background:#263650;color:#f4ead5}\n.wide{width:100%;margin-top:18px}\n.danger-text{color:#ff968b}\n.home{overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#141d34 url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center center/cover no-repeat}\n.home>header,.home footer{position:absolute;left:3.6%;right:3.6%;z-index:2}\n.home>header{top:max(24px,4%,env(safe-area-inset-top))}\n.home footer{bottom:max(20px,3%,env(safe-area-inset-bottom));color:#bdc6d8;font-size:13px}\n.home footer small{font:12px Georgia;letter-spacing:2px;color:#d7d7d7}\n.home .tool,.home .profile{border-color:#fff0d644;border-radius:50%;background:#10192d9e;box-shadow:0 2px 0 #0d132a55}\n.home .tool{width:43px;height:43px}\n.home .profile{padding:4px 14px 4px 5px;border-radius:24px;gap:12px}\n.home .profile .pawn{width:34px}\n.home .profile .unknown .ico{display:block;width:80%;height:auto}\n.home .profile .ico{color:#f1cc8d}\n.home .profile:hover{border-color:var(--gold)}\n.home .profile span{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.titlemenu{text-align:center;padding:24px 0 0;width:clamp(460px,42vw,730px);margin-left:clamp(0px,5vw,125px);position:relative;z-index:1;align-self:flex-start}\n.titlemenu h1{width:min(94%,79vh);margin:auto;filter:drop-shadow(0 3px #803e28) drop-shadow(0 5px 5px #070d1c)}\n.titlemenu h1 svg{display:block;width:100%;height:auto}\n.latin{display:flex;align-items:center;justify-content:center;gap:15px;color:#ffc36b;margin:clamp(8px,1.8vh,24px) auto 0}\n.latin .ico{fill:#ff9b44;filter:drop-shadow(0 0 8px #f5944e80)}\n.latin i,.round-title i{position:relative;background:linear-gradient(90deg,transparent,#ffcf83);width:12%;height:1px}\n.latin i:last-child,.round-title i:last-of-type{transform:scaleX(-1)}\n.latin i:after,.round-title i:after{content:\"\";background:currentColor;position:absolute;right:0;top:0;width:6px;height:6px;transform:translateY(-50%) rotate(45deg)}\n.mainnav{width:clamp(274px,22vw,350px);margin:auto;display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}\n.saved-match{display:grid;grid-template-columns:1fr auto;gap:10px}\n.saved-match .menu-btn{letter-spacing:.06em}\n.saved-match .menu-btn .ico:last-child{display:none}\n.saved-match .menu-btn .ico:first-child{position:static;width:20px}\n.saved-match .menu-btn:hover:enabled{transform:none}\n.abandon{padding:0 12px;font-size:14px;color:#ffd1bd;border:1px solid #c68a74aa;background:#241c2be6;border-radius:9px}\n.abandon:hover:enabled{background:#572d32;border-color:#ffad8a}\n.menu-btn{height:clamp(52px,7.2vh,74px);font-weight:700;font-size:clamp(18px,1.5vw,24px);letter-spacing:.17em;position:relative;border:1px solid #8290a9;background:linear-gradient(115deg,#32425f,#263552 55%,#212d47);border-radius:9px;box-shadow:0 4px 0 #0b1325,0 6px 15px #070e2238,inset 0 0 0 3px #172239;transition:transform .2s ease,border-color .2s}\n.menu-btn:before{content:\"\";position:absolute;inset:4px;border:1px solid #f0e1bf21;border-radius:5px;pointer-events:none}\n.menu-btn.gold:before{border-color:#914b2b63}\n.menu-btn .ico{position:absolute;left:9%;color:#efc489}\n.menu-btn .ico:last-child{right:9%;left:auto;transition:transform .15s;opacity:.62}\n.menu-btn.gold .ico{color:#533224}\n.menu-btn:hover:enabled{transform:translateX(5px);border-color:#ffc974}\n.menu-btn:hover .ico:last-child{transform:translateX(4px);opacity:1}\n.subnav{justify-content:center;gap:clamp(16px,1.6vw,26px);margin-top:clamp(25px,4.5vh,64px);font-size:clamp(14px,1.1vw,17px);color:#f0dfc3}\n.subnav i{height:15px;width:1px;background:#a8a3a85c}\n.subnav button:hover,.home footer button:hover{color:var(--gold)}\n.subnav .ico{color:#dda869}\n.motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.motes i{position:absolute;bottom:-6vh;width:4px;height:5px;border-radius:0 80%;background:#ffba50;opacity:0;animation:drift 14s linear infinite}\n@keyframes drift{0%{opacity:0;transform:rotate(0)}20%{opacity:.65}75%{opacity:0}100%{transform:translate(-19vw,-82vh) rotate(350deg)}}\n.interior{background:linear-gradient(115deg,#0d1528f5,#152037bc 64%,#152137d9),url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center/cover fixed;isolation:isolate;padding-bottom:24px}\n.topline{width:min(1190px,94%);margin:auto;height:clamp(68px,10vh,100px)}\n.topline>div,.hud>div{gap:14px}\n.prematch{padding-bottom:0;scroll-padding-bottom:110px}\n.prematch .topline,.workbench{width:min(1110px,94%)}\n.prematch .topline{height:clamp(58px,8dvh,84px)}\n.workbench{margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}\n.panel,.dialog{border:1px solid #68778a80;box-shadow:0 10px 30px #0309154f,inset 0 1px #f7eedd09;background:linear-gradient(120deg,#1c2b43f7,#172438f7);border-radius:16px}\n.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,2.6vw,32px);padding:clamp(14px,2.2vh,26px) clamp(18px,2.2vw,32px);align-items:start}\n.picker{min-width:0;container:picker / inline-size}\n.setup .rule-form{grid-area:1/2/3/3;border-left:1px solid var(--edge);padding-left:clamp(18px,2.6vw,32px);min-width:0;align-self:stretch}\n.setup .lineup-rules{grid-column:1;min-width:0}\n.setup .rule-form:has(.keep-options)>h4,.setup .rule-form:has(.keep-options) .pace-picker{margin-top:12px}\n.setup .lineup-rules h4{color:var(--paper);font-weight:700;margin-bottom:7px}\n.setup .lineup-rules .formats{margin:0 0 13px}\n.setup .pace-picker{margin-top:clamp(12px,2.4vh,22px)}\n.setup .rule-text{min-height:0;line-height:1.55;margin-top:5px;padding:0}\n.setup .bonus-label{font-size:13px;color:var(--pale);line-height:1.5}\n.setup .rule-form>h4{margin:clamp(12px,2.4vh,22px) 0 7px}\n.setup .pack-access{justify-content:flex-start;gap:22px}\n.setup .pack-access button{font-size:13px;color:#c5d4e7}\n.setup .ability{padding:9px 14px}\n.setup .ability p{margin-top:3px;line-height:1.55}\n.setup .formats{margin:13px 0}\n.setup .formats button,.setup .pills button{border-color:#53658061;background:#293a53;min-height:36px;padding:6px 4px}\n.setup :is(.formats,.pills) button:hover{background:#354860;border-color:#b6c7db99}\n.setup :is(.formats,.pills) button.active{background:#503d30;border-color:#efb967;color:#ffda8e;box-shadow:none}\n.setup .formats .active small{color:var(--pale)}\n.setup .school-grid button{border-width:1px;border-color:#51627a;padding:7px 2px;gap:3px}\n.setup .school-grid button.active,.setup .school-grid button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}\n.setup .school-grid:not(.only-one) .pawn{height:clamp(54px,calc(16vh - 56px),116px);width:auto}\n.setup .school-grid:not(.only-one) span:not(.pawn){white-space:normal;overflow-wrap:anywhere;line-height:1.3}\n.workbench>.lineup{position:sticky;bottom:0;z-index:2;gap:18px;padding:10px clamp(16px,2.2vw,30px) max(13px,env(safe-area-inset-bottom));\n  background:#15233a;box-shadow:0 -6px 22px #050c184f;border-color:#536884}\n.workbench .seating{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:14px}\n.workbench .seating h4{margin:0;white-space:nowrap}\n.workbench .seat-strip{flex:1;max-width:720px}\n.workbench .seat-strip button{background:#1b3049;padding:5px 9px}\n.workbench .seat-strip button.rival{background:#292e40}\n.workbench .seat-strip button>span:not(.pawn){min-width:0}\n.workbench .seat-strip button b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.workbench .seat-strip .pawn{width:36px}\n.workbench .seat-strip .pawn svg{width:100%;height:auto}\n.workbench .seat-strip{min-width:0}\n.workbench .seat-strip:has([data-i=\"3\"]) button{padding-inline:6px;gap:4px}\n.workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:13px}\n.workbench .seat-strip:has([data-i=\"3\"]) .pawn{width:30px}\n.workbench .seat-strip button small{margin:1px 0 0}\n.workbench .seat-strip:not(:has([data-i=\"2\"])){max-width:366px}\n.section-title h3,.selection h2{display:flex;gap:10px;align-items:center;letter-spacing:1px}\n.section-title h3:before{content:\"\";width:4px;height:18px;background:var(--gold);border-radius:3px}\n.picker .school-heading{justify-content:flex-start;gap:12px;min-height:30px}\n.school-heading .text-btn{margin-left:auto;gap:5px;white-space:nowrap}\n@container picker (max-width:375px){\n .picker .school-heading{gap:8px}\n .school-heading h3{font-size:16px;letter-spacing:0;gap:6px}\n .school-heading .text-btn{font-size:13px;gap:4px}\n}\n@container picker (max-width:315px){\n .school-heading .text-btn .ico{display:none}\n .school-heading .text-btn{font-size:12px}\n .picker .school-heading{gap:5px}\n}\n.school-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px auto}\n/* Four equal choices above three centered ones, including the random pick. */\n.school-grid.seven-roles{grid-template-columns:repeat(8,minmax(0,1fr))}\n.school-grid.seven-roles button{grid-column:span 2;min-width:0}\n.school-grid.seven-roles button:nth-child(5){grid-column:2/span 2}\n.school-grid .unknown .i-dice{width:70%;height:auto;transform:rotate(-12deg);color:var(--pale);filter:drop-shadow(0 3px 4px #09132466)}\n@container picker (max-width:394px){\n  .setup .school-grid.seven-roles button{font-size:clamp(12px,3.9cqw,13px)}\n}\n.school-grid button{position:relative;flex-direction:column;gap:4px;background:radial-gradient(ellipse at center 80%,color-mix(in srgb,var(--accent) 23%,#152132),#101b30);padding:10px 0;border-radius:12px;border:2px solid #4a5a70;font-weight:700}\n.school-grid .pawn{height:clamp(79px,11vh,128px);max-width:98%}\n.school-grid .active,.school-grid button:hover{border-color:var(--accent);color:var(--paper);background:linear-gradient(#162438,color-mix(in srgb,var(--accent) 35%,#17223a))}\n.school-grid button:hover .pawn{transform:translateY(-4px)}\n.school-grid .ico.i-check{position:absolute;right:6px;top:6px;color:var(--accent)}\n.ability{padding:13px 18px;background:#101c2e;border-left:3px solid var(--accent);border-radius:0 8px 8px 0}\n.ability h3{color:var(--accent);display:flex;align-items:center;gap:12px}\n.ability small{font:14px var(--font)}\n.ability p,.desc-text,.rule-text,.seat-form p,.room-seat p,.guide p,.info p,.dialog-scroll>p{font-size:14px;line-height:1.7;color:#c8d2e4;margin-top:5px}\n.formats,.pills{display:flex;align-items:stretch;gap:6px}\n.formats{margin:18px 0}\n.formats button,.pills button{flex:1;min-width:0;border:1px solid #435370;background-color:#25344c;color:#dce4f0;padding:10px 3px;border-radius:7px;font-size:14px;white-space:nowrap}\n.formats button{flex-direction:column;gap:3px}\n.formats button b{font:700 17px var(--mono)}\n.formats small{font-size:11px}\n.formats button:hover,.pills button:hover{border-color:#e4c28e;background-color:#354966}\n.formats .active,.pills .active{color:#ffda8e;background:#483832;border-color:#eaae5f;box-shadow:inset 0 0 0 1px #eaae5f36}\n.active small{color:#efcca0}\n.rule-form h4,.seat-form h4{margin:16px 0 8px;font-weight:bold;color:var(--paper)}\n.rule-text{min-height:42px;font-size:13px;line-height:1.65;color:var(--muted);padding:2px 0}\n.lineup{padding:18px clamp(16px,3vw,38px);gap:24px}\n.seating{flex:1;min-width:0}\n.seating h4{font-size:12px;color:var(--muted);margin-bottom:9px}\n.seat-strip{gap:9px}\n.seat-strip button{flex:1;max-width:168px;min-width:0;gap:7px;justify-content:flex-start;text-align:left;background:#142034;border:1px solid #445670;border-radius:9px;padding:7px}\n.seat-strip button:hover{border-color:var(--gold)}\n.seat-strip .pawn{width:clamp(32px,3vw,42px)}\n.seat-strip button b{font-size:14px}\n.seat-strip button small{font-size:11px;margin-top:3px}\n.seat-strip .i-edit{margin-left:auto;color:#899aaf}\n.seat-strip em,.versus{color:var(--gold);font:bold italic 15px Georgia}\n.lineup>.primary{min-width:190px}\n\n/* Rooms and panels */\n.invitation{padding:20px 30px;gap:20px}\n.invitation h4,.share small{font-size:13px;color:#c1cde0}\n.code{letter-spacing:.15em;color:var(--gold);font:bold 32px monospace}\n.share{width:min(570px,70%)}\n.share>div{gap:10px;margin-top:5px}\n.share input{font:15px monospace;color:var(--paper)}\n.share .secondary{white-space:nowrap;font-size:14px}\n.invitation.share-enabled{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,5vw,68px);padding:16px clamp(18px,3vw,30px)}\n.share-enabled>div:first-child{grid-row:1/3}\n.room-forward{min-width:0;border-bottom:1px solid var(--edge);padding-bottom:10px}\n.forward-start,.forward-ready,.share-enabled .share{display:flex;align-items:center;gap:9px}\n.forward-start{justify-content:space-between}\n.room-forward h4,.forward-ready label{color:var(--pale);font-size:14px;font-weight:600;white-space:nowrap}\n.room-forward small,.room-forward p{display:block;margin-top:4px;line-height:1.45;font-size:13px;overflow-wrap:anywhere}\n.share-enabled .secondary{min-height:39px;padding:7px 12px;white-space:nowrap;font-size:14px}\n.room-forward .forward-action{border-color:#d8a561;color:var(--pale);background-color:#47382e}\n.room-forward .forward-action:hover:enabled{background-color:#624831}\n.share-enabled .share{width:auto;min-width:0}\n.share-enabled .share>div{flex:1;min-width:0;gap:9px;margin-top:0}\n.share-enabled input{height:39px;padding:5px 10px;font:14px monospace;color:var(--paper)}\n.share-enabled #address{margin:0;max-width:clamp(104px,14vw,165px);min-height:32px}\n@media(max-width:800px){\n  .invitation.share-enabled{display:flex;align-items:stretch;padding:12px 14px;gap:9px}\n  .share-enabled>div:first-child{display:flex;align-items:center;justify-content:space-between}\n  .share-enabled input{font-size:13px}\n}\n@media(max-width:580px){\n  .forward-start,.forward-ready,.share-enabled .share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}\n  .forward-ready{grid-template-columns:minmax(0,1fr) auto auto}\n  .forward-ready input,.share-enabled .share>div{grid-area:2/1/3/-1}\n  .forward-start>div{grid-column:1/-1}\n  .forward-start button{grid-column:1/-1}\n  .share-enabled .secondary{font-size:13px;padding-inline:9px;gap:5px}\n  .share-enabled #address{max-width:165px}\n  .room-forward small,.room-forward p{font-size:12px}\n}\n@media(max-height:780px) and (min-width:801px){\n  .invitation.share-enabled{padding-block:10px;row-gap:6px}\n  .room-forward{padding-bottom:6px}\n}\n.room-slots{padding:25px;display:flex;gap:18px;justify-content:center}\n.room-seat{flex:auto;width:25%;min-width:0;text-align:center;border:1px solid #455774;background:radial-gradient(ellipse at center 35%,#354f6a,#15243a 70%);border-radius:12px;overflow:hidden;padding:16px}\n.room-seat.rival{background:radial-gradient(ellipse at center 35%,#704648,#1f2436 70%);border-color:#6d5151}\n.seat-head{font-size:12px;color:#e2d6c4}\n.room-seat>.pawn,.empty-pawn{width:min(100%,160px);aspect-ratio:1;margin:16px auto 8px}\n.room-seat>.pawn.unknown{margin-inline:auto}\n.room-seat>.unknown .ico{width:54%;height:auto;transform:rotate(-12deg);color:var(--pale);filter:drop-shadow(0 4px 5px #09132466)}\n.empty-pawn{display:grid;place-items:center;color:#91a2b7}\n.room-seat h3,.seat-head{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seat-action{min-height:42px;margin-top:14px;gap:7px;justify-content:center}\n.seat-action .secondary{padding:5px 12px;min-height:37px;font-size:14px}\n.seat-action .tool{width:35px;height:35px}\n.overlay,#toasts,#fx{position:fixed;inset:0;z-index:15}\n.overlay{background:#050a16b5;display:grid;place-items:center;padding:14px}\n.dialog{width:min(430px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:linear-gradient(140deg,#253550,#111d33 80%);border-color:#7c8293;box-shadow:0 12px 66px #030613bd;animation:fadeup .18s ease-out}\n.dialog>header{padding:16px 23px;border-bottom:1px solid var(--edge)}\n.dialog header h2{font-size:20px}\n.dialog .tool{width:34px;height:34px}\n.dialog.medium{width:min(620px,100%)}\n.dialog.big{width:min(1000px,100%)}\n.dialog-scroll{overscroll-behavior:contain;overflow:auto;padding:22px 24px 25px;min-height:0}\n.dialog.seat-dialog{width:min(500px,100%)}\n.seat-form .school-grid{gap:7px;margin-block:10px}\n.seat-form .school-grid .pawn{height:auto;width:min(80%,84px)}\n.seat-form .school-grid button{font-size:13px}\n@media(max-width:350px){\n  .seat-dialog .dialog-scroll:has(.seven-roles){padding-inline:10px}\n  .seat-form .school-grid.seven-roles button{font-size:12px}\n}\n.field-label{display:block;color:#d4dcea;font-size:14px;margin-bottom:15px}\ninput{border:1px solid #526581;background:#101b31;border-radius:8px;min-width:0;width:100%;height:45px;padding:5px 14px}\n.field-label input{margin-top:6px;color:var(--paper);font-size:17px}\n#roomcode{text-transform:uppercase;letter-spacing:3px}\n.option,.advanced .rule-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}\n.option+.option,.advanced .rule-row+.rule-row{border-top:1px solid var(--edge)}\n.option button{border-radius:30px;padding:8px 15px;background:#34445f;color:#ccd3de;font-size:13px}\n.option .on{background:#eec078;color:#162033}\n.option .on:hover:enabled{color:black}\n.rules-dialog .dialog-scroll{padding-block:9px 14px}\n.rules-dialog>footer{display:flex;flex:none;align-items:center;justify-content:flex-end;gap:14px;border-top:1px solid var(--edge);padding:12px 22px}\n.rules-dialog>footer .primary{min-width:142px;min-height:41px;padding:8px 16px;font-size:15px}\n.rules-dialog>footer .text-btn{margin-right:auto}\n.rules-dialog .section-title{margin:8px 0}\n.advanced .rule-row{padding:9px 0}\n.advanced .rule-row>b{flex:0 0 7em}\n.advanced .pills{flex:1;min-width:0}\n.advanced .rule-row b small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}\n.advanced .pills button{padding:7px 4px}\n.rule-help{margin-top:10px}\n.rule-help summary{font-size:14px;color:var(--pale);cursor:pointer;padding:5px 0}\n@media(max-width:540px),(max-height:500px){\n  .rules-dialog>header{padding:8px 14px}\n  .rules-dialog>footer{padding:9px 14px;gap:10px}\n  .rules-dialog>footer .primary{min-width:120px}\n  .advanced .rule-row>b{flex-basis:5em}\n  .advanced .rule-row{padding:7px 0}\n}\n.info p{margin:10px 0;line-height:1.85}\n.guide-dialog{height:min(86dvh,706px)}\n.guide-dialog .dialog-scroll{padding-top:0;scroll-padding-top:72px}\n.guide-find{display:flex;align-items:center;position:sticky;top:0;z-index:1;background:#1c2c46;padding:13px 0}\n.guide-find .ico{position:absolute;left:12px;color:var(--muted);pointer-events:none}\n.guide-find input{min-width:0;width:100%;min-height:40px;padding:6px 8px 6px 37px;border-radius:8px;background:#101c30;border:1px solid #617696;color:var(--paper);font-size:16px}\n.guide-find input::placeholder{font-size:14px}\n.guide-start{padding-bottom:7px}\n.guide p{margin:7px 0 10px;overflow-wrap:anywhere}\n.guide details{border-top:1px solid var(--edge)}\n.guide summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;cursor:pointer;font-size:15px;font-weight:600;color:#e3ebf7}\n.guide summary::-webkit-details-marker{display:none}\n.guide summary:after{content:'';width:7px;height:7px;border:solid #b3ceed;border-width:0 2px 2px 0;margin:0 6px 3px;transform:rotate(45deg)}\n.guide summary:hover,.guide details[open] summary{color:var(--pale)}\n.guide details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}\n.guide summary:focus-visible{outline:2px solid var(--gold)}\n.guide [hidden]{display:none}\n.guide b,.logs b,.info b{color:#ffe0a3}\n.guide p b{margin-right:10px}\n.guide .guide-empty{text-align:center;margin:24px 0;color:var(--muted)}\n.record,.logs p{display:flex;align-items:center;gap:16px;width:100%;padding:13px 0;border-bottom:1px solid var(--edge);font-size:14px}\n.record small{margin-left:auto}\n.record strong{color:var(--gold)}\n.logs p{align-items:baseline}\n.logs p b{white-space:nowrap}\n.recap section{margin-bottom:16px}\n.recap h4{border-bottom:1px solid var(--edge);color:#efbb69;padding:6px 0}\n.recap p{font-size:14px;padding-top:8px}\n.recap small{font-size:13px}\n.live-stats{justify-content:space-evenly;border-block:1px solid var(--edge);margin:15px auto;padding:12px 0}\n.live-stats b{gap:6px}\n.bio{gap:20px}\n.bio .pawn{width:92px;flex-shrink:0}\n.codex-tabs{margin-bottom:16px}\n.gallery{margin:10px auto 0;width:100%;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:16px 10px}\n.relic-library{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n.relic{background:#132034;border:1px solid #6c7583;display:flex;gap:20px;align-items:center;border-radius:12px;padding:16px;text-align:left}\n.relic .art{width:64px;border:2px solid #dfbb7b;border-radius:50%}\n.relic h3{color:var(--gold)}\n.relic p{font-size:14px;margin-top:6px;color:#d5ddef;line-height:1.6}\n.empty{color:var(--muted);padding:16px;text-align:center}\n#toasts,#fx{z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;top:12%;gap:6px}\n#fx{display:block;top:0;z-index:13;overflow:hidden}\n#toasts>div,#disconnect{background:#101827ef;color:#ffe9bc;box-shadow:0 6px 18px #0012;border-radius:12px;border:1px solid #c7a872;padding:10px 20px;font-size:14px;animation:fadeup .2s ease-out}\n#disconnect{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:200;white-space:nowrap}\n#address{max-width:180px;background-color:#132137;color:var(--paper);border:1px solid var(--edge);border-radius:5px;margin-left:8px;font-size:13px;padding:2px 4px}\n@media(max-width:530px){#address{max-width:110px;font-size:12px;margin-left:5px}}\n@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}\n@media(max-height:780px) and (min-width:801px){\n  .topline{height:63px}\n  .workbench{gap:10px}\n  .setup{padding:14px 24px}\n  .school-grid .pawn{height:80px}\n  .school-grid{margin:12px 0}\n  .rule-form h4{margin:12px 0 5px}\n  .formats{margin:12px 0}\n  .formats button,.pills button{padding-block:8px}\n  .lineup{padding-block:12px}\n  .rule-text{min-height:36px}\n  .mainnav{gap:12px}\n  .subnav{margin-top:25px}\n}\n@media(max-width:990px){\n  .titlemenu{margin-left:0}\n  .seat-strip .i-edit{display:none}\n  .seat-strip button{justify-content:center}\n  .setup{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:16px;gap:16px}\n  .workbench .seating h4{display:none}\n  .school-grid .pawn{height:auto;width:80%}\n  .room-seat{padding:10px}\n  .room-slots{gap:10px;padding:16px}\n  .lineup>.primary{min-width:150px}\n  .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}\n}\n@media(max-width:800px){\n  .home{background-position:60% center}\n  .titlemenu{width:54%;min-width:330px}\n  .mainnav{width:246px}\n  .topline{height:65px}\n  .topline .tools{gap:5px}\n  .topline .tool,.home .tool{width:36px;height:36px}\n  .topline h2{font-size:20px}\n  .workbench,.prematch .topline{max-width:600px}\n  .workbench{gap:10px}\n  .setup{display:flex;flex-direction:column;gap:14px;padding:14px}\n  .setup>div{width:100%}\n  .setup .rule-form{padding:12px 0 0;border:0;border-top:1px solid var(--edge)}\n  .setup .rule-form>h4{margin:12px 0 6px}\n  .setup .school-grid:not(.only-one) .pawn{height:clamp(39px,11vw,60px)}\n  .school-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}\n  .school-grid button{padding:5px 0;font-size:12px}\n  .school-grid .i-check{width:13px;height:13px;top:0;right:0;background:#192433;border-radius:50%}\n  .ability{padding:8px 12px}\n  .ability h3{font-size:16px}\n  .ability p{font-size:13px}\n  .lineup{flex-direction:column;padding:14px;gap:15px}\n  .seating,.lineup>.primary,.lineup>div{width:100%}\n  .workbench>.lineup{padding:8px 10px max(10px,env(safe-area-inset-bottom));gap:10px;flex-direction:row;border-radius:12px}\n  .workbench .lineup>.primary{width:auto;min-width:116px;min-height:44px;padding:7px 12px;font-size:15px;white-space:nowrap}\n  .workbench .seat-strip{gap:4px}\n  .workbench .seat-strip button{padding:5px 3px;gap:3px;min-height:44px;text-align:center}\n  .workbench .seat-strip button b{font-size:12px}\n  .seat-strip em{font-size:10px}\n  .workbench .seat-strip .pawn{width:28px}\n  .seat-strip small{white-space:nowrap;font-size:10px}\n  .formats{margin:10px 0}\n  .formats button,.pills button{padding:8px 2px;font-size:13px}\n  .formats small{font-size:10px}\n  .rule-form h4{margin:10px 0 6px}\n  .rule-text{min-height:unset}\n  .room-slots{display:grid;grid-template-columns:1fr 1fr;padding:10px}\n  .room-seat{width:auto}\n  .room-seat>.pawn,.empty-pawn{width:86px;margin:8px 0 0}\n  .empty-pawn{margin-left:auto;margin-right:auto}\n  .seat-action{margin-top:5px}\n  .invitation{flex-direction:column;gap:8px;align-items:stretch;padding:16px}\n  .share,.share input{width:100%}\n  .share input{font-size:12px}\n  .code{font-size:26px}\n  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}\n  .relic-library{grid-template-columns:1fr}\n  .codex-tabs .pills{display:grid;grid-template-columns:repeat(4,1fr)}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .home{--cover-height:51vh;justify-content:flex-end;align-items:center;background-position:91% top;background-size:auto var(--cover-height);background-color:#131d33}\n  .home:has(.saved-match){--cover-height:clamp(57vw,100vh - 475px,51vh)}\n  .home:before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent calc(var(--cover-height)*.4),#15203622 calc(var(--cover-height)*.58),#141e33 var(--cover-height),#0e172b 99%);pointer-events:none}\n  .titlemenu{margin:auto 0 0;align-self:center;padding-top:0;padding-bottom:max(75px,9vh);width:100%;min-width:0}\n  .titlemenu h1{width:min(89%,420px)}\n  .home>header{top:max(14px,env(safe-area-inset-top))}\n  .home .profile{padding:3px 10px 3px 4px;gap:6px;font-size:13px}\n  .home .profile .pawn{width:27px}\n  .tools{gap:6px}\n  .home .tool,.home .profile{background:#0f1d33d4}\n  .latin{margin-top:9px}\n  .mainnav{gap:14px;width:min(72vw,310px)}\n  .menu-btn{height:clamp(41px,6.5vh,61px);font-size:17px}\n  .subnav{margin-top:26px}\n  .home footer{bottom:20px}\n  .fullscreen{display:none}\n}\n@media(max-width:570px){\n  .gallery{grid-template-columns:1fr 1fr;gap:12px 6px}\n  .dialog-scroll{padding:14px}\n  .dialog>header{padding:11px 15px}\n  .dialog h2{font-size:17px}\n  .overlay{padding:9px}\n  .advanced .rule-row{font-size:13px;gap:10px}\n  .advanced .pills{gap:4px}\n  .advanced .pills button{font-size:12px}\n  .relic{gap:12px;padding:12px}\n  .record{gap:6px;font-size:12px}\n}\n@media(max-height:610px) and (orientation:landscape){\n  .home .titlemenu{width:50%;padding:0 0 0 6vw;min-width:300px}\n  .titlemenu h1{width:min(90%,65vh)}\n  .home>header{top:10px;left:2%;right:2%}\n  .home .profile{max-width:40px;padding:0;gap:0;height:40px}\n  .home .profile .ico,.home .profile span:not(.pawn){display:none}\n  .home footer{bottom:8px;font-size:11px}\n  .latin{margin-top:4px}\n  .latin .ico{height:16px}\n  .mainnav{gap:9px;width:220px}\n  .menu-btn{height:10vh;font-size:15px}\n  .menu-btn .ico{width:20px}\n  .subnav{font-size:12px;margin-top:16px}\n}\n.reduce *, .reduce *:before,.reduce *:after{animation:none!important;transition:none!important}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n\n/* The active library can change without reloading the page. */\n.titlemenu .latin{margin-bottom:clamp(12px,2.4vh,28px)}\n.pack-toggle{color:#ffe4b5;background:#111a31b5;border:1px solid #eed4a444;border-radius:30px;font-size:13px;padding:7px 15px;margin-bottom:clamp(12px,2.7vh,30px);gap:8px}\n.pack-toggle:hover{border-color:#f3c178}\n.pack-toggle span{max-width:148px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#fff5dc}\n.pack-now,.pack-actions,.file-row,.select-pack,.pack-access{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.pack-now{border:1px solid #877454;background:#172335;padding:12px 16px;border-radius:10px;color:var(--gold)}\n.pack-now small{display:block}\n.pack-form p{font-size:14px;color:#ccdaea;line-height:1.7;margin:12px 0}\n.file-row label{display:flex;align-items:center;gap:5px;cursor:pointer}\n.file-row label:hover{border-color:var(--gold)}\n.file-row .secondary,.select-pack .secondary{font-size:14px;padding:8px 13px}\n.pack-form textarea{width:100%;resize:vertical;margin-top:12px;color:var(--paper);font:14px/1.55 var(--font);padding:12px;min-height:115px;border:1px solid #526580;border-radius:8px;background:#0e192d}\n.pack-form textarea:focus{outline:2px solid var(--gold)}\n#check-pack{white-space:pre-line;font-size:13px;max-height:128px;overflow:auto;margin:7px 0 12px}\n#check-pack.bad{color:#ffaaa0}\n#check-pack.good{color:#a6e9ae}\n.pack-actions>*{flex:1;min-height:42px}\n.select-pack{border-top:1px solid var(--edge);margin:22px 0 12px;padding-top:16px;gap:10px}\n.pack-access{justify-content:space-between;margin-top:7px}\n.school-grid.only-one{grid-template-columns:1fr}\n.school-grid.many-roles{max-height:36vh;overflow-y:auto}\n.school-grid button span:not(.pawn){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.school-grid.only-one button{padding-block:20px}\n.school-grid.only-one button .pawn{height:clamp(120px,19vh,200px)}\n.school-grid.only-one .i-check{display:none}\n.codex-tabs .pills{flex-wrap:wrap}\n.codex-tabs .pills button{min-width:72px}\n.codex-tabs{max-height:27vh;overflow:auto}\n.pawn.custom-image,.pawn.emblem{background:none;position:relative}\n.custom-image img,.card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}\n.pawn.emblem{container-type:inline-size;color:#ffdfad;display:inline-grid;place-items:center;background:radial-gradient(circle,#33445f 0 38%,#141e31 39% 48%,var(--seal) 49% 51%,#172338 52% 56%,transparent 57%);filter:drop-shadow(0 3px 4px #0a0f2466);font:bold 22px var(--serif)}\n.pawn.emblem .ico{width:44%;height:44%;color:var(--seal);stroke-width:1.55}\n.unit .pawn.emblem{font-size:clamp(26px,4.3vw,76px)}\n.school-grid .pawn.emblem{font-size:34px}\n.seat-strip .pawn.emblem,.tr .emblem,.profile .emblem{font-size:14px}\n.rival .pawn.emblem,.room-seat.rival .pawn.emblem{--seal:#ff9076!important;color:#ffb7a6}\n.friend .pawn.emblem,.room-seat.friend .pawn.emblem{--seal:#8bd7ff!important;color:#caeeff}\n@media(max-width:900px){\n  .school-grid.only-one button{flex-direction:row;gap:12px;padding-block:10px}\n  .school-grid.only-one button .pawn{height:73px}\n  .pack-access{margin-top:2px}\n  .codex-tabs .pills button{min-width:0}\n}\n@media(max-width:520px){\n  .school-grid.many-roles{grid-template-columns:repeat(4,minmax(0,1fr))}\n  .file-row{gap:10px}\n  .file-row .text-btn,.file-row label,.select-pack .secondary{font-size:13px}\n  .pack-toggle{font-size:12px;padding:6px 12px}\n  .pack-actions .primary,.pack-actions .secondary{padding:8px 6px;font-size:14px}\n}\n@media(max-height:620px){\n  .titlemenu .latin{margin-bottom:7px}\n  .pack-toggle{font-size:12px;padding:4px 12px;margin-bottom:10px}\n  .home .subnav{margin-top:14px}\n}\n@media(max-width:370px),(max-height:610px) and (orientation:landscape){\n  .abandon{font-size:13px;padding:0 8px}\n  .saved-match{gap:7px}\n  .saved-match .menu-btn{font-size:15px;gap:4px}\n}\n@media(max-height:355px) and (orientation:landscape){\n  .home footer{left:55%}\n}\n@media(orientation:portrait) and (max-height:710px){\n  .home .titlemenu{padding-bottom:54px}\n  .home .mainnav{gap:10px}\n  .titlemenu .latin{margin-bottom:9px}\n  .home .subnav{margin-top:16px}\n}\n\n.starter-summary{font-size:13px;line-height:1.5;color:var(--muted);margin-top:6px}\n.starter-summary b{color:#d3deeb;font-weight:500}\n.starter-summary strong{font-weight:600;color:var(--gold)}\n.ability .starter-summary{border-top:1px solid #7586a03b;margin-top:6px;padding-top:5px;font-size:13px}\n.keep-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin-top:4px}\n.deck-option{min-height:34px;color:#cfdef1;font-size:13px;gap:6px}\n.deck-option i{display:grid;place-items:center;width:17px;height:17px;border:1px solid #7b90aa;border-radius:4px;background:#152238}\n.deck-option[aria-checked=false] .ico{visibility:hidden}\n.deck-option[aria-checked=true]{color:#ffdf9a}\n.deck-option[aria-checked=true] i{background:#ffce7e;color:#413325;border-color:#ffd994}\n.pace-picker{margin-top:14px}\n.pace-picker h4,.rule-form .pace-picker h4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-weight:bold;color:var(--paper)}\n.pace-picker small{font-size:12px;font-weight:500;color:var(--gold)}\n.pace-picker p{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px;font-variant-numeric:tabular-nums}\n.pace-picker p b{color:var(--gold);font-weight:500}\n.pace-picker .pills button{padding-block:8px}\n@media(max-height:780px),(max-width:470px){\n .pace-picker{margin-top:10px}\n .pace-picker .pills button{font-size:13px;padding-block:7px}\n .pace-picker p{font-size:12px}\n}\n.setup .school-grid{margin:10px auto}\n@media(min-width:801px){\n .workbench .setup{row-gap:14px;grid-template-rows:auto 1fr}\n}\n@media(min-width:801px) and (max-height:800px){\n .setup .school-grid:not(.only-one) .pawn{height:clamp(48px,calc(18vh - 80px),64px)}\n .setup .school-grid:not(.only-one){gap:8px}\n .setup .school-grid button{padding:5px 2px;font-size:14px}\n .setup .ability .starter-summary{padding-top:4px;margin-top:4px}\n .workbench .setup{row-gap:10px}\n}\n@media(max-width:800px){\n .setup .pace-picker{margin-top:12px}\n}\n@media(max-width:1100px){\n .workbench .seating:has([data-i=\"2\"]) h4{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) .i-edit{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) .pawn{width:25px}\n}\n@media(max-width:920px){\n .workbench .seat-strip:has([data-i=\"2\"]) .pawn{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) button{padding-inline:2px}\n .workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:12px}\n}\n@media(max-width:530px){\n .prematch{scroll-padding-bottom:132px}\n .setup .school-grid button{padding:5px 0}\n .setup .ability{padding:8px 10px}\n .workbench>.lineup:has([data-i=\"2\"]){flex-direction:column;gap:7px}\n .workbench>.lineup:has([data-i=\"2\"])>.primary{width:100%}\n .workbench .seat-strip button{position:relative}\n .workbench .seat-strip button>span:not(.pawn){max-width:100%}\n .workbench .seat-strip button b{white-space:normal;overflow-wrap:anywhere}\n .workbench .seat-strip:has([data-i=\"2\"]) button b{font-size:11px}\n .workbench .seat-strip .pawn{width:25px}\n}\n@media(max-width:450px){\n .workbench .seat-strip .pawn{display:none}\n .workbench .seat-strip button b{font-size:11px}\n .workbench .seating{gap:0}\n .workbench .seat-strip{gap:3px}\n .workbench .lineup>.primary{min-width:104px;padding-inline:8px}\n}\n@media(max-width:360px){\n .setup{padding-inline:10px}\n .setup .formats{gap:4px}\n .setup .formats button{padding-inline:0}\n .setup .formats b{font-size:15px}\n .setup .road-switch .text-btn{font-size:12px}\n .workbench .lineup>.primary{min-width:90px;font-size:14px;gap:3px}\n .workbench .lineup>.primary .ico{width:14px}\n .workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:11px}\n}\n@media(min-width:801px) and (max-height:730px){\n .workbench .setup{padding-block:11px;row-gap:8px}\n .setup .rule-form>h4,.setup .pace-picker{margin-top:13px}\n .setup .school-grid:not(.only-one){margin-block:8px}\n .workbench>.lineup{padding-block:8px 11px}\n}\n@media(max-width:980px){\n .setup .rule-form .pills button{font-size:12px}\n .setup .rule-form .pills button[data-field=\"build\"]{white-space:normal}\n .setup .rule-form .pills button[data-value=\"quick\"]{flex:1.27}\n}\n@media(max-width:470px){\n .setup .rule-form .pills:has([data-field=\"build\"]),.dialog .rule-form .pills:has([data-field=\"build\"]){display:grid;grid-template-columns:1fr 1fr}\n .ability .starter-summary{font-size:12px}\n .ability h3{gap:6px;flex-wrap:wrap}\n .ability h3 small{font-size:12px}\n}\n/* Public draft choices and deck inspection */\n.table-decks{gap:0;white-space:nowrap;font-size:14px;min-height:34px;color:#b8e1ff}\n.table-decks .ico{margin-right:5px}\n.table-decks:hover:enabled{color:#fff}\n.info .deck-person{width:100%;padding-block:9px;margin:0 0 10px;font-size:14px}\n.dialog.deck-dialog{width:min(880px,100%)}\n.deck-dialog .dialog-scroll{padding-top:0}\n.deck-seats,.reveal-grid{display:grid;grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:8px;min-width:0}\n.deck-seats{position:sticky;top:0;padding:16px 0 12px;background:#1b2a41;z-index:2}\n.deck-seat{padding:7px 10px;min-width:0;justify-content:flex-start;text-align:left;background:#111d30;border-radius:10px;border:1px solid #596c875c}\n.deck-seat:hover{border-color:#92cbed}\n.deck-seat[aria-pressed=true]{background:#313d52;border-color:#edba72;color:var(--pale);box-shadow:inset 0 -2px #edba72}\n.deck-seat .pawn{width:40px}\n.deck-seat>span:last-child{display:grid;min-width:0;gap:3px}\n.deck-seat b,.deck-seat small,.reveal-seat small,.reveal-seat b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.deck-seat small,.deck-caption small{color:var(--muted);font-size:12px}\n.deck-caption{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;padding:5px 0 16px}\n.deck-caption strong{color:var(--pale);overflow-wrap:anywhere}\n.deck-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));align-items:start;gap:18px}\n.deck-column{min-width:0;--kind:#b7c4d5}\n.deck-column:has(h3 .i-sword){--kind:#ffad91}\n.deck-column:has(h3 .i-shield){--kind:#84d9ff}\n.deck-column:has(h3 .i-flame){--kind:#e3b5ff}\n.deck-column h3{display:flex;align-items:center;gap:7px;color:var(--kind);font:600 14px var(--font);margin:0 0 8px}\n.deck-column h3 b{font-size:13px;font-variant-numeric:tabular-nums}\n.deck-row{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;padding:6px 9px;gap:7px;border:1px solid #53698742;border-radius:8px;background:#101d31a8;font-size:14px}\n.deck-row+.deck-row{margin-top:5px}\nbutton.deck-row:hover{border-color:var(--kind);background:#2c3d57}\n.deck-row .art{width:32px;border-radius:6px}\n.deck-row i{display:grid;place-items:center;color:#baf4ff;background:#214866;border:1px solid #407da0;border-radius:50%;font:700 13px var(--font);width:22px;height:22px;flex-shrink:0}\n.deck-row b{font-weight:600;overflow-wrap:anywhere}\n.deck-row .deck-up{color:#8eeac2}\n.deck-row small{color:#ffdc86}\n.deck-row strong{margin-left:auto;color:var(--kind);font-size:14px}\ndiv.deck-row{flex-wrap:wrap}\n.deck-row p{width:100%;font-size:12px;color:var(--muted)}\n.choosing .selection:has(.reveal-bar){justify-content:safe center;overflow:auto;gap:clamp(8px,2vh,18px);padding-block:clamp(8px,2vh,24px)}\n.reveal-bar{display:flex;align-items:center;gap:15px;padding:10px 15px;border:1px solid #435e78;background:#0d1b30bb;border-radius:12px;color:#c4d1e5;font-size:13px;flex:none}\n.reveal-bar strong{color:var(--pale);display:flex;align-items:center;gap:6px;white-space:nowrap}\n.reveal-bar.active{border-color:#e9b770;background:#423136b8}\n.reveal-grid{flex:1}\n.reveal-seat{padding:0 7px;border-left:1px solid #51647d;min-width:0;display:flex;flex-wrap:wrap;gap:3px 8px}\n.reveal-seat small{flex:1 0 100%;font-size:12px;color:#becbdf}\n.reveal-seat button,.reveal-seat>span{display:flex;align-items:center;gap:4px;font-size:13px;min-height:24px;max-width:100%;min-width:0}\n.reveal-seat button{color:#91dcff}\n.reveal-seat button:hover b{text-decoration:underline}\n.reveal-seat i{border:1px solid #547290;color:#ddeaff;border-radius:5px;padding:0 4px;font:600 11px/17px var(--font)}\n@media(max-width:1150px){\n .hud .table-decks span{display:none}\n .hud .table-decks{font-size:13px}\n .hud:has(.table-decks)>div:last-child{gap:7px}\n}\n@media(max-width:950px){\n .hud:has(.table-decks) .round-title{position:relative;left:auto;transform:none;min-width:0;flex:1;justify-content:center}\n .hud:has(.table-decks) .round-title i,.hud:has(.table-decks) .mode small{display:none}\n .hud .table-decks .ico{display:none}\n .reveal-bar{gap:8px;padding:7px 9px}\n .reveal-grid{gap:5px}\n}\n@media(max-width:760px){\n .hud:has(.table-decks) .mode,.hud:has(.table-decks) .tool[data-act=\"guide\"]{display:none}\n .hud:has(.table-decks)>div:last-child{gap:4px}\n .hud .table-decks{font-size:12px;min-width:29px}\n .reveal-bar:not(.notice){align-items:stretch;flex-direction:column;gap:4px}\n .reveal-seat{padding-left:6px}\n .deck-seats,.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n .deck-seats{gap:5px;padding:9px 0}\n .deck-seat{padding:5px;gap:5px;font-size:13px}\n .deck-seat .pawn{width:31px}\n .deck-seat small,.deck-caption small{font-size:11px}\n .deck-caption{padding:2px 0 12px}\n .deck-groups{gap:14px}\n}\n@media(max-width:530px){\n .reveal-bar{font-size:11px;gap:4px 10px;flex-wrap:wrap}\n .reveal-seat{gap:1px 6px}\n .reveal-seat button,.reveal-seat>span{justify-content:flex-start;font-size:12px;min-height:21px}\n .reveal-seat small{font-size:11px}\n .choosing .selection:has(.reveal-bar){gap:8px}\n .reveal-seat b{font-weight:500}\n .deck-dialog .dialog-scroll{padding-inline:12px}\n .deck-row{padding:5px 8px}\n .deck-dialog .deck-seat .pawn{width:26px}\n}\n@media(max-height:520px){\n .choosing .selection:has(.reveal-bar){gap:5px;padding-block:4px}\n .reveal-bar{padding:3px 7px;font-size:11px}\n .reveal-seat{gap:3px}\n .reveal-seat button,.reveal-seat small,.reveal-seat>span{font-size:11px;min-height:18px}\n .deck-dialog .deck-seats{position:static}\n}\n@media(max-width:600px) and (orientation:portrait){\n .selection:has(.reveal-bar) .offer:not(.many){--card:min(38vw,max(107px,16.7dvh));padding-block:8px;gap:10px}\n .selection:has(.reveal-bar) .draft-controls{min-height:40px}\n}\n@media(max-height:520px) and (orientation:landscape){\n .choosing .selection:has(.reveal-bar){max-height:calc(100dvh - 51px)}\n .selection .reveal-bar:not(.notice){flex-direction:row;align-items:center;gap:7px}\n .selection .reveal-grid{grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:2px}\n .selection .reveal-seat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 3px;gap:0 3px}\n .selection .reveal-seat small,.selection .reveal-seat>:nth-child(2):last-child{grid-column:1/-1}\n .selection .reveal-seat button,.selection .reveal-seat>span{justify-content:flex-start;gap:2px}\n .selection .reveal-seat i{font-size:10px;padding-inline:2px}\n .selection:has(.reveal-bar) .draft-title .secondary{padding-block:4px}\n .selection:has(.reveal-bar) .draft-controls{min-height:34px}\n .selection:has(.reveal-bar) .offer:not(.many){padding-block:8px;--card:min(25vh,20vw)}\n}\n/* End public decks */\n\n/* The board sits on a single illustrated stage. No render loop is needed. */\n.board{--head:clamp(54px,8vh,78px);--top:51%;--stage:clamp(135px,min(26vh,18vw),300px);--card:clamp(130px,min(18vh,12vw),192px);overflow:hidden;background:#0e172a;isolation:isolate;display:grid;grid-template-rows:var(--head) calc(var(--top) - var(--head)) 1fr;user-select:none}\n.scenery{position:absolute;z-index:-1;inset:0 0 auto;height:100%;background:linear-gradient(#08122485,#18273912 23%,transparent 46%,#0e172a12 52%,#0e172a 69%),url(\"./art/pass.webp?v=39951c4aef443483\") center top/100% 100% no-repeat}\n.hud{padding:0 2.6%;min-height:56px;background:#121d31ed;color:#fff1cf;border-bottom:1px solid #d4b6825c;position:relative}\n.hud .tool{height:34px;width:34px;background:none;border-color:#8394ae70}\n.mode{font-size:15px;color:var(--light)}\n.mode small{font-size:14px;font-weight:500;color:#c8d4e8}\n.round-title{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;font-weight:bold;color:#ffdc98;white-space:nowrap;justify-content:center}\n.round-title i{width:55px}\n.timer{display:flex;align-items:center;justify-content:center;gap:5px;color:#fdf1c8;position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);border-radius:0 0 10px 10px;padding:3px 14px 5px;background:#141e31eb;font:14px var(--font);z-index:3}\n.timer.low{color:#ff8a77}\n.field,.side,.unit-top,.unit-foot,.unit .meters,.unit .badges,.unit .statusbar,.prompt,.belt,.playzone,.hand,.resources,.actions,.instruction,.draft-title,.draft-title>div,.draft-controls,.offer,.boons,.results{display:flex;align-items:center;justify-content:center}\n.field{align-items:flex-end;width:min(1500px,93%);margin:0 auto;position:relative;min-height:0;z-index:3}\n.versus{color:#fff3cf;opacity:.78;text-shadow:0 3px #273947;font-size:clamp(22px,2.6vw,42px);letter-spacing:-.1em;position:absolute;left:50%;transform:translate(-50%,-52%) rotate(-9deg);bottom:21%;pointer-events:none}\n.side{height:100%;align-items:flex-end;flex:var(--units);min-width:0;gap:min(2vw,40px)}\n.side.right{flex-direction:row-reverse}\n.side.left,.side.right{justify-content:space-evenly}\n.side.right .pawn{transform:scaleX(-1)}\n.field:has(.side[style*=\"--units:3\"]) .versus,.field:has(.side[style*=\"--units:2\"]):has(.side[style*=\"--units:1\"]) .versus{display:none}\n.unit{width:clamp(176px,21vw,335px);max-width:95%;min-width:0;flex-shrink:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--paper);outline:none;border-radius:20px;transition:opacity .14s;touch-action:manipulation}\n.unit:active:enabled{transform:none}\n.unit-top,.unit-foot{width:100%;gap:5px;flex-direction:column;white-space:nowrap;pointer-events:none}\n.unit-name{padding:2px 12px;font-size:clamp(13px,1.1vw,17px);letter-spacing:.035em;font-weight:700;color:white;text-shadow:0 2px 3px #0b1224,1px 1px 3px #0c1935;max-width:100%;overflow:hidden;text-overflow:ellipsis}\n.unit-top{gap:4px;min-height:0}\n.unit .meters{gap:5px;min-height:26px;font-size:14px}\n.meters b,.statusbar strong,.badges b{display:inline-flex;align-items:center;gap:3px}\n.meters b{padding:4px 10px;background:#142135de;border:1.5px solid #96adbd;border-radius:8px;box-shadow:0 2px 0 #091623a8;line-height:1.1}\n.meters b.harm{background:#862e31;border-color:#ff9984}\n.meters b.harm em{color:#beff92;font-weight:600;font-size:12px;font-style:normal}\n.meters b.shield{background:#14537a;border-color:#75ccff;color:#cbecff}\n.meters b.quiet{font-size:12px;font-weight:500;color:#edf5ff}\n.unit .model{position:relative;height:min(var(--stage),calc(100% - 68px));max-width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:-3px;pointer-events:none}\n.unit .model .pawn{height:100%;max-width:100%;width:auto;align-self:flex-end;position:relative;z-index:1;transition:filter .2s;filter:drop-shadow(2px 5px 1px #11192d59)}\n.model i{position:absolute;width:94%;height:11%;bottom:0;background:#060e2080;border-radius:50%;filter:blur(1px)}\n.unit:hover .pawn,.unit.eligible .pawn{filter:drop-shadow(0 0 6px #ffe3a4)}\n.unit-foot{position:absolute;top:calc(100% + 5px);z-index:1;width:min(94%,252px)}\n.hp{border:2px solid #0a1220;background:#141823;border-radius:6px;height:22px;width:100%;position:relative;overflow:hidden;box-shadow:0 1px #fff3}\n.hp span{display:block;height:100%;background:linear-gradient(#ff7469,#bf4245);border-top:2px solid #ff9f8b}\n.friend .hp span{background:linear-gradient(#60c4c4,#277e98);border-top-color:#a5ebdb}\n.hp b{position:absolute;inset:0;text-shadow:0 1px 2px black;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums}\n.statusbar{width:100%;gap:11px;line-height:17px;color:#ffdda0;font-size:12px}\n.statusbar i{font-style:normal;color:#e7e9f5}\n.statusbar strong{font-weight:500}\n.badges{gap:3px;min-height:17px}\n.badges b{color:#f4ead8;border-radius:5px;background:#444d66;font-size:11px;line-height:16px;padding:1px 5px}\n.unit.dead{opacity:.56;filter:grayscale(.94)}\n.unit.dead .model{transform:rotate(-13deg) scale(.77);transform-origin:50% 100%}\n.unit.dim{opacity:.56}\n.unit.eligible .model i,.unit.acting .model i{background:#ffd47740;border:2px solid var(--gold);filter:none}\n.unit.eligible .unit-name,.unit.acting .unit-name{color:#ffe49b}\n.unit.hover-target.eligible .model .pawn,.unit.eligible:hover .model .pawn{filter:drop-shadow(0 0 16px #ffd667) brightness(1.2)}\n.unit:focus-visible{outline:2px dashed #ffdb94}\n.dashboard{min-height:0;display:flex;justify-content:flex-end;flex-direction:column;padding:0 2% 8px;position:relative;z-index:2}\n.prompt{position:relative;min-height:36px;gap:5px;margin-bottom:clamp(6px,1.25vh,14px);font-size:14px;color:var(--light)}\n.instruction{gap:6px;min-height:24px;text-align:center}\n.instruction b{color:var(--gold)}\n.instruction .tired{color:#ff947c}\n.forecast .i-sword{color:#ff8d7b}\n.forecast .i-shield{color:#91cffe}\n.previous,.owned{position:absolute;color:var(--muted);font-size:12px}\n.previous{right:0}\n.attack-receipt{flex-direction:column;align-items:flex-end;gap:1px;max-width:18%;text-align:right;font-size:13px;line-height:1.2}\n.attack-receipt span,.attack-receipt b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.attack-receipt b{color:#ffca89}\n.attack-receipt:hover{text-decoration:underline}\n.resources .attack-receipt{display:none}\n.owned{left:0;display:flex;gap:6px}\n.tiny-relic .art{border-radius:50%;border:2px solid #bb935e;width:30px}\n.playzone{flex:0 0 auto;gap:10px;min-height:0;position:relative}\n.hand{gap:clamp(6px,1vw,20px);flex:1;height:calc(var(--card)*1.46);min-width:0;align-items:center}\n.card{--accent:#eec379;position:relative;display:block;width:min(100%,var(--card,170px));aspect-ratio:1 / 1.46;min-width:0;flex-shrink:0;container-type:inline-size;padding:0;border:2px solid #0e0f1d;border-radius:10px 10px 13px 13px;box-shadow:0 3px 0 #090d17,0 7px 10px #060c1c64;background:var(--accent);font-weight:400;color:#271d1e;isolation:isolate;transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;outline-offset:3px}\n.card-ink{position:absolute;inset:2.6%;border-radius:6px 6px 10px 10px;border:1.5px solid #372d31cd;background:linear-gradient(150deg,#fff2ce,#ebd1a6);padding:0 3%;display:flex;flex-direction:column;align-items:center;pointer-events:none;text-align:center}\n.card-ink>strong{width:100%;display:flex;align-items:center;justify-content:center;height:18%;padding-left:6%;font-size:11.2cqw;line-height:1.05;font-weight:900;color:#292332;white-space:nowrap;letter-spacing:.01em}\n.card-ink .cost{font-family:Georgia,serif;display:grid;place-items:center;position:absolute;left:-8.5%;top:-5%;border-radius:50%;width:26%;aspect-ratio:1;background:radial-gradient(circle at 50% 25%,#70d9e7,#236786 74%);color:#fff9d8;border:1.6cqw solid #222032;box-shadow:inset 0 0 0 1.3cqw #bcf3f3,0 2px #17163345;font-size:16cqw;line-height:1;text-shadow:0 1px 2px #1c3348;z-index:1}\n.illustration{width:100%;height:43%;overflow:hidden;background:#21212a;border:1.5cqw solid #332833;border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center}\n.illustration .art{height:105%;width:auto;aspect-ratio:1;position:relative;z-index:1;box-shadow:0 0 17px 12px #0002}\n.illustration:before{content:\"\";position:absolute;inset:0;background:color-mix(in srgb,var(--accent),#191225 35%)}\n.illustration .gem-replay{position:absolute;z-index:2;top:5%;right:3%;padding:1.6cqw 3cqw;border-radius:2.7cqw;border:1px solid #ffe4a0;background:linear-gradient(#ffea9c,#ecad47);color:#3a2011;font-size:clamp(10px,8.4cqw,16px);line-height:1.1;font-weight:900;white-space:nowrap;box-shadow:0 1px 4px #210e0bcc}\n.card-type{font-size:7.2cqw;letter-spacing:.16em;color:#fff1cf;background:#392e35;padding:.4cqw 8cqw;border-radius:2cqw;line-height:1.3;transform:translateY(-45%);margin-bottom:-4%;z-index:2}\n.card .desc{font-size:clamp(11px,8.4cqw,15px);line-height:1.38;white-space:normal;display:flex;flex:1;flex-direction:column;justify-content:center;color:#251c20;font-weight:500;padding:0 1.5% 2%;text-wrap:pretty}\n.card .desc b{font-weight:900;color:#7e301c;display:contents}\n.card .desc{display:block;align-content:center}\n.card-label{color:#b2bfce;font-size:11px;position:absolute;top:calc(100% + 11px);font-family:var(--mono)}\n.hand .card{touch-action:pan-x;cursor:grab;transform-origin:50% bottom}\n.hand .card.unavailable{filter:saturate(.5) brightness(.68);cursor:default}\n@media(hover:hover){.hand .card:hover{z-index:8;transform:translateY(-3px) scale(1.05);box-shadow:0 0 0 2px #ffe0a2,0 14px 24px #0a112986}}\n.hand .card.chosen{z-index:9;transform:translateY(-7px) scale(1.03);box-shadow:0 0 0 3px #ffce69,0 8px 35px #fcbd4070}\n.hand .card.dragging{opacity:.23}\n.ghost{width:140px;position:absolute;left:0;top:0;transition:none;opacity:.96;pointer-events:none;z-index:200;box-shadow:0 8px 25px #0019}\n.ghost .card-label{display:none}\n.ghost[data-aim] .card-ink .card-type{max-width:97%;font-size:9cqw}\n.ghost .aim-values{display:flex;align-content:center;justify-content:center;flex-wrap:wrap;gap:2px 7px;font-size:9cqw;line-height:1.15;flex:1;width:100%;min-height:0;padding-bottom:6px}\n.ghost .aim-values span{white-space:nowrap}\n.ghost .aim-values span:only-child{font-size:11cqw}\n.ghost .aim-values b{font-size:1.14em;color:#732d16}\n.ghost .aim-values b.up{color:#116737}\n.ghost .aim-values b.down{color:#b12223}\n.ghost[data-aim=\"many\"] .illustration{display:none}\n.ghost[data-aim=\"many\"] .card-type{transform:none;margin:3px 0}\n.ghost[data-aim=\"many\"] .aim-values{font-size:8.3cqw}\n.unit .hp .aim-loss{background:#f5af45;border:0}\n.unit .hp .aim-loss.restored{background:#57ddb4}\n.unit .hp:has(.aim-loss){border-color:#ffcf78}\n.resources,.actions{flex-direction:column;align-self:center;gap:12px;width:clamp(112px,12vw,200px);flex-shrink:0}\n.energy-btn{flex-direction:column;gap:6px}\n.energy-btn small{font-size:13px;color:#d7e6f2;letter-spacing:.16em}\n.energy{width:clamp(67px,9vh,98px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse at 40% 3%,#4db5cc,#245775 62%,#172f54);border:3px solid #efc777;color:#fff4c6;box-shadow:0 4px #5f4135,inset 0 0 0 4px #132649,inset 0 0 0 5px #7abed1;font:bold clamp(28px,4.5vh,46px) Georgia;text-shadow:0 2px 3px #152e49}\n.energy .ico{fill:#ffdb80;width:31%;height:auto}\n.pile-btn,.undo{color:#cfdbf0;font-size:13px;min-height:27px;white-space:nowrap}\n.reserve-btn{color:#8ce9df;border:1px solid #5eadae88;border-radius:9px;background:#143344;min-height:30px;padding:3px 13px;font-size:13px;white-space:nowrap}\n.reserve-btn.active,.reserve-btn:hover{background:#1a665f;color:#fff5ce;border-color:#8ce9df}\n.actions.reservable{gap:7px}\n.hand .card.hold-option{box-shadow:0 0 0 2px #81e1da,0 0 16px #61e8da44;cursor:pointer}\n.hand .card.held{box-shadow:0 0 0 3px #79f7da}\n.hand .card.held:after{content:\"留\";position:absolute;z-index:4;top:17%;right:6%;background:#0e615c;color:#eaffef;border:1px solid #8ee8d3;border-radius:5px;font-size:clamp(11px,9cqw,16px);padding:1% 4%;font-weight:800}\n@media(max-width:800px){\n  .actions.reservable .reserve-btn{padding:3px 7px;font-size:12px}\n  .actions.reservable .end{width:87px;flex:0 1 32%}\n  .actions.reservable .undo,.actions.reservable .pile-btn{width:auto}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .actions.reservable{gap:3px}\n  .actions.reservable .reserve-btn{min-height:22px;font-size:11px;padding:1px 6px}\n  .actions.reservable .end{flex:none}\n}\n.end{width:100%;max-width:168px;padding:10px 6px;white-space:nowrap}\n.belt{justify-content:space-between;gap:20px;font-size:12px;color:#98abc4;padding:18px 0 0}\n.belt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.belt .text-btn{font-size:12px;color:#c7d4ed;white-space:nowrap}\n.float{font:900 36px Georgia;position:absolute;color:#ff8c7d;text-shadow:0 2px 3px #230c0c,0 0 6px #230c0c;animation:lost 1.1s ease-out both}\n.float.heal{color:#98e896}\n.float.guard{color:#a2deff}\n@keyframes lost{0%{opacity:0;transform:translateY(15px) scale(.5)}15%{opacity:1;transform:scale(1.2)}65%{opacity:1}100%{opacity:0;transform:translateY(-65px)}}\n\n@media(min-width:801px){\n  .hand{gap:0}\n  .hand .card+.card{margin-left:min(1vw,(100% - var(--n) * var(--card)) / max(1,var(--n) - 1))}\n}\n/* Selection and debrief */\n.choosing{display:flex;flex-direction:column;padding:0}\n.choosing .hud{padding-top:10px;padding-bottom:10px}\n.selection{width:min(1100px,93%);margin:auto;display:flex;flex-direction:column;justify-content:center;gap:24px;max-height:calc(100dvh - 58px);padding:26px 0}\n.draft-title{justify-content:space-between;gap:10px}\n.draft-title>div{gap:16px}\n.draft-title .pawn{width:74px}\n.draft-title p,.blessings>p{color:var(--muted);font-size:14px;margin-top:4px}\n.draft-title button{white-space:nowrap}\n.draft-controls{gap:16px;min-height:50px}\n.draft-controls .primary{min-width:176px}\n.offer{--card:clamp(160px,19vw,222px);gap:clamp(15px,3vw,45px);padding:12px 10px 18px}\n.offer.many{--card:163px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;justify-items:center;align-items:start;overflow:auto}\n.offer .card:hover:enabled{transform:translateY(-5px);box-shadow:0 0 0 2px var(--gold),0 10px 10px #060c1c64}\n.card.picked{box-shadow:0 0 0 3px #ffe696}\n.card.picked:after{content:\"✓\";position:absolute;right:-4%;top:-3%;width:22%;aspect-ratio:1;background:var(--gold);color:#141f32;font-size:14cqw;border-radius:50%;font-weight:900;line-height:1.5}\n.blessings{text-align:center}\n.blessings h2{display:block;color:var(--gold);font-size:28px}\n.boons{gap:22px}\n.boons .relic{width:27%;flex-direction:column;text-align:center;align-self:stretch;padding:36px 22px;background:linear-gradient(#27374c,#142035)}\n.boons .relic:hover{border-color:var(--gold);transform:translateY(-5px)}\n.boons .art{width:min(96px,100%)}\n.results{padding:20px}\n.summary{padding:28px 32px;text-align:center;max-width:700px;width:100%;margin:auto}\n.summary>.ico{color:var(--gold)}\n.summary h1{font:600 50px var(--serif);letter-spacing:.15em;color:var(--gold);margin:8px}\n.summary h1.no-win{color:#d1dbe7}\n.summary p{font-size:14px;color:var(--muted)}\n.table{margin:22px 0;text-align:left;background:#10192bc4;border-radius:12px;padding:10px 18px;font-size:14px}\n.tr{display:grid;grid-template-columns:2.4fr repeat(4,1fr);align-items:center;text-align:center;padding:6px 0;font-variant-numeric:tabular-nums}\n.tr+.tr{border-top:1px solid var(--edge)}\n.tr:first-child{color:#bfcae0;font-size:13px}\n.tr .pawn{width:42px;margin-right:10px}\n.tr span:first-child{display:flex;align-items:center;text-align:left;min-width:0}\n.tr span b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}\n.tr.won{color:var(--pale)}\n.result-links,.result-actions{gap:16px;justify-content:center;flex-wrap:wrap}\n.result-actions{margin-top:20px}\n@media(min-width:801px) and (max-height:760px){\n  .board{--card:clamp(113px,min(17.9vh,11vw),135px)}\n  .belt{padding-top:14px}\n  .dashboard{padding-bottom:2px}\n  .unit-foot{gap:2px}\n  .prompt{min-height:22px;font-size:13px}\n}\n@media(min-width:801px) and (max-height:620px){\n  .belt{display:none}\n  .dashboard{padding-bottom:20px}\n  .board{--card:105px;--top:48%}\n  .prompt{font-size:12px;min-height:22px;margin-bottom:4px}\n  .unit-foot{gap:2px}\n}\n@media(max-width:970px){\n  .previous{display:none}\n  .board{--card:120px}\n  .resources,.actions{width:98px}\n  .unit .meters{gap:3px}\n  .meters b{padding:4px 6px}\n}\n@media(max-width:800px){\n  .board{--top:48%;--head:55px;--card:clamp(117px,17vh,145px);--stage:min(23vh,28vw)}\n  .board.four{--stage:min(22vh,20vw)}\n  .scenery{background-size:100% 94%,100% 94%;background-repeat:no-repeat}\n  .hud{padding:0 12px;min-height:52px}\n  .hud>div{gap:7px}\n  .hud .tool{width:31px;height:31px}\n  .hud .ico{width:17px}\n  .hud .text-btn span,.mode small,.round-title i{display:none}\n  .round-title{font-size:17px}\n  .timer{top:calc(100% + 13px);padding:3px 9px}\n  .field{width:97%}\n  .unit-name{font-size:12px;padding:1px 2px}\n  .unit{max-width:90%}\n  .multi .unit{max-width:98%}\n  .unit-foot{gap:2px;width:98%}\n  .unit .meters{font-size:13px}\n  .unit .badges b{font-size:10px}\n  .multi .unit .meters{flex-wrap:wrap;gap:3px;min-height:23px}\n  .multi .meters b{padding:3px 4px;font-size:11px}\n  .multi .meters .ico{width:13px;height:13px}\n  .multi .meters b em{font-size:10px}\n  .multi .statusbar{gap:4px;font-size:10px}\n  .multi .badges{flex-wrap:wrap}\n  .multi .unit-name{max-width:95%;font-size:11px}\n  .multi .statusbar .i-sword{display:none}\n  .multi .statusbar strong:nth-child(3){display:none}\n  .multi .versus{display:none}\n  .owned{display:none}\n  .dashboard{padding:0}\n  .playzone{padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0}\n  .resources,.actions{flex-direction:row;width:auto;justify-content:flex-start;padding:4px 12px;gap:12px}\n  .energy-btn{flex-direction:row}\n  .energy-btn small{display:none}\n  .energy{width:48px;font-size:24px;border-width:2px}\n  .actions{justify-content:flex-end}\n  .actions .end{font-size:14px;min-height:41px;width:100px}\n  .pile-btn,.undo{font-size:12px;gap:4px}\n  .hand{grid-row:2;grid-column:1/3;overflow-x:auto;overflow-y:hidden;justify-content:safe center;gap:10px;padding:12px 16px 14px;box-sizing:content-box;scrollbar-width:thin;overscroll-behavior-x:contain}\n  .hand .card.chosen,.hand .card:hover{transform:translateY(-5px)}\n  .card-label{display:none}\n  .belt{padding:3px 10px;gap:10px}\n  .belt>span,.belt .text-btn{font-size:11px}\n  .prompt{padding:0 10px;font-size:12px;min-height:22px;margin:0 0 4px}\n  .instruction{flex-wrap:wrap}\n  .selection{gap:12px;padding:16px 0 18px}\n  .draft-title .pawn{width:54px}\n  .draft-title h2{font-size:18px}\n  .draft-title p{font-size:12px}\n  .draft-title .secondary{font-size:13px;padding:6px 10px}\n  .offer.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}\n  .offer{--card:27vw;gap:11px}\n  .boons{gap:10px}\n  .boons .relic{width:32%;padding:22px 14px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board{--top:43%;--head:52px;--stage:min(23vh,40vw);--card:clamp(117px,17.5vh,155px)}\n  .board.multi{--stage:min(22vh,29vw)}\n  .board.four{--stage:21.5vw}\n  .scenery{background-size:100% 84%,auto 84%;background-position:center top}\n  .hud .mode{font-size:12px}\n  .mode>.ico{display:none}\n  .multi .unit .meters{height:44px;align-content:flex-end}\n  .unit-foot{top:calc(100% + 3px)}\n  .unit .badges{gap:2px}\n  .unit .badges b{font-size:9px;padding:0 2px}\n  .hp{height:19px}\n  .hp b{font-size:11px}\n  .resources,.actions{padding:4px 8px;gap:7px}\n  .actions{grid-column:1/3;justify-content:space-between}\n  .resources{grid-column:1/3;grid-row:1;justify-content:space-between;padding-inline:12px}\n  .resources .attack-receipt{display:flex;position:static;align-items:center;min-width:0;max-width:44%;font-size:11px}\n  .actions .end{flex:0 0 43%;max-width:200px}\n  .energy-btn small{display:block}\n  .actions .pile-btn,.actions .undo{width:25%}\n  .hand{padding-bottom:10px}\n  .belt{padding-bottom:env(safe-area-inset-bottom)}\n  .belt>span{font-size:10px}\n  .prompt{position:relative;width:100%;margin-bottom:3px;min-height:20px}\n  .prompt,.forecast{font-size:11px}\n  .selection{max-height:calc(100dvh - 54px);overflow:auto;justify-content:safe center}\n  .offer:not(.many){display:grid;grid-template-columns:1fr 1fr;--card:min(39vw,27vh);justify-items:center;overflow:auto;gap:12px;min-height:0}\n  .offer:not(.many) .card:last-child{grid-column:1/3}\n  .offer.many{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .boons{flex-direction:column}\n  .boons .relic{flex-direction:row;width:100%;padding:14px;text-align:left}\n  .boons .art{width:60px}\n  .draft-title .pawn{display:none}\n  .draft-title h2{font-size:15px}\n  .draft-controls{gap:10px}\n  .draft-controls button{padding:8px 14px;font-size:14px}\n  .results{padding:12px}\n  .summary{padding:22px 12px}\n  .table{padding:8px;font-size:12px}\n  .tr{grid-template-columns:minmax(0,2.8fr) repeat(4,1fr)}\n  .tr .pawn{width:30px;margin-right:5px}\n  .tr>span{min-width:0;font-size:12px}\n  .result-actions{gap:8px}\n  .result-actions button{font-size:13px;padding:7px 10px;min-height:38px}\n}\n@media(max-height:735px) and (max-width:600px) and (orientation:portrait){\n  .board{--top:40%;--card:clamp(106px,17vh,124px)}\n  .scenery{background-size:100% 78%,auto 78%}\n  .belt{display:none}\n  .actions{padding-bottom:8px}\n  .energy{width:38px;font-size:20px}\n  .board.multi .unit-top{gap:1px}\n  .hand{padding-top:8px}\n  .unit .badges{min-height:13px}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board{--head:40px;--top:45%;--stage:24vh;--card:clamp(90px,24.5vh,112px)}\n  .hud{min-height:38px}\n  .hud>div{gap:9px}\n  .round-title{font-size:15px}\n  .hud .tool{width:28px;height:28px}\n  .timer{position:static;transform:none;padding:0}\n  .scenery{background-size:100% 88%,100% 88%}\n  .unit-top{gap:0}\n  .unit{gap:1px}\n  .unit-name{font-size:11px;line-height:14px}\n  .unit .meters,.multi .unit .meters{min-height:20px;gap:3px}\n  .unit .meters b{padding:2px 4px;font-size:10px}\n  .unit .meters .ico{height:12px;width:12px}\n  .unit .model{height:min(24vh,calc(100% - 36px))}\n  .unit-foot{gap:0;top:100%}\n  .hp{height:16px;max-width:150px}\n  .hp b{font-size:10px}\n  .statusbar{font-size:10px}\n  .unit .badges{position:absolute;top:15px;left:0}\n  .unit .badges b{font-size:9px;line-height:12px}\n  .dashboard{padding:0 4px}\n  .playzone{display:flex}\n  .hand{padding:8px;box-sizing:content-box;justify-content:safe center;gap:6px;overflow-x:auto;overflow-y:hidden}\n  .hand .card+.card{margin:0}\n  .hand .card:hover,.hand .card.chosen{transform:translateY(-3px)}\n  .card-label,.previous,.owned,.belt{display:none}\n  .prompt{font-size:11px;line-height:1.05;min-height:17px;margin-bottom:0}\n  .instruction{min-height:16px}\n  .energy{width:48px;font-size:21px}\n  .energy-btn small{display:none}\n  .resources,.actions{flex-direction:column;width:87px;gap:7px;padding:4px 1px}\n  .actions .end{font-size:13px;width:85px;min-height:35px;padding:5px}\n  .undo,.pile-btn{min-height:19px;font-size:11px}\n  .card .desc{font-size:9.5px}\n  .selection{gap:6px;padding:8px 0}\n  .draft-title .pawn{display:none}\n  .draft-title p{display:none}\n  .offer{--card:min(26vh,20vw)}\n  .draft-controls button{font-size:13px;min-height:34px}\n  .selection .boons{overflow:auto;min-height:0}\n  .boons .relic{padding:8px 10px;gap:3px}\n  .boons .art{width:44px}\n  .boons .relic p{font-size:12px}\n}\n\n/* Keep intrinsic hand/scroll width out of the single-column board layout. */\n.board{grid-template-columns:minmax(0,1fr)}\n.field,.dashboard,.playzone,.prompt,.belt,.hand{min-width:0}\n@media(max-width:800px) and (orientation:portrait){\n  .playzone{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .hand{width:100%;box-sizing:border-box;height:calc(var(--card)*1.46 + 30px)}\n  .unit .model{width:min(100%,var(--stage));height:auto;aspect-ratio:1}\n  .unit .model .pawn{width:100%;height:auto;aspect-ratio:1}\n  .field .side{gap:2px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board{--top:clamp(235px,calc(100dvh - 425px),46%);--card:clamp(112px,16.4vh,150px)}\n  .scenery{height:calc(var(--top)*1.97);background-size:100% 100%,auto 100%}\n  .board.four .field{width:99%}\n  .field .side{margin:0 2px}\n  .field .unit-foot{width:95%}\n  .unit .badges{line-height:11px}\n  .unit .badges b{line-height:12px}\n  .multi .unit-name{font-size:10.5px}\n  .instruction{line-height:1.4;min-height:17px}\n  .prompt{min-height:18px}\n  .energy{width:39px}\n  .playzone .energy-btn,.playzone .actions{font-size:12px}\n  .playzone .hand{padding:8px 12px;height:calc(var(--card)*1.46 + 21px)}\n}\n@media(max-width:600px) and (max-height:740px) and (orientation:portrait){\n  .board{--top:40%;--card:clamp(100px,16.4vh,119px)}\n  .energy{width:34px;font-size:19px}\n  .playzone .actions{padding-top:0;padding-bottom:6px}\n  .actions .end{min-height:36px}\n  .hand .card .desc{font-size:10px}\n}\n@media(max-width:600px) and (max-height:610px) and (orientation:portrait){\n  .board{--top:38%;--card:99px;overflow-y:auto;min-height:550px}\n  .board .unit-top .meters{min-height:20px;height:auto}\n  .unit .badges{display:none}\n  .instruction{font-size:10px}\n  .board .unit .model{width:min(100%,98px)}\n  .hud .tool{width:28px}\n  .hud>div{gap:3px}\n}\n\n.card-type.live{background:#155269;color:#f7ffff;font-size:8cqw;font-weight:700;letter-spacing:.02em;line-height:1.2;white-space:nowrap;padding:.6cqw 6cqw}\n.unit .mark,.unit.marked .unit-name{color:#ffe18d}\n.mark .ico{vertical-align:-2px;margin-right:2px}\n.unit.marked .model i{background:#ffb93d40;border:2px dashed #ffc56e}\n.unit .badges b.planned{background:#793f43;color:#fff0ce}\n.card-ink .desc.long{font-size:min(8.1cqw,14.5px);line-height:1.27}\n@media(max-width:600px){.unit .mark .ico{display:none}.unit.marked .unit-name{padding:1px 2px}.multi .unit .badges{max-height:30px;overflow:hidden}}\n\n.hand .card.discarding{box-shadow:0 0 0 2px #ff936f,0 0 18px #ff816566;cursor:pointer}\n.card-ink>strong.small-name{font-size:8cqw;white-space:normal;line-height:1.02;padding-left:18%}\n.paint{position:relative;display:grid;place-items:center;width:100%;height:100%;color:#ffdb9a;background:radial-gradient(ellipse at 52% 60%,#61363a,#291e31)}\n.paint .ico{height:78%;width:70%;stroke-width:1.6;filter:drop-shadow(2px 3px #090e2677)}\n.paint-shield{color:#b0efff;background:radial-gradient(ellipse at 45% 60%,#36789b,#1a2741)}\n.paint-deck,.paint-bolt{color:#afe8c4;background:#26574d}\n.paint-lock{color:#dcc4fb;background:#392e50}\n.paint-heart{color:#ffa393;background:#52253b}\n.paint-swords{color:#ffdb9a;background:#833d38}\n\n.card-index{display:grid;grid-template-columns:minmax(140px,1fr) auto;align-items:center;gap:8px 14px;margin-top:12px;min-height:0;grid-template-rows:auto minmax(0,1fr)}\n.card-index #card-search{padding:7px 12px;border-radius:8px;min-height:35px;font-size:14px;max-width:380px;width:100%}\n#card-results{display:contents}\n.index-nav{display:flex;gap:12px;align-items:center;margin-left:auto}\n.index-nav .text-btn{min-width:24px}\n.index-nav small,.index-nav span{font-size:13px}\n.index-nav button:disabled{opacity:.25}\n.card-index .gallery,.card-index .offer,.index-empty{grid-column:1/-1;justify-self:stretch;min-width:0;width:100%;margin-inline:0}\n.energy-btn .compact-kit{display:none}\n@media(max-width:850px) and (orientation:portrait){\n  .energy-btn .compact-kit{display:inline-block;color:#ffe0a5;white-space:nowrap;font-size:12px;letter-spacing:0}\n  .energy-btn:has(.compact-kit) .energy-name{display:none}\n}\n.deckbuilder{margin:0;min-height:0}\n.deckbuilder .offer{margin:0;min-height:0;align-self:stretch;align-content:start}\n.index-tile{width:100%;max-width:163px;display:flex;flex-direction:column;align-items:center;gap:8px}\n.index-tile>div{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);min-height:30px}\n.index-tile .in-deck{box-shadow:0 0 0 3px #ffd888}\n.index-tile .card.in-deck:disabled{opacity:.93}\n.index-tile .remove-card{color:#f7d4b5;border:1px solid #bda08244;background:#303545;border-radius:6px;padding:4px 8px}\n.index-tile .remove-card:hover{background:#58373b;border-color:#efba8e}\n.selection:has(.deckbuilder){gap:12px}\n@media(max-width:560px){\n .card-index{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);gap:5px}\n .index-nav{margin:0;justify-content:space-between}\n .index-nav button,.index-nav small{font-size:13px}\n .index-tile>div{gap:4px}\n .index-tile .remove-card{padding:5px 10px}\n .selection:has(.deckbuilder){gap:7px}\n}\n@media(max-height:540px) and (orientation:landscape){\n .selection:has(.deckbuilder){padding-block:3px;gap:3px}\n .selection:has(.deckbuilder) .draft-title h2{font-size:15px}\n .selection:has(.deckbuilder) .draft-controls{min-height:38px}\n .index-tile{max-width:120px}\n}\n\n/* Supplied card collection, inspection sheet and mid-turn decisions. */\n.card-ink .star-price{position:absolute;z-index:2;top:17%;left:-8%;padding:1% 4%;border-radius:6px;background:#593f20;border:1.4cqw solid #ffd974;box-shadow:0 2px #271d1e56;color:#ffec86;line-height:1.1;font-weight:800;font-size:11.5cqw}\n.card-ink .cost.altered{color:#c0ff8c}\n.card-ink.upgraded>strong{color:#386537}\n.card-ink .desc.long{font-size:min(7.5cqw,13.5px);line-height:1.18}\n.card-ink .desc.very-long{font-size:min(7.1cqw,12.5px);line-height:1.15}\n.card-ink:has(.very-long) .illustration{height:37%}\n.card-ink .desc{overflow:hidden}\n.card-ink .card-type{white-space:nowrap;padding-inline:min(4cqw,9px);max-width:105%;overflow:hidden;text-overflow:ellipsis}\n.galleries .card,.gallery button.card,.choices button.card{cursor:pointer}\n.gallery button.card:hover,.choices button.card:hover{box-shadow:0 0 0 2px var(--gold),0 5px 16px #0808148c}\n.source-tabs .pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:start}\n.source-tabs .pills button{flex:0 0 auto;min-width:0;padding:7px 11px}\ndialog.card-detail{border:1px solid #8b8b97;border-radius:17px;color:var(--paper);width:min(650px,96vw);margin:auto;padding:0;max-height:93dvh;position:fixed;inset:0;overflow:hidden}\ndialog.card-detail:not([open]){display:none}\ndialog.card-detail::backdrop{background:#050a16d9}\n.card-detail header{display:flex;align-items:center;justify-content:space-between}\n.card-detail header small{font-size:15px;font-weight:400;color:var(--muted)}\n.card-detail p{font-size:14px;line-height:1.6;margin-bottom:12px}\n.card-detail .dialog-scroll>small{display:block;color:var(--muted);margin-top:10px}\n.card-detail .card-meta{margin-top:0;color:var(--gold)}\n.compare{display:flex;justify-content:space-around;gap:18px}\n.compare:not(:has(p)){margin-bottom:18px}\n.compare>div{flex:1;max-width:270px;display:flex;flex-direction:column;align-items:center;gap:12px}\n.compare .card{width:min(100%,192px);cursor:default}\n.compare h3,.card-detail p b{color:var(--gold)}\n.compare h3{text-align:center}\n.compare h3 small{display:block;margin-top:4px;color:#9fdcfc;font-size:13px;font-weight:500}\n.compare p{margin:0 0 13px;text-align:center;color:var(--paper)}\n.card-detail .change-note{padding:10px 14px;background:#473b3b;border-radius:8px}\n.relations{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n.relations button{padding:5px 11px;min-height:36px}\n.card-detail .variants p{margin:0 0 6px}\n.kit-panel{border-block:1px solid var(--edge)}\n.role-meter,.badges b.resource-badge{color:#ffe1a9;background:#2f2938;border:1px solid #bf9a5b77;border-radius:6px}\n.role-meter{font-size:12px;padding:4px 9px;max-width:18vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.unit .badges{flex-wrap:wrap;align-content:flex-start}\n.model .pet{position:absolute;font-style:normal;bottom:4%;right:0;z-index:3;border:2px solid #30284f;background:#ab90d6;color:#200e34;padding:3px 8px 4px;border-radius:16px;font-size:12px;white-space:nowrap;font-weight:bold}\n.choice-stage{position:absolute;inset:56px 0 0;z-index:10;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#090e1ead;padding:12px;min-height:0}\n.choice-stage .panel{display:flex;flex-direction:column;padding:18px;width:min(1080px,100%);max-height:100%;overflow:hidden;min-height:0;align-self:center}\n.choice-stage header,.choice-stage header>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.choice-stage header{margin-bottom:12px}\n.choice-stage h2{font-size:20px;line-height:1.2}\n.choice-stage small{color:var(--muted)}\n.choice-stage .primary,.choice-stage .secondary{min-height:38px;font-size:14px;padding:7px 14px;white-space:nowrap}\n.choices{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:24px 14px;overflow:auto;min-height:0;padding:10px 8px 28px;--card:clamp(135px,21vh,175px)}\n@media(max-width:850px){\n .source-tabs .pills button{font-size:12px;padding:6px 9px}\n .card-detail .compare{gap:9px}\n .card-detail .compare h3,.card-detail header h2{font-size:16px}\n .card-detail header small,.card-detail p{font-size:13px}\n .choice-stage{inset:46px 0 0;padding:6px}\n .choice-stage .panel{padding:10px}\n .choice-stage h2{font-size:16px}\n .choice-stage header{margin-bottom:6px}\n .choice-stage .secondary,.choice-stage .primary{min-height:32px;font-size:12px;padding:6px 10px}\n .choices{--card:min(39vw,150px);gap:14px 12px;padding:9px}\n .choices .card-label{display:none}\n .model .pet{font-size:10px;padding:1px 4px}\n .role-meter{font-size:10px;padding:3px 4px}\n}\n@media(max-width:680px),(max-height:520px){\n .owned .role-meter{display:none}\n .unit .badges b.resource-badge{font-size:9px;line-height:1.05;padding:1px 2px}\n .card-detail .dialog-scroll{padding:12px}\n}\n\n.deck-library h3{font-size:16px;color:var(--gold);margin:16px 0 5px}\n.deck-library h3:first-child{margin-top:0}\n.deck-library p,.deck-library small{font-size:14px;color:#c9d6e5;line-height:1.6;overflow-wrap:anywhere}\n.deck-library small{font-size:13px;display:block;color:var(--muted)}\n.deck-line,.deck-entry>div,.deck-entry span{display:flex;gap:10px;align-items:center}\n.deck-line{margin:12px 0}\n.deck-line input{flex:1}\n.deck-library .primary,.deck-library .secondary{font-size:14px;min-height:40px;min-width:64px;padding:7px 14px}\n.deck-entry{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}\n.deck-entry>div{justify-content:space-between;margin-bottom:5px;flex-wrap:wrap}\n.deck-entry span{margin-left:auto}\n.deck-entry b{overflow-wrap:anywhere}\n.deck-entry .text-btn{font-size:13px;min-height:36px}\n@media(max-width:600px){\n .selection:has(.deckbuilder) .draft-controls{gap:6px}\n .selection:has(.deckbuilder) .draft-controls button{min-width:0;padding-inline:10px;white-space:nowrap;font-size:13px}\n .selection:has(.deckbuilder) .draft-controls .ico{display:none}\n .deck-line{gap:6px}\n .deck-line input{font-size:14px;padding:5px 7px}\n .deck-line button.secondary,.deck-line button.primary{padding:7px}\n}\n\n/* Committed intentions and the result of ending the turn now. */\n.exchange{\n  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;\n  width:clamp(236px,23vw,324px);max-height:98%;z-index:1;padding:8px 14px 12px;\n  color:#fff4db;background:linear-gradient(145deg,#17243be8,#101a2edd);\n  border:1px solid #c8d7ef70;border-radius:12px;box-shadow:0 5px 18px #0d1b2c24;\n  text-align:center;font-variant-numeric:tabular-nums\n}\n.exchange-grid{display:grid;grid-template-columns:1fr repeat(3,1.1fr);align-items:center;gap:7px 3px}\n.exchange-grid small{font-size:clamp(12px,.95vw,15px);color:#bccde4;padding-bottom:5px;border-bottom:1px solid #8c9cb650}\n.exchange-grid>span{font-size:clamp(12px,1.02vw,16px);color:#ffdc9b;font-weight:bold}\n.exchange-grid b{font-size:clamp(16px,1.27vw,22px);line-height:1.1}\n.exchange-grid .received{color:#ffdec0}\n.exchange-grid .guarded,.forecast b.blue{color:#90dcff}\n.exchange-grid .lost,.forecast .red,.forecast .loss,.statusbar .net-loss{color:#ff9b88;font-weight:800}\n.exchange-grid .saved,.forecast .safe{color:#94e8c8}\n.exchange-grid .pending{font-size:13px;color:#c3d0e2}\n.unit .meters{font-variant-numeric:tabular-nums;max-width:100%}\n.meters b{white-space:nowrap}\n.statusbar .echo-now{display:none}\n.hp .hp-loss{position:absolute;inset-block:0;display:block;background:repeating-linear-gradient(-55deg,#9a3135 0 4px,#e8755b 4px 7px);border-left:1px solid #ffe19b}\n.hp b{font-weight:800;text-shadow:0 1px 2px #020710,0 0 4px #000b}\n.badges .toxin{color:#d9ffb3;background:#344d38}\n.forecast{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px clamp(9px,1.5vw,22px);color:#dde7f8;font-variant-numeric:tabular-nums}\n.forecast>span,.forecast>strong{white-space:nowrap}\n.forecast>b,.forecast>span>b{font-size:1.18em;margin-left:2px}\n.forecast strong{font-size:1.08em}\n.forecast .after{font-weight:700;color:#fff1ce}\n.prompt .after.unchanged,.board:has(.prompt .forecast) .mine .net-loss{display:none}\n/* On smaller screens the prompt is the only complete forecast. */\n@media(min-width:741px) and (min-height:421px){\n  .field:has(.exchange)+.dashboard .forecast-base{display:none}\n}\n.info .forecast{display:flex;justify-content:flex-start;gap:6px 14px}\n.info .intent-note{font-weight:700;color:#ffe3ac}\n@media(min-width:981px){\n  .prompt>.instruction{max-width:62%;font-size:clamp(14px,1.08vw,18px)}\n  .previous{max-width:18%;text-align:right;line-height:1.2}\n}\n@media(max-height:640px){\n  .exchange{padding:8px 10px}\n  .exchange-grid{gap:5px}\n}\n@media(max-width:980px){\n  .board .meters b{font-size:12px;padding:3px 6px}\n  .board.multi .meters b{font-size:11px;padding:3px 4px}\n  .board.multi .meters .ico{display:none}\n  .exchange{width:min(24vw,202px);padding:10px}\n  .exchange-grid{gap:6px 2px}\n  .exchange-grid small,.exchange-grid span{font-size:11px}\n  .exchange-grid b{font-size:15px}\n}\n@media(max-width:740px),(max-height:420px){\n  .exchange{display:none}\n  .statusbar .echo-now{display:inline-flex;color:#ffdc9b;font-weight:700}\n  .statusbar:has(.echo-now) i{min-width:0;overflow:hidden;text-overflow:ellipsis}\n  .board .meters b,.board.multi .meters b{font-size:11px;padding:3px 4px}\n  .board .meters .ico{display:none}\n  .forecast{gap:3px 10px}\n  .board .unit-top{gap:3px}\n  .board .unit .meters{gap:3px;min-height:21px}\n  .board .hp b{font-size:10px}\n  .board.multi .meters{flex-direction:column;flex-wrap:nowrap;height:43px;justify-content:flex-end}\n  .board.multi .meters b{font-size:10px;line-height:1;padding:3px 4px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 73px))}\n}\n@media(max-width:440px){\n  .board .meters b{font-size:10px}\n  .board.four .unit-foot{width:99%}\n  .board.four .hp b{font-size:9px}\n  .board .forecast{font-size:11px;gap:3px 8px}\n  .board .forecast .after{display:none}\n  .board .statusbar{gap:5px;font-size:11px}\n}\n@media(max-height:440px) and (orientation:landscape){\n  .board.multi .meters{height:20px;flex-direction:row;justify-content:center}\n  .board.multi .unit .model{height:min(22vh,calc(100% - 45px))}\n  .board .meters b{font-size:10px}\n  .board .unit-top{gap:1px}\n}\n\n/* The round number opens the timeline. Nothing blocks the next input. */\n.round-link{font:inherit;color:inherit;padding:2px 4px;letter-spacing:inherit}\n.round-link:hover{color:white;text-decoration:underline;text-underline-offset:4px}\n.exchange.delayed{width:clamp(244px,23vw,322px);padding-top:9px}\n.time-label{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,1vw,15px);color:#ffdc94;font-weight:700;margin-bottom:6px}\n.round-detail>div{border:1px solid #7da7ce55;background:#16263b;padding:12px 16px;border-radius:10px;margin:0 0 10px}\n.round-detail>div:first-child:not(:only-child){background:#131e32}\n.round-detail>div:last-child{background:#302839;border-color:#d19a5652}\n.round-detail h3{font-size:16px;color:#ffdc94;margin:0 0 8px}\n.round-detail p{font-size:14px;line-height:1.6;color:#e5eaf1}\n.round-detail .forecast{justify-content:start;gap:4px 12px}\n@media(max-width:980px){\n  .exchange.delayed{width:min(28vw,228px);padding:8px}\n  .time-label{font-size:11px}\n}\n@media(max-width:740px),(max-height:420px){\n  .board.echo .forecast{max-width:100%;align-items:center;justify-content:center}\n  .board.echo .unit .meters b{font-size:10px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board.echo .forecast{display:flex;gap:3px 8px;max-width:340px}\n  .board.echo{--top:clamp(208px,calc(100dvh - 452px),42%)}\n  .board.echo .scenery{height:calc(var(--top)*1.96)}\n  .board.echo .unit .model{width:min(97%,var(--stage),calc(var(--top) - 30px))}\n}\n@media(max-width:600px) and (max-height:710px) and (orientation:portrait){\n  .board.echo{--top:37%;--stage:32vw}\n  .board.echo.four{--stage:21vw}\n  .board.echo .unit .model{width:min(94%,var(--stage),calc(37dvh - 110px))}\n  .board.echo .unit .meters b{padding-inline:3px}\n}\n@media(max-height:500px){\n  .exchange.delayed .time-label{margin-bottom:3px}\n}\n\n.exchange .mod-note{display:block;color:#d4c9ff;font-size:12px;margin-top:6px;line-height:1.25}\n.unit .badges .pet-block{color:#f1eaff;background:#644896}\n.exchange.delayed:has(.mod-note){padding-bottom:8px}\n@media(max-width:980px),(max-height:600px){\n  .exchange .mod-note{font-size:11px;line-height:1.2;margin-top:4px}\n}\n\n/* Current settlement and public card sequences. */\n.intent-button{\n  gap:5px;min-height:33px;padding:5px 10px;background:#314158;color:#ffdfa5;font-size:14px;\n  border:1px solid #947e5e;border-radius:7px;white-space:nowrap;font-weight:600\n}\n.intent-button:hover{background:#614c50;border-color:#ffda92}\n.exchange .strike-source,.exchange .guard-source{line-height:1.35;font-size:clamp(12px,.92vw,14px);overflow-wrap:anywhere}\n.exchange .strike-source{border-top:1px solid #8c9cb650;padding-top:7px;margin-top:8px;color:#ffccb2}\n.exchange .guard-source{color:#a3deff;margin-top:3px}\n.peek-current{pointer-events:auto;min-height:30px;font-size:clamp(11px,.94vw,14px);padding:4px 2px;gap:4px;color:#c4defd;font-weight:500}\n.peek-current:hover{text-decoration:underline;text-underline-offset:3px}\n@media(max-width:1040px){\n  .hud>div{gap:8px}\n  .round-title i{width:28px}\n  .intent-button{font-size:13px;padding:4px 8px}\n  .exchange .guard-source,.exchange .strike-source{font-size:11px}\n  .peek-current .ico{display:none}\n}\n@media(max-width:765px){\n  .board .hud .tool[data-act=\"guide\"]{display:none}\n  .intent-button{font-size:12px;min-height:29px;padding:3px 6px}\n  .intent-button .ico{display:none}\n  .board .hud .mode{font-size:12px}\n  .board .hud>div{gap:5px}\n}\n@media(max-width:420px){\n  .board .hud{padding:0 7px}\n  .board .hud .mode .ico{display:none}\n  .board .hud .tool,.board .hud .text-btn{width:26px}\n  .board .hud>div{gap:3px}\n  .board .round-title{font-size:15px}\n  .intent-button{font-size:11px}\n}\n@media(max-width:350px){.board .hud .text-btn[data-act=\"log\"]{display:none}}\n@media(max-height:635px),(max-width:980px){\n  .exchange .time-label{margin-bottom:4px}\n  .exchange .guard-source{display:none}\n  .exchange .strike-source{padding-top:4px;margin-top:5px}\n  .exchange:has(.mod-note) .strike-source{display:none}\n  .peek-current{min-height:25px}\n}\n@media(max-height:510px){\n  .exchange .strike-source{display:none}\n  .exchange .mod-note{display:none}\n  .exchange-grid{gap:3px}\n}\n\n/* Ordered plays, targets and arithmetic. Long card names always wrap. */\n.orders,.round-detail,.settled{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:text}\n.orders h3,.settled summary{color:#ffdc94;font-size:16px;line-height:1.45}\n.orders h3{margin:15px 0 7px}\n.orders .arrival{border:1px solid #5893b8;border-radius:10px;padding:11px 14px;background:#112a43}\n.orders .arrival h3{margin:0 0 5px}\n.orders .arrival p,.waiting-orders,.settled p,.log-seat{font-size:13px;line-height:1.6;color:#cbd8ea}\n.orders .arrival .forecast{justify-content:start;font-size:15px;gap:6px 12px;margin-bottom:4px;color:#ffefcb}\n.order-group,.settled{border:1px solid #4a607a;border-radius:10px;background:#101e33;margin:6px 0 12px;padding:10px 12px}\n.order-group>header,.order-title,.brief-play{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap}\n.order-group>header{justify-content:space-between;color:#c0d1e9;font-size:13px}\n.order-group h4,.settled h4,.log-seat h4{font-size:14px;color:#efe6cd;margin:0;line-height:1.55}\n.order-group>p{font-size:13px;margin-top:4px;color:#adbfda}\n.order-group .order-total,.order-total b{font-size:15px;color:#ffc1ab;font-weight:700}\n.order-card{width:100%;margin-top:7px;background:#20334e;border:1px solid #384c69;display:grid;grid-template-columns:22px 42px minmax(0,1fr);align-items:center;gap:9px;border-radius:8px;color:#d9e3f4;padding:8px;text-align:left;line-height:1.4;white-space:normal}\nbutton.order-card:hover,button.order-card:focus-visible{background:#2a415f;border-color:#ffda92}\n.order-card .art{width:42px;border-radius:6px;border:1px solid #c2a47199}\n.order-no,.brief-play i{display:inline-flex;justify-content:center;align-items:center;flex:none;font-style:normal;color:#ffd895;background:#152339;border:1px solid #687989;border-radius:50%;font-size:12px;width:22px;height:22px}\n.order-body{display:grid;gap:3px;font-size:13px;min-width:0}\n.order-title b,.packet-line b{color:#ffdfaa;font-size:15px}\n.order-title small{color:#9fdcfc;font-size:12px}\n.order-title>span{color:#edf3fe}\n.order-effect{display:flex;flex-wrap:wrap;gap:2px 10px;color:#c2cde1}\n.order-effect strong{color:#ffb89f}\n.order-effect span,.order-change{color:#a9dfeb}\n.order-hint{color:#c0cde0}\n.orders .arrival .shield-line,.round-detail .shield-line,.info .shield-line{font-size:13px;color:#bad9ee;line-height:1.5;margin:4px 0}\n.shield-line b,.info .shield-line b{color:#90ddff;font-weight:700}\n.packet-line{padding:5px 0;border-top:1px solid #a7bad429;line-height:1.55;font-size:14px}\n.packet-line small{display:block;color:#ffc1ac;font-size:13px}\n.round-detail>div{background:#13243b;border-color:#536b89}\n.settled summary{font-weight:700;cursor:pointer}\n.settled-seat,.log-seat{border-top:1px solid #8394b442;margin-top:8px;padding-top:8px}\n.brief-play{margin:6px 0;font-size:13px;line-height:1.4;color:#d1def1}\n.brief-play b{color:#fcddae}\n.brief-play small{margin-left:auto;font-size:12px;color:#a6d8f3}\n.recap .review-hits{display:block;font-size:13px;color:#ffc3af;padding:6px 0}\n@media(max-width:570px){\n  .order-card{grid-template-columns:18px 31px minmax(0,1fr);gap:6px;padding:7px 5px}\n  .order-card .art{width:31px}\n  .order-group{padding:9px}\n  .order-body{font-size:12px}\n  .order-title b{font-size:14px}\n  .order-no,.brief-play i{font-size:11px;width:18px;height:18px}\n  .order-title{gap:2px 6px}\n  .orders .arrival .forecast{font-size:13px}\n  .orders .arrival,.round-detail>div{padding:9px 10px}\n  .brief-play small{margin-left:25px}\n}\n\n/* Keep the scores inside the existing header height, including landscape phones. */\n.hud.scored .round-title{width:min(32vw,400px);gap:6px}\n.hud.scored .round-title i{display:none}\n.live-score{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;line-height:1.2;min-width:0;font-size:17px}\n.live-score small{display:inline;margin-left:10px;font-weight:500;color:#ebc991}\n.live-points,.live-points>span{display:flex;align-items:center;justify-content:center;gap:4px}\n.live-points{gap:12px;color:#b6c6de;font:700 16px/1.12 var(--font);font-variant-numeric:tabular-nums}\n.live-points:not(:has(>span:nth-child(3))){gap:7px}\n.live-points .seat-pin{font-size:11px}\n.live-points .seat-pin+.seat-pin{margin-left:-2px}\n.live-points b{font-size:17px;color:#fff1d8}\n.live-points .mine,.live-points .mine b,.scoreboard .mine strong{color:#85ede0}\n.intermission{display:flex;flex-direction:column;padding-bottom:0;gap:18px}\n.intermission .hud{flex:none}\n.intermission::after{content:\"\"}\n.bout-summary{margin:auto;width:min(620px,95%);padding:clamp(16px,3vw,34px);text-align:center;color:#d9e0ee}\n.bout-summary h1{font:600 clamp(27px,4vw,38px) var(--serif);color:var(--pale);margin:4px 0 20px}\n.bout-goal,.ready-count{font-size:13px;color:var(--muted)}\n.scoreboard{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px;margin:16px 0}\n.scoreboard>div{display:flex;align-items:center;justify-content:space-between;flex-direction:column;gap:3px;border:1px solid #465978;border-radius:10px;background:#101c30;padding:10px 6px;font-size:14px;overflow-wrap:anywhere}\n.scoreboard .mine{border-color:#418680;background:#132d3c}\n.scoreboard strong{font:700 30px/1.15 var(--mono);color:var(--pale)}\n.scoreboard small{font:13px var(--font);color:inherit}\n.bout-record{background:#101a2b;border-radius:10px;padding:8px 14px;margin-bottom:18px;font-size:14px}\n.knockout{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;align-items:baseline;text-align:left;padding:4px 0;overflow-wrap:anywhere}\n.knockout b{text-align:right;color:var(--pale)}\n.report-score{color:#8cddd8;overflow-wrap:anywhere}\n.ready-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:18px 0 5px;font-size:14px;color:#c4cede;overflow-wrap:anywhere}\n.ready-list .ready{color:#85ede0}\n.bout-summary .primary{min-width:140px}\n@media(max-width:1200px){\n  .hud.scored .round-title{position:relative;left:auto;transform:none;flex:1;min-width:0}\n  .hud.scored>div:not(.round-title){flex:none}\n  .hud.scored .road-bag span{display:none}\n}\n@media(max-width:730px){\n  .board .hud.scored .mode,.intermission .hud .mode{display:none}\n  .live-score{font-size:15px}\n  .live-points{gap:8px}\n  .live-points .seat-pin{font-size:10px}\n}\n@media(max-width:520px){\n  .live-score small,.intermission .hud .tool[data-act=\"guide\"]{display:none}\n  .live-points{gap:5px;font-size:14px}\n  .live-points>span{gap:2px}\n  .live-points b{font-size:15px}\n  .scoreboard:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}\n  .scoreboard>div{font-size:13px}\n  .bout-summary .result-actions{gap:8px}\n  .bout-summary .result-actions button{min-width:0;flex:1;font-size:14px;padding:8px 4px}\n  .bout-record{padding:6px 10px}\n  .knockout{gap:6px;font-size:13px}\n}\n@media(max-height:500px){\n  .live-score{font-size:14px;gap:0}\n  .live-points b{font-size:15px}\n}\n@media(max-width:950px){\n  .board .hud.scored .vial-bar:not(.extra-slots) .vial-use .ico{display:none}\n  .board .hud.scored .vial-bar:not(.extra-slots) .vial-use{min-width:32px;padding-inline:3px;font-size:12px}\n}\n@media(min-width:541px) and (max-width:830px){\n  .board .hud.scored:has(.vial-bar)>div{gap:4px}\n  .board .hud.scored:has(.vial-bar) .intent-button .ico{display:none}\n  .board .hud.scored:has(.vial-bar) .live-score small{display:none}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud.scored .round-title{margin-inline:0}\n  .board .hud.scored .timer{font-size:12px}\n  .board .hud.scored:has(.vial-bar) .intent-button span{display:none}\n  .board .hud.scored:has(.vial-bar) .text-btn[data-act=\"log\"]{display:none}\n}\n@media(max-width:540px){\n  .board .hud.scored:has(.vial-bar) .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n  /* Leave the balance outside the area covered by round announcements. */\n  .board .hud.scored:has(.vial-bar) .round-title{width:auto;margin-left:96px;padding-left:0}\n  .board .hud.scored .round-change>*{min-width:0;overflow:hidden;text-overflow:ellipsis}\n}\n@media(max-width:430px){\n  .board .hud.scored:has(.vial-bar) .round-title{margin-left:72px}\n  .board.multi .hud.scored .live-score{gap:6px}\n  .board.multi .hud.scored .live-points{gap:5px}\n  .board.multi .hud.scored .timer .ico{display:none}\n  .board.multi .hud.scored:has(.timer) .ordinal{display:none}\n}\n@media(max-width:355px){\n  .board.multi .hud.scored .ordinal{display:none}\n  .board.multi .hud.scored .live-points{gap:3px}\n  .board.multi .hud.scored .live-points b{font-size:14px}\n}\n/* A fourth slot and the separate foul potion can add three more buttons.\n   Keep every slot visible and the score itself doubles as the log link. */\n@media(max-width:1600px){\n  .board .hud .extra-slots .vial-use .ico{display:none}\n  .board .hud .extra-slots>:is(.vial-use,.vial-empty){min-width:32px;padding-inline:3px;font-size:12px}\n}\n@media(max-width:1060px){\n  .board .hud:has(.extra-slots) .intent-button .ico,.board .hud:has(.extra-slots) .live-score small{display:none}\n  .board .hud:has(.extra-slots)>div{gap:4px}\n}\n@media(max-width:900px){\n  .board .hud:has(.extra-slots) .gold-balance small,.board .hud:has(.extra-slots) .text-btn[data-act=\"log\"] span{display:none}\n  .board .hud:has(.extra-slots) .tool[data-act=\"guide\"]{display:none}\n}\n@media(max-width:400px),(min-width:541px) and (max-width:720px){\n  .board .hud:has(.extra-slots) .intent-button span,.board .hud:has(.extra-slots) .timer .ico{display:none}\n  .board .hud.scored:has(.extra-slots) .text-btn[data-act=\"log\"]{display:none}\n  .board .hud:has(.extra-slots) .timer{font-size:12px}\n  .board .hud .extra-slots{gap:2px}\n  .board .hud .extra-slots>:is(.vial-use,.vial-empty){min-width:28px;padding-inline:1px}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud:has(.extra-slots) .gold-coin,.board .hud:has(.extra-slots) .ordinal{display:none}\n  .board .hud:has(.extra-slots) .live-points{gap:3px}\n  .board .hud:has(.extra-slots){padding-inline:4px;gap:3px}\n  .board .hud:has(.extra-slots)>div{gap:3px}\n}\n\n/* Targets share the seat number and colour shown beside each name. */\n.multi .side.right{flex-direction:row}\n.source-round{color:#c7d8f0}\n.unit{--tile:clamp(21px,3.1vh,30px);gap:4px}\n.unit .unit-face{position:absolute;inset:0 0 -34px;width:100%;border-radius:14px}\n.unit .unit-face:active{transform:none}\n.unit .model{height:min(var(--stage),calc(100% - 70px - var(--tile)))}\n.multi .unit-name,.routes,.route-mark,.casts,.cast-cards,.order-person{display:inline-flex;align-items:center}\n.multi .unit-name{gap:5px;line-height:1.35}\n.unit-name .standby{flex:none;background:#153f49;color:#a6ffe1;border:1px solid #70d5bc;border-radius:5px;padding:0 .27em;font-size:.9em;text-shadow:none}\n.multi .unit-name>span,.route-name,.order-person,.order-chain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seat-pin{display:inline-grid;place-items:center;font:800 12px/1 var(--font);color:#142035;background:var(--pin);text-shadow:none;width:1.57em;height:1.57em;border:1px solid #fff7;box-shadow:0 0 0 1.5px #111d31ab;border-radius:50%;flex:none;letter-spacing:0}\n.pin-0{--pin:#67e5d3}.pin-1{--pin:#ffd174}.pin-2{--pin:#d7afff}.pin-3{--pin:#93caff}\n.multi .unit .meters{width:100%;height:29px;min-height:29px;flex-wrap:nowrap}\n.board.multi .unit .meters .shield{flex:none;padding:4px 7px}\n.board.multi .unit .meters .i-shield{display:inline-block;width:14px;height:14px}\n.meters .route-idle{color:#cfdaea;font-size:12px;background:#162336bd;border-color:#99b3cc99}\n.routes{gap:3px;min-width:0;max-width:100%;justify-content:center}\n.routes .route-mark{gap:4px;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;line-height:1.15;color:#ffedb6;background:#352b27f5;border:1px solid #efbf7e;border-radius:8px;padding:4px 7px;box-shadow:0 2px 1px #10182866;pointer-events:auto;cursor:pointer}\n.routes .route-mark.danger,.trace-layer b.danger{background:#8a2936;border-color:#ff9a88;color:#fff3df}\n.routes .route-mark.aid,.trace-layer b.aid{background:#114b61;border-color:#72dbef;color:#c5fcff}\n.route-mark .seat-pin{font-size:11px}\n.route-mark .go{font-weight:900}\n.route-mark strong{font-weight:800}\n.route-name{font-size:12px;max-width:5em}\n.meters .split .route-name,.meters .split .ico{display:none}\n.meters .split .route-mark{font-size:13px;padding:4px 5px;gap:2px}\n.meters .split:has(>:nth-child(3)) .route-mark{padding-inline:3px;font-size:12px}\n.meters .split:has(>:nth-child(3)) .seat-pin{font-size:10px}\n.unit-top{flex:none}\n.casts{--edge:#758da6;position:relative;height:calc(var(--tile) + 6px);flex:none;border-radius:7px;border:1px solid var(--edge);padding:2px 6px 2px 4px;gap:4px;background:#0f1c32e6;box-shadow:0 2px 3px #0b152543;max-width:100%;color:#ffdc90;z-index:2}\n.empty-casts{border:none;box-shadow:none;background:none;pointer-events:none}\n.casts:hover,.casts:focus-visible,.tracing .casts:has(.trace-step){border-color:#ffda82;background-color:#152135}\n.casts>.ico{flex:none}\n.cast-cards{min-width:0;gap:2px;height:100%;overflow:hidden;border-radius:3px}\n.cast{display:flex;align-items:center;justify-content:center;min-width:0;width:var(--tile);flex:0 1 auto;height:100%;overflow:hidden;border:1px solid #f6d59d8c;border-radius:3px;background:#415370}\n.cast .art{width:var(--tile)}\n.cast>*{pointer-events:none}\n.cast-caption{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 3px);padding:3px 8px;border:1px solid #eab777;color:#ffe4a8;background:#142033fa;box-shadow:0 2px 5px #10132188;border-radius:5px;font-size:13px;white-space:nowrap;pointer-events:none}\n.tracing .casts:has(.trace-step) .cast:not(.trace-step){opacity:.62}\n.field:has(.trace-layer) .versus{visibility:hidden}\n.tracing .casts:has(.trace-step) .cast-caption{display:block}\n.cast.trace-step{border-color:#fff5b8;filter:brightness(1.24);box-shadow:inset 0 0 0 2px #ffdf78}\n.echo-landed{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%}\n.echo-landed .route-mark{position:relative;z-index:1}\n.echo-from,.echo-live{flex:none;font-size:12px;line-height:1;font-weight:700}\n.echo-from{color:#fff5d8;text-shadow:0 1px 2px #071226,0 0 4px #071226}\n.echo-live{color:#92edf2}\n.ally-last{flex:none;max-width:54%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(10px,1.1vw,14px);font-weight:700;color:#fff2cf}\n.unit[data-echo-cast] .casts:not(.empty-casts){border-color:#6aa6b6}\n.trace-layer b.echo-source{color:#baf8ff;border-color:#85dce6;background:#0e3349;font-size:14px}\n@media(max-width:1100px),(max-height:510px){\n  .echo-landed{gap:2px}\n  .echo-from,.echo-live,.trace-layer b.echo-source{font-size:10px}\n  .unit[data-echo-cast] .casts>.ico{display:none}\n}\n@media(max-width:580px){\n  .echo-landed:has(.split) .echo-from{writing-mode:vertical-rl}\n  .echo-landed .route-mark .ico{display:none}\n  .trace-layer b.echo-source{font-size:10px;padding:2px 3px}\n}\n.aiming .casts,.aiming .route-mark{pointer-events:none}\n.trace-layer{position:absolute;inset:0;pointer-events:none;z-index:5}\n.trace-layer svg{display:block;overflow:visible}\n.trace-layer .edge{stroke:#141c2aae;stroke-width:6px}\n.trace-layer .ray{stroke-dasharray:9 5;animation:trace-ray .6s linear infinite}\n@keyframes trace-ray{to{stroke-dashoffset:-28}}\n.trace-layer b{position:absolute;transform:translate(-50%,-50%);font:bold 16px/1.2 var(--font);color:#fff2cc;background:#473020;border:1.5px solid #ffda80;border-radius:6px;padding:3px 7px;box-shadow:0 2px 5px #1119;white-space:nowrap}\n.trace-target .model .pawn{filter:drop-shadow(0 0 8px #ffba77) brightness(1.1)}\n.trace-help .model .pawn{filter:drop-shadow(0 0 8px #85edff)}\n@media(prefers-reduced-motion:reduce){.trace-layer .ray{animation:none}}\n.table-order{padding:0 12px}\n.table-order summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:5px 10px;padding:11px 0;cursor:pointer;font-size:15px;color:#f4e9ce;list-style:none}\n.table-order summary::-webkit-details-marker{display:none}\n.table-order summary::after{content:'›';font:23px/1 var(--font);color:#f2ca84;grid-column:3;grid-row:1}\n.table-order[open] summary::after{transform:rotate(90deg)}\n.table-order .order-person{gap:8px}\n.table-order .order-chain{font-size:13px;font-weight:500;color:#c1d1e9;grid-row:2;grid-column:1/-1}\n.table-order .routes{flex-wrap:wrap;justify-content:end;max-width:360px}\n.table-order .route-mark{font-size:13px}\n.table-order .route-name{max-width:4em}\n.table-order[open]{padding-bottom:10px}\n.table-order[open] .order-chain{display:none}\n.table-order[open] header{padding-top:7px;border-top:1px solid #465d75}\n@media(max-width:1100px){\n  .board.multi .unit .route-mark{gap:2px;font-size:12px;padding:3px 5px}\n  .board.multi .split .route-mark{padding-inline:3px;font-size:11px}\n  .meters .route-name{max-width:3em}\n  .board.multi .unit .meters .shield{padding:3px 4px}\n  .meters .seat-pin{font-size:10px}\n}\n@media(max-width:920px){\n  .board.multi .meters .route-name{display:none}\n  .board.multi .meters:has(.split){height:43px;flex-direction:column;justify-content:flex-end;gap:3px}\n  .board.multi .meters .split .route-mark{gap:1px;padding:2px 3px}\n  .board.multi .meters .split:has(>:nth-child(3)) .go{font-size:10px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 86px - var(--tile)))}\n  .unit{--tile:20px}\n}\n@media(max-width:740px),(max-height:510px){\n  .unit{--tile:17px;gap:2px}\n  .board.multi .unit .meters{flex-direction:column;flex-wrap:nowrap;min-height:43px;height:43px;gap:2px;justify-content:flex-end}\n  .board.multi .unit .meters b{font-size:11px;line-height:1;padding:1px 4px;gap:2px}\n  .board.multi .unit .meters .shield{padding:2px 4px}\n  .board.multi .unit .meters .shield .ico{width:12px;height:12px}\n  .board.multi .meters .seat-pin{font-size:9px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 91px))}\n  .board.multi .unit-name{gap:3px}\n  .unit-name .seat-pin{font-size:10px}\n  .casts{border-radius:5px;padding:1px 3px;gap:2px;height:calc(var(--tile) + 4px)}\n  .casts>.ico{width:10px}\n  .cast-caption{white-space:normal;max-width:22vw;width:max-content;font-size:11px;line-height:1.25;padding:2px 4px}\n  .trace-layer b{font-size:12px;padding:2px 4px}\n  .table-order .routes{max-width:48vw}\n  .table-order .split .route-name,.table-order .split .ico{display:none}\n}\n@media(max-width:530px){\n  .board.multi .unit-name>.ico{display:none}\n  .board.multi .unit .meters .split .route-mark{font-size:10px;padding:2px}\n  .board.multi .unit .meters .split{gap:1px}\n  .board.multi .unit .meters .split{flex-wrap:wrap;align-items:center;justify-content:center}\n  .board.multi .unit .meters .split .route-mark{flex:none;font-size:10px;padding:2px;gap:1px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .seat-pin{font-size:8px}\n  .board.multi .unit:has(.split) .meters{height:auto;min-height:43px}\n  .unit-face{bottom:-22px}\n}\n@media(max-height:490px) and (orientation:landscape){\n  .board .unit{gap:1px;--tile:15px}\n  .board.multi .unit .meters{min-height:19px;height:19px;flex-direction:row;justify-content:center}\n  .board.multi .unit .model,.board .unit .model{height:min(21vh,calc(100% - 61px))}\n  .board.multi .unit:has(.split:has(>:nth-child(3))) .meters{flex-direction:column;height:38px}\n  .board.multi .unit:has(.split:has(>:nth-child(3))) .model{height:min(21vh,calc(100% - 80px))}\n  .board.multi .unit-foot .badges{top:-16px;left:auto;right:0;max-width:100%;max-height:15px;overflow:hidden}\n}\n\n/* Keep incoming damage modifiers anchored to their own HP bar, outside the\n   resource list which may be clipped or hidden when screen space runs out. */\n.unit-foot{container:unit-stats / inline-size}\n/* Match the pivot to the point where the shaft meets the sprite. */\n.pawn .lodged-arrow{position:absolute;pointer-events:none;z-index:2;left:53%;top:62%;width:max(28px,61%);color:#63d9ff;\n  transform-origin:left center;transform:translateY(-50%) rotate(-14deg)}\n.pawn .lodged-arrow.own{color:#ff7139}\n.pawn .lodged-arrow[data-slot=\"1\"]{left:51%;top:55%;transform:translateY(-50%) rotate(-29deg)}\n.lodged-arrow svg{display:block;width:100%;height:auto;margin-left:-16%;transform-origin:16% 50%;clip-path:inset(0 0 0 16%)}\n.model .arrow-pin{position:absolute;z-index:3;left:0;top:3%;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;pointer-events:auto;cursor:pointer;background:#162e44;color:#caf4ff;border:1px solid #75cce6;border-radius:7px;padding:2px 5px;font-size:clamp(11px,1vw,14px);font-weight:800;line-height:1.2;box-shadow:0 2px 3px #09112499}\n.side.right .model .arrow-pin{left:auto;right:0}\n.model .arrow-pin.own{color:#ffe39b;border-color:#fdc454;background:#332439}\n.model .arrow-pin small{color:inherit;font-size:11px}\n@media(max-width:800px),(max-height:590px){\n  .model .arrow-pin{padding:1px 4px;gap:2px}\n  .board.multi .arrow-pin{font-size:0;padding:0 3px;gap:1px}\n  .board.multi .arrow-pin:before{content:attr(data-left);font-size:12px}\n  .board.multi .arrow-pin small{font-size:10px}\n}\n.unit:has(.debuffs) .model .pet{bottom:max(32px,22%);right:-2px}\n.side.left .model:has(.lodged-arrow) .pet{left:0;right:auto}\n/* Very short stages have more room beside the pawn than above its feet. */\n@media(max-height:490px) and (orientation:landscape){\n  .board .unit .model .arrow-pin{top:0;left:calc(100% + 3px);right:auto}\n  .board .unit .model:has(.lodged-arrow) .pet{bottom:0;left:calc(100% + 6px);right:auto}\n  .board .unit:has(.lodged-arrow) .unit-foot .debuffs{width:max-content;flex-direction:column;align-items:flex-end;\n    right:calc(50% + min(12vh,12.25vw - 36px));bottom:calc(100% + 4px)}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .board .unit:has(.lodged-arrow) .unit-foot .debuffs{bottom:100%}\n  .board .unit:has(.lodged-arrow) .debuff{padding-block:1px}\n  .board.multi .unit .model .arrow-pin{top:0}\n  .board.multi .unit:has(.debuffs) .model:has(.lodged-arrow) .pet{bottom:16px}\n}\n@media(max-height:610px) and (orientation:portrait){\n  .board:not(.multi) .side.left .model .arrow-pin{left:-10px}\n  .board:not(.multi) .side.right .model .arrow-pin{right:-10px}\n  .board:not(.multi) .unit:has(.lodged-arrow) .debuffs{justify-content:space-between}\n  .board.multi .unit .model .arrow-pin{top:-2px}\n  .board.multi .model:has(.lodged-arrow) .pet{font-size:10px;padding:1px 2px;border-width:1px}\n  .board .unit:has(.lodged-arrow) .debuff{font-size:10px}\n}\n.debuffs{position:absolute;bottom:calc(100% + 3px);width:100%;display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:3px;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}\n.debuff{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:2px 7px;border-radius:6px;color:#fff8e9;box-shadow:inset 0 0 0 1px var(--edge),0 1px 3px #070e21ba}\n.debuff.vulnerable{--edge:#ff9983;background:#882e35}\n.debuff.weak{--edge:#ceabff;background:#563581}\n.debuff em{font-style:normal;color:#fff2c1;font-size:.92em}\n.debuff:not(.pending) em{padding-left:4px;border-left:1px solid var(--edge)}\n.debuff.pending{outline:1px dashed var(--edge);outline-offset:-1px;background:#172237;box-shadow:0 1px 2px #070e21aa;color:var(--edge)}\n@container unit-stats (max-width:175px){\n  .debuffs{font-size:11px;gap:2px}\n  .debuff{padding:2px 4px;gap:2px}\n}\n@container unit-stats (max-width:128px){\n  .debuffs{font-size:10px}\n  .debuff{padding:2px 3px}\n  .debuff:not(.pending):has(em){flex-direction:column;gap:0}\n  .debuff:not(.pending) em{padding:0;border:0}\n}\n@container unit-stats (max-width:99px){\n  .debuffs{gap:1px}\n  .debuff{padding:2px;word-spacing:-2px}\n  .debuff.pending{gap:0}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .unit-foot .debuffs{font-size:10px;bottom:calc(100% + 2px)}\n  .unit-foot .debuff{padding:1px 4px}\n  .board .unit .unit-foot:has(.debuffs) .badges{position:static;max-height:15px;overflow:hidden}\n}\n.board.multi .statusbar .target-delta{background:#58252a;color:#ffe0bb;border-radius:4px;box-shadow:inset 0 0 0 1px #bd7661;padding:0 6px;font-size:clamp(10px,1vw,13px);font-weight:800;font-variant-numeric:tabular-nums}\n\n/* Orbs sit beside their owner, outside the lines for attacks and health. */\n.orb-space{position:absolute;inset:0;z-index:2;container:orb-zone / size;pointer-events:none}\n.orb-rack{\n  --orb-size:clamp(12px,min(23cqw,calc(76cqh / var(--rows))),36px);\n  --offset:calc(-.83 * var(--orb-size));\n  display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--orb-size));\n  gap:calc(.16 * var(--orb-size));padding:0;position:absolute;top:47%;translate:0 -50%;\n  left:var(--offset);pointer-events:auto;border-radius:12px\n}\n.right .orb-rack{left:auto;right:var(--offset)}\n.orb-rack.double{--offset:calc(-1.5 * var(--orb-size))}\n.aiming .orb-rack{pointer-events:none}\n.orb-slot,.orb-core{position:relative;display:grid;place-items:center;width:var(--orb-size);height:var(--orb-size);border-radius:50%}\n.orb-slot.vacant{border:1.5px dashed #d3e9f2cb;background:#18283787;box-shadow:inset 0 2px 4px #0d132c99;scale:.79}\n.orb-core{\n  --rim:#ffed9c;--glint:#fff7c1;--hue:#ffb620;--shade:#b14d03;color:#502100;\n  background:radial-gradient(circle at 32% 19%,var(--glint),var(--hue) 45%,var(--shade) 82%);\n  box-shadow:0 0 0 1.5px #0d1826,0 2px 4px #0c152fb0,inset 0 0 0 1.5px var(--rim)\n}\n.orb-core.frost{--rim:#b5f4ff;--glint:#f4ffff;--hue:#5bddff;--shade:#1761c2;color:#073e69}\n.orb-core.dark{--rim:#e3b9ff;--glint:#c485ff;--hue:#6022ac;--shade:#251944;color:#fcdaff}\n.orb-core.plasma{--rim:#ffe2c5;--glint:#fff2d8;--hue:#ff8054;--shade:#b21e61;color:#5c1023}\n.orb-core.glass{--rim:#baffe5;--glint:#e2fff9;--hue:#71efb0;--shade:#148775;color:#094740}\n.orb-core svg{display:block;width:70%;height:70%;translate:-4% -4%}\n.orb-core b{position:absolute;bottom:-8%;right:-10%;min-width:1.15em;text-align:center;padding:0 2px;\n  color:white;background:#122033;border:1px solid var(--rim);border-radius:6px;font-size:clamp(10px,calc(var(--orb-size) * .41),15px);\n  font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n.orb-slot:first-child[data-orb]::before{content:\"\";position:absolute;inset:-9%;border-radius:50%;background:#ffdf84;\n  box-shadow:0 0 0 1px #6e4d33,0 0 8px #ffcd5bca}\n.orb-slot:first-child[data-orb]::after{content:\"\";position:absolute;left:-28%;width:20%;height:32%;\n  clip-path:polygon(0 0,100% 50%,0 100%);background:#ffdf84}\n.right .orb-slot:first-child[data-orb]::after{right:-28%;left:auto;scale:-1 1}\n.orb-slot:hover .orb-core{filter:brightness(1.13)}\n.model:has(.arrow-pin) .orb-rack{top:55%;--orb-size:clamp(11px,min(21cqw,calc(59cqh / var(--rows))),32px)}\n.orb-details{padding:10px 12px;margin-block:10px;background:#0e1b2e;border:1px solid #425974;border-radius:10px}\n.orb-details h4{color:#ffdc91;font-weight:700}\n.orb-entry{--orb-size:28px;display:grid;grid-template-columns:36px minmax(48px, .6fr) 1fr 1.28fr;align-items:center;\n  padding:8px 0;border-top:1px solid var(--edge);gap:6px;font-size:14px;line-height:1.4;color:#e2ecfa}\n.orb-entry small{display:block;font-size:11px;color:#ffda89}\n.orb-heading,.info .orb-details p{font-size:12px;color:#b8cce4;line-height:1.45}\n.orb-heading{border:0;padding:7px 0 4px}\n.orb-heading span:first-child{grid-column:span 2}\n.info .orb-details p{margin:5px 0 0}\n@media(max-width:1050px){\n  .orb-rack,.orb-rack.double{--offset:0px}\n}\n@media(max-width:550px){\n  .orb-entry{font-size:12px;--orb-size:24px;grid-template-columns:28px 37px 1fr 1.25fr;gap:5px}\n  .orb-details{padding:8px}\n}\n@container orb-zone (max-height:125px){\n  .orb-core b{border:0;min-width:0;padding:0 1px;right:-18%;bottom:-12%;font-size:10px;line-height:1;border-radius:3px}\n  .orb-rack:has(:nth-child(5)) .orb-core b{display:none}\n  .orb-slot.vacant{border-width:1px}\n}\n@container orb-zone (max-height:77px){\n  .orb-rack,.model:has(.arrow-pin) .orb-rack{--orb-size:min(15px,calc(76cqh / var(--rows)))}\n  .orb-rack:has(:nth-child(4)) .orb-core b{display:none}\n}\n@container orb-zone (max-height:60px){\n  .orb-core b{display:none}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .unit:has(.debuffs) .orb-rack{top:39%;--orb-size:min(18px,calc(62cqh / var(--rows)))}\n  .unit:has(.debuffs) .orb-slot:has(.dark) b{right:-32%}\n}\n@media(hover:hover) and (min-width:1100px) and (min-height:620px){\n  .primary[data-space-hint]:not([data-assist])::after{\n    content:\"空格\";flex:none;padding:2px 4px;border:1px solid #6c380890;border-bottom-width:2px;\n    border-radius:4px;color:#633004;background:#fff6c970;font-size:11px;line-height:1.15;font-weight:600;\n    letter-spacing:0;white-space:nowrap;text-shadow:none\n  }\n}\n\n/* 旅途与行囊 */\n.auto-stop .road-scene{margin-top:22px}\n.auto-stop .road-targets{border-top:none;padding-top:0;margin-top:0}\n.auto-stop .road-targets .road-grid{margin-top:0}\n/* Compound stops have a single sticky checkout for the two independent choices. */\n.road-content.quick-stop{width:min(1176px,95%);padding:clamp(10px,2.6vh,26px) 0}\n.quick-stop .quick-pair{display:grid;grid-template-columns:1.57fr 1fr;gap:16px;align-items:start}\n.quick-stop[data-path=\"remove\"] .quick-pair{grid-template-columns:1fr 1.4fr}\n.quick-stop .road-scene{min-width:0;padding:clamp(12px,1.4vw,20px);margin-top:14px}\n.quick-stop .quick-pair h3{display:flex;align-items:center;gap:9px;font-size:18px;margin:0 0 12px}\n.quick-stop .quick-pair h3 small{margin-left:auto;color:#ffdc96;font-size:14px;font-weight:500}\n.quick-stop .quick-main .road-offer{--card:min(16vw,199px);gap:clamp(9px,1.2vw,16px);padding:8px 0 4px}\n.quick-stop .quick-main .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:8px}\n.quick-stop .road-target{padding:10px}\n.quick-stop .quick-options .road-grid{grid-template-columns:1fr;gap:8px;margin-top:10px}\n.quick-stop .quick-options .road-pick{align-items:center;padding:12px 28px 12px 12px;gap:10px}\n.quick-stop .quick-options .stock .road-pick{padding-block:8px}\n.quick-stop .stock .road-info small{display:inline;color:#aac9e0;font-size:12px;margin-right:6px}\n.quick-stop .stock .road-info>span,.quick-stop .stock .road-info em{margin-top:2px;font-size:13px}\n.quick-stop .stock .road-icon,.quick-stop .stock .art{width:36px}\n.quick-stop .quick-remove h3{margin:0 0 12px}\n@media(max-width:940px){\n .quick-stop .quick-pair,.quick-stop[data-path=\"remove\"] .quick-pair{grid-template-columns:1fr;gap:0}\n .quick-stop .quick-options .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr))}\n .quick-stop .quick-main .road-offer{--card:min(25vw,188px)}\n}\n@media(max-width:590px),(max-height:510px){\n .quick-stop .quick-pair h3{font-size:16px;margin-bottom:5px}\n .quick-stop .quick-pair h3 small{font-size:12px}\n .quick-stop .quick-pair .road-scene{padding:9px;margin-top:8px}\n .quick-stop .quick-options .road-pick{padding:8px 26px 8px 10px}\n .quick-stop .quick-options .road-grid{margin-top:5px;gap:6px}\n}\n.auto-stop .road-offer{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(12px,3vw,42px);--card:clamp(154px,19vw,216px)}\n.fresh-offer{display:flex;justify-content:center;align-items:center;gap:12px;color:#cbd9eb;margin-top:14px}\n.fresh-offer .secondary{gap:7px;font-size:14px}\n.gear-history>div{display:flex;align-items:center;gap:12px;padding:6px 0}\n.gear-history .art,.gear-history .ico{width:38px;aspect-ratio:1;flex:none;border-radius:8px}\n.gear-history b,.past-hand b,.power-line b,.past-bout{color:#ffdc9c}\n.gear-history h4,.past-bout,.gear-history+h4{margin:16px 0 8px}\n.gear-history p,.past-hand,.power-line{color:#cee0f0;line-height:1.6;font-size:14px}\n.past-hand{border:1px solid #48617b;background:#152239;border-radius:10px;margin-top:10px;padding:12px}\n.past-hand summary{cursor:pointer}\n.past-hand summary span{display:block;margin:4px 0;color:#aee8e0}\n@media(max-width:680px){\n .auto-stop .road-offer{--card:clamp(126px,35vw,165px);gap:10px;padding-inline:0}\n .fresh-offer{flex-wrap:wrap}\n}\n.road-bag,.road-bag b,.road-status,.road-status span,.road-head,.road-actions>div,.road-task,.bag-row{display:flex;align-items:center}\n.road-bag{color:var(--pale);font-size:13px;gap:5px;padding:4px 9px;border:1px solid #dbb46477;border-radius:8px;background:#402f27aa}\n.road-bag b,.used-potion{color:#85e6d8}\n.screen.road-screen{display:flex;flex-direction:column;padding:0;background:linear-gradient(#101a32b3,#101b32aa 40%,#0a1426ed),url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center/cover fixed}\n.road-screen{scroll-padding-top:56px}\n.road-screen .hud{position:sticky;top:0;flex:none;z-index:3}\n.road-screen .hud,.road-actions{background:#121d31fa}\n.road-content,.road-actions>div{width:min(1080px,94%);margin:0 auto}\n.road-content{flex:1;padding:clamp(20px,4vh,48px) 0}\n.road-head,.road-actions>div{justify-content:space-between;gap:18px}\n.road-head h2,.road-wait h2{color:#fff0ce;text-shadow:0 2px 3px #0c1527;font-size:clamp(20px,2.1vw,29px)}\n.road-head p,.road-scene p,.road-wait p{color:#dbe4f3;font-size:15px}\n.road-head b{color:#ffb28e}\n.road-status{gap:6px 16px;flex-wrap:wrap;justify-content:center;color:#bccbe1;font-size:13px}\n.road-status strong,.road-status .text-btn{font-size:15px;color:#ffdc91}\n.road-status span{gap:5px}\n.road-status .road-hp{color:#ffbfaf;font-weight:700;font-size:15px}\n.road-content nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 18px}\n.road-path{gap:15px;border:1px solid #a7bdd159;border-radius:12px;min-height:82px;line-height:1.4;text-align:left;font-weight:700;font-size:18px;background:linear-gradient(120deg,#233751f5,#16263ee8);color:#f4e5c7;box-shadow:0 4px 9px #0610213b}\n.road-path .ico{color:#f6ca81}\n.road-path small{font-weight:400;font-size:13px;margin-top:3px}\n.road-path[aria-pressed=\"true\"]{border-color:#ffdaa0;color:#ffdf97;background:linear-gradient(120deg,#664329,#372d2b);box-shadow:inset 0 0 0 2px #e4ab5e48,0 0 18px #f9ae4721}\n.road-path[aria-pressed=\"true\"] small{color:#fae3bb}\n.road-path:hover,.road-option:has(button.road-pick:enabled:hover),.road-target:hover{border-color:#ffdc9e}\n.road-scene{background:linear-gradient(140deg,#18283fef,#101a2cf7);border:1px solid #c9b68c66;border-radius:16px;padding:clamp(18px,2.3vw,32px);box-shadow:0 12px 42px #040a1f4f}\n.road-scene h2,.road-scene h3,.travel-list h3,.road-report b{color:var(--pale)}\n.road-scene h2{display:flex;gap:14px;align-items:center;margin-bottom:5px}\n.road-scene h2:after{content:\"\";height:1px;background:linear-gradient(90deg,#d8b06066,transparent);flex:1}\n.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin-top:20px}\n.road-camp .road-scene{margin-top:clamp(12px,3vh,28px);background:radial-gradient(ellipse at top,#72462877,transparent 65%),linear-gradient(140deg,#1e293eee,#0f1a2df7)}\n.camp-heading{display:flex;align-items:center;gap:12px;color:#ffbd68}\n.camp-heading .ico{flex:none;filter:drop-shadow(0 0 9px #ffa43b66)}\n.camp-heading p{color:#ffe4bb}\n.camp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}\n.camp-choices .road-option .road-pick{align-items:center}\n.camp-choices .road-option:first-child .road-icon{color:#92e4bd;background:#17373b}\n.camp-choices .road-option:last-child .road-icon{color:#ffd28d;background:#453229}\n.camp-choices .road-option.unavailable .road-icon{color:#a4b2c9;background:#111e32}\n.road-camp .road-targets{scroll-margin-top:128px}\n.road-camp .road-targets .road-grid{margin-top:0}\n@media(max-width:560px){\n .road-camp .camp-choices{grid-template-columns:1fr}\n .road-camp .road-targets{scroll-margin-top:225px;padding-top:13px;margin-top:13px}\n .camp-heading .ico{width:35px;height:35px}\n}\n@media(max-height:540px){\n .road-camp .road-scene{padding:10px 13px;margin-top:8px}\n .road-camp .camp-choices{margin-top:7px}\n .road-camp .camp-choices .road-pick{padding-block:8px}\n .road-camp .camp-heading .ico{width:28px;height:28px}\n .road-camp .road-targets{scroll-margin-top:12px;padding-top:9px;margin-top:10px}\n}\n.road-option{position:relative;background:#22344f;border:1px solid #4b607c;border-radius:10px;box-shadow:0 4px 8px #080d2030;display:flex;flex-direction:column;overflow:hidden}\n.road-option.selected{background:linear-gradient(120deg,#224249,#203448);border-color:#77e1cc;box-shadow:inset 0 0 0 1px #77e1cc61}\n.road-option.unavailable{background:#19263b;border-color:#3a4960}\n.road-option .road-pick{position:relative;flex:auto;width:100%;align-items:flex-start;justify-content:flex-start;text-align:left;padding:20px 30px 20px 16px;gap:14px;line-height:1.55}\n.road-pick:disabled{opacity:.75}\n.road-pick:focus-visible{outline-offset:-4px}\n.road-icon,.road-icon .art,.road-target .art,.bag-row .art{width:46px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;flex:none}\n.road-icon{background:#111e32;color:#ffcf85}\n.road-pick strong,.road-target strong{display:block;font-size:17px;color:#ffe4ad}\n.road-pick i{display:flex;position:absolute;right:10px;top:13px;color:#afbdd3}\n.selected .road-pick i,.road-target>.ico,.road-up{color:#85ead1}\n.road-info>span,.road-target small{display:block;margin-top:5px;font-size:14px;color:#d3dded}\n.road-info em{display:block;margin-top:6px;font-size:13px;color:#ffb3a5;font-style:normal}\n.road-price{color:#ffcd6c;font-size:14px}\n.road-links{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 10px}\n.road-card-link{font-size:13px;border-radius:6px;padding:6px 9px;color:#b5dcff;background:#111e32;gap:5px}\n.road-targets{padding-top:20px;border-top:1px solid var(--edge);margin-top:20px;scroll-margin-top:10px}\n.road-target{flex-direction:row;padding:14px;gap:12px;text-align:left;justify-content:flex-start}\n.road-target strong{display:inline}\n.road-count{display:inline-block;margin-left:10px;font-size:12px;font-weight:400;color:#abdafa;white-space:nowrap}\n.road-target>span:not(.art){min-width:0;overflow-wrap:anywhere}\n.road-target>.ico{flex:none;margin-left:auto}\n.road-target .road-up{color:#93e6c7}\n.road-delta{display:inline-block;max-width:100%;margin-inline:2px;font-variant-numeric:tabular-nums}\n.road-delta b{color:#93e6c7}\n.road-grid.stock .road-pick{padding:12px 26px 12px 12px;gap:10px}\n.stock .road-info strong{display:inline;margin-right:8px;font-size:16px}\n.road-actions{border-top:1px solid #cbb17777;position:sticky;bottom:0;z-index:2;padding:14px 0 max(16px,env(safe-area-inset-bottom))}\n.road-actions p{flex:1;color:#dbebff;overflow-wrap:anywhere}\n.road-actions .primary{min-width:148px}\n.road-actions .text-btn{padding:8px 16px;color:#bdcbe1}\n.road-wait{margin:auto;text-align:center;color:#ffda8f;padding:22px}\n.road-wait p{margin:12px 0 20px}\n.road-report,.travel-list .road-task,.road-task{background:#15283e;border:1px solid #495d73;border-radius:8px;padding:10px 14px;margin-top:14px;color:#c4d9ef;line-height:1.7}\n.road-task,.road-scene .challenge-note{color:#ffdf9a;gap:8px;font-size:14px}\n.travel-list h3{margin:16px 0 6px}\n.travel-list h3:first-child{margin-top:0}\n.bag-row{padding:12px 0;gap:14px;border-bottom:1px solid var(--edge)}\n.bag-row>div{flex:1}\n.bag-row .secondary{flex:none}\n.travel-list p{color:#cedbee;margin:0}\n@media(max-width:1050px){\n .road-bag span{display:none}\n .road-bag{padding:3px 5px}\n .road-content nav{gap:8px}\n .road-path{font-size:16px;gap:9px}\n .road-head{flex-wrap:wrap;gap:8px}\n .road-status{justify-content:flex-start}\n .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(236px,100%),1fr))}\n .road-option .road-pick{padding:14px 27px 14px 12px;gap:10px}\n .road-icon,.road-icon .art,.road-target .art{width:38px}\n}\n@media(max-width:720px),(max-height:550px){\n .road-content{padding:15px 0}\n .auto-stop .road-scene{margin-top:12px}\n .road-content nav{margin:12px 0;gap:6px}\n .road-path{min-height:62px;font-size:14px;gap:4px;flex-direction:column;text-align:center;padding:8px 0}\n .road-path small{display:none}\n .road-path .ico{width:23px;height:23px}\n .road-head p,.road-scene p,.road-actions p{font-size:13px}\n .road-scene{padding:14px}\n .road-grid{gap:8px;margin-top:12px}\n .road-scene h2{font-size:18px}\n .road-status{gap:2px 10px}\n .road-status,.road-status strong,.road-status .text-btn,.road-status .road-hp{font-size:12px}\n .road-status .text-btn{gap:3px}\n .road-info>span,.road-target small{font-size:13px;margin-top:3px}\n .road-pick strong,.road-target strong{font-size:15px}\n .road-actions{padding-top:9px;padding-bottom:max(12px,env(safe-area-inset-bottom))}\n .road-actions>div{gap:8px}\n .road-actions .text-btn{font-size:13px;padding:4px}\n .road-actions .primary{min-width:90px;padding:7px 12px;min-height:40px;font-size:14px}\n .road-screen .hud .mode,.road-screen .hud .tool[data-act=\"guide\"]{display:none}\n .road-screen .round-title{font-size:16px}\n .board .hud:has(.road-bag) .mode{display:none}\n}\n@media(max-width:440px){\n .road-actions>div{display:grid;grid-template-columns:1fr 1.4fr;gap:5px 15px}\n .road-actions p{grid-column:1/-1;text-align:center;font-size:12px;max-height:3em;overflow:auto}\n .road-bag{gap:0;padding:3px}\n .road-bag b .ico{display:none}\n}\n@media(max-height:500px){\n .road-actions .primary{min-height:32px}\n .road-actions{padding:6px 0 9px}\n}\n\n.road-head h2 small{font-size:14px;font-weight:500;margin-left:6px;color:#c9dae9}\n@media(min-width:1051px) and (max-height:860px){\n .road-content:has(.stock){padding:12px 0 14px}\n .road-content:has(.stock) .road-head h2{font-size:21px}\n .road-content:has(.stock) nav{margin:10px 0}\n .road-content:has(.stock) .road-path{min-height:60px}\n .road-content:has(.stock) .road-scene{padding:12px 18px 16px}\n .road-content:has(.stock) .road-scene h2{display:inline;font-size:18px;margin-right:14px}\n .road-content:has(.stock) .road-scene h2:after{display:none}\n .road-content:has(.stock) .road-scene>p{display:inline;font-size:14px}\n .road-grid.stock{margin-top:9px;gap:9px}\n .stock .road-pick{padding:9px 23px 9px 11px}\n .stock .road-icon,.stock .art{width:37px}\n .stock .road-info small{display:inline;margin-right:6px}\n .stock .road-info>span,.stock .road-info em{font-size:13px;margin-top:2px}\n .stock .road-card-link{padding:3px 7px;font-size:12px}\n .stock .road-links{padding:0 10px 8px}\n .road-actions{padding:9px 0 12px}\n .road-actions .primary{min-height:40px}\n}\n\n.road-switch,.book-links{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.road-switch .text-btn{min-height:21px;gap:5px;font-size:13px}\n.road-book h3{color:#ffdf9e;margin-top:22px;padding-bottom:5px;border-bottom:1px solid var(--edge)}\n.road-book h4{color:#90d9e6;margin:15px 0 6px;font-weight:bold}\n.road-book summary{cursor:pointer;font-weight:bold;color:#f5e8cc;padding:9px 14px}\n.road-book details{background:#101d33;border-radius:7px;margin-top:5px}\n.road-book details[open] summary,.road-book summary:hover{color:var(--pale);background:#283850}\n.road-book details>div{color:#c9d7ee;padding:10px 14px;font-size:14px}\n.road-book details>div+div{border-top:1px solid var(--edge)}\n.road-book details b{color:#ffda8d}\n.book-links{flex-wrap:wrap;justify-content:flex-start;margin-top:6px}\n.book-links button{background:#243a57}\n\n.road-targets>.secondary{margin-top:12px}\n.road-option.selected .road-pick:disabled,.road-path[aria-pressed=\"true\"]:disabled{opacity:1}\n.crystal-game{display:grid;grid-template-columns:1fr minmax(46%,355px);gap:24px;align-items:center}\n.crystal-game h3{margin-bottom:8px}\n.crystal-game p{margin:7px 0}\n.crystal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}\n.crystal-cell{border:1px solid #8c95c8;background:radial-gradient(ellipse at center,#405777,#263958);color:#d6e7ff;min-height:65px;border-radius:9px;flex-direction:column;gap:4px;padding:5px}\n.crystal-cell small{font-size:11px;color:inherit}\n.crystal-cell:disabled{opacity:1;background:#172339;color:#c4d6ec;border-color:#526b89}\n.crystal-cell.match,.crystal-cell:hover:enabled{background:#543d29;color:#ffe0a4;border-color:var(--gold)}\n.crystal-cell.complete{background:#1c4c51;color:#9ff6d6;border-color:#84d9be}\n.crystal-cell.curse{background:#542836;color:#ffa9b2;border-color:#d58897}\n@media(max-width:750px){\n .crystal-game{grid-template-columns:minmax(0,1fr);gap:10px}\n .crystal-grid{gap:4px}\n .crystal-cell{min-height:58px;font-size:13px;padding:3px}\n .road-actions .primary:only-of-type{grid-column:1/-1}\n}\n\n.road-book details>.secondary{margin:5px 14px 14px;font-size:14px;min-height:34px;padding:7px 14px}\n.tier-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}\n.tier-actions button{font-size:13px;min-height:35px;padding:6px 12px}\n.tier-actions [aria-pressed=true]{border-color:#ebc678;color:#ffdb90}\n.road-task button{margin-left:auto;white-space:nowrap}\n\n/* Keep each quick-use target separate from the inventory and its discard controls. */\n.vial-bar,.vial-actions,.vial-empty,.vial-held{display:flex;align-items:center;gap:5px}\n.vial-bar{flex:none}\n.vial-use,.vial-held,.vial-empty{position:relative;justify-content:center;min-height:33px;min-width:34px;padding:3px 6px;gap:2px;border:1px solid #60a59f;border-radius:8px;background:#15363f;color:#adf3e2;font-size:13px;font-weight:700;white-space:nowrap}\n.vial-empty{color:#91a2b9;background:#152036;border:1px dashed #566c86}\n.vial-reserved{color:#ffda94;background:#392f26;border-color:#dba461}\n.travel-vials{color:#c0eee7;font-size:14px;font-weight:600;white-space:nowrap;min-height:36px;border-radius:8px}\n.vial-count{margin-right:2px;font-variant-numeric:tabular-nums}\n.vial-edit{font-size:13px;color:var(--gold);padding:0 4px}\n.travel-vials:hover .vial-edit{text-decoration:underline}\n.road-screen .hud .timer{position:static;transform:none;gap:3px;padding:0 3px}\n@media(min-width:541px){\n .screen.road-screen>.hud{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:6px}\n .screen.road-screen>.hud>div:first-child{max-width:none}\n .screen.road-screen>.hud>div:last-child{justify-content:flex-end}\n .screen.road-screen>.hud .round-title{position:static;transform:none;gap:6px}\n .road-screen .hud .round-title i{display:none}\n}\n@media(min-width:1201px){\n .travel-vials{margin-left:5px;padding-left:12px;border-left:1px solid var(--edge);border-radius:0 8px 8px 0}\n}\n.vial-block,.vial-dexterity{background:#173658;color:#a5dcff;border-color:#669ccf}\n.vial-strength,.vial-energy{background:#472f22;color:#ffda94;border-color:#dba461}\n.vial-FOUL_POTION{background:#592533;color:#ffc4bd;border-color:#de8279}\n.vial-use[data-assist]::after{content:\"✦\";position:absolute;right:-4px;top:-6px;font:700 14px/16px var(--font);color:#ffe495;background:#513712;border-radius:50%;width:16px}\n.bag-row>.vial-actions{flex:none;gap:12px}\n.vial-actions .text-btn{color:#ffab9e;min-height:36px}\n.hud:has(.vial-bar) .road-bag{min-width:40px}\n@media(max-width:1500px){\n .hud:has(.vial-bar) .road-bag span{display:none}\n .hud:has(.vial-bar) .road-bag{min-width:0;flex:none}\n .hud:has(.vial-bar) .mode small{display:none}\n}\n@media(min-width:1201px) and (max-width:1500px){\n .screen>.hud:has(.vial-bar)>div:first-child{gap:6px;max-width:none}\n .hud:has(.vial-bar) .round-title{position:relative;left:auto;transform:none;min-width:0;flex:1}\n .hud:has(.vial-bar) .round-title i{display:none}\n .hud:has(.vial-bar)>div:not(.round-title){flex:none}\n}\n@media(max-width:1200px){\n .hud:has(.vial-bar) .mode{display:none}\n}\n@media(max-width:760px){\n .vial-use .ico{display:none}\n .travel-vials{font-size:12px}\n .vial-bar{gap:3px}\n .vial-use,.vial-empty{min-width:32px;padding:2px 3px;font-size:12px}\n .vial-empty{min-width:23px}\n .bag-row>.vial-actions{flex-direction:column;gap:2px}\n .vial-actions .secondary{padding:6px 10px;min-height:34px;font-size:14px}\n}\n@media(max-width:1350px){\n .travel-vials.extra-slots .vial-held .ico,.travel-vials.extra-slots .vial-edit{display:none}\n}\n@media(max-width:980px){\n .travel-vials .vial-held .ico,.travel-vials .vial-edit{display:none}\n .travel-vials .vial-held,.travel-vials .vial-empty{padding:2px 3px;min-width:32px;font-size:12px}\n}\n@media(min-width:541px) and (max-width:710px){\n .screen.road-screen>.hud{padding-inline:5px}\n .screen.road-screen>.hud>div{gap:3px}\n .screen.road-screen>.hud .round-title{font-size:14px;gap:2px}\n .road-screen .timer{font-size:12px}\n .road-screen .timer .ico,.travel-vials.extra-slots .vial-count{display:none}\n}\n@media(max-width:540px){\n .road-screen{scroll-padding-top:70px}\n .screen.road-screen>.hud .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n .screen.road-screen>.hud .round-title{padding-left:72px;gap:4px}\n .screen.road-screen>.hud>div:not(.round-title){gap:4px}\n}\n@media(min-width:380px) and (max-width:540px){\n .travel-vials:not(.extra-slots) .vial-edit{display:inline}\n}\n@media(max-width:399px){\n .travel-vials.extra-slots .vial-count{display:none}\n .travel-vials.extra-slots .vial-held{padding-inline:1px;min-width:28px}\n}\n@media(min-width:541px) and (max-width:660px){\n .board .hud:has(.vial-bar)>div:not(.round-title){gap:3px}\n .hud:has(.vial-bar) .gold-balance small{display:none}\n}\n@media(max-width:430px){\n .screen>.hud:has(.vial-bar) .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n .hud:has(.vial-bar) .gold-balance small{display:none}\n .screen>.hud:has(.vial-bar) .round-title{padding-left:64px;gap:3px}\n .hud:has(.vial-bar) .road-bag{padding-inline:3px}\n .screen>.hud:has(.vial-bar)>div:not(.round-title){gap:3px}\n}\n@media(max-width:355px){\n .screen>.hud:has(.vial-bar){padding-inline:4px}\n .screen>.hud:has(.vial-bar) .live-points>span>span{max-width:2em}\n}\n.road-find{display:flex;gap:18px;align-items:center;margin-top:14px;padding:12px 18px;border:1px solid #3b7c84;background:linear-gradient(112deg,#143940,#13243b 70%);border-radius:14px;color:#c7f3e7}\n.find-only{max-width:820px;display:flex;flex-direction:column;justify-content:center}\n.find-main,.held-vial,.find-actions>div{display:flex;gap:10px;align-items:center}\n.find-main{flex:1;min-width:0}\n.find-main .road-icon{flex-shrink:0}\n.find-main b{color:#fff1c9;font-size:18px}\n.find-main p{margin:3px 0 0;line-height:1.45;color:#e4f1ff;font-size:14px}\n.find-main small{color:#93e4d0;margin-right:8px}\n.held-vials{flex:1.35;min-width:0}\n.held-vial{justify-content:space-between;line-height:1.4;font-size:13px;color:#c6d9e9}\n.held-vial+.held-vial{border-top:1px solid #426373}\n.held-vial b{color:#fff}\n.held-vial .text-btn{color:#ffb99f;font-size:14px;white-space:nowrap;min-height:36px}\n.find-actions{flex:none;text-align:center}\n.find-actions small{display:block;color:#c2d7e5;margin-bottom:6px}\n.find-actions button{font-size:15px;min-width:78px;padding:8px 13px;min-height:38px}\n.found-chest{border-color:#916534;color:#ffe1a5;background:#372d25}\n.found-done,.found-chest{padding:8px 14px;gap:8px;font-size:15px}\n@media(max-width:820px){\n  .road-find{flex-wrap:wrap;gap:10px;padding:12px}\n  .road-find .find-main,.road-find .held-vials{flex:1 0 100%}\n  .find-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;width:100%}\n  .find-actions small{margin:0}\n  .find-actions>div{gap:6px}\n  .find-actions button{min-width:64px;padding:7px 11px}\n}\n\n/* Pace controls, the round handoff and in-battle card lookup. */\n.tempo>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}\n.tempo>header small{font-size:13px;color:#c2d4e7;font-variant-numeric:tabular-nums}\n.tempo>div{display:flex;gap:5px;padding:4px;border:1px solid #465776;background:#101c30;border-radius:10px;margin:9px 0}\n.tempo>div button{flex:1;min-height:36px;color:#d7e7ff;border-radius:7px}\n.tempo>div button[aria-pressed=true]{color:#231d21;background:#ffd387;font-weight:bold}\n.tempo .option{padding:6px 0}\n.tempo .option b{display:flex;align-items:center;gap:5px;color:#ffdb95}\n.tempo p{font-size:13px;line-height:1.7;color:#c2d4e7;margin:4px 0 10px}\n.accelerated .dialog,.accelerated #toasts>div{animation-duration:60ms}\n.accelerated .trace-layer .ray{animation-duration:.2s}\n.accelerated .motes i{animation-duration:4.67s}\n.accelerated :is(button,.card,.unit,.pawn,.menu-btn .ico){transition-duration:50ms}\n.accelerated .resolving .scenery:after{animation-duration:.17s}\n.accelerated .resolve-content{animation-duration:.16s;animation-delay:40ms}\n.round-change{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;\n  padding:4px 10px;min-width:100%;background:#111d32;color:#f1f6ff;border-radius:9px;\n  pointer-events:none;line-height:1.42;font-size:13px;animation:round-in ease both}\n.round-change strong{color:#ffda91;font-size:15px}\n.hud .round-title:has(.round-change)>:not(.timer,.round-change){opacity:0}\n@keyframes round-in{0%{translate:0 -3px}10%,100%{translate:0 0}}\n@media(max-width:740px),(max-height:510px){\n  .round-title .round-change{padding:2px 4px;font-size:11px}\n  .round-change strong{font-size:12px}\n}\n\n/* Keep all three rewards comparable on a phone. Reuse the card buttons\n   so selection, long-press inspection, and confirmation stay the same. */\n@media(max-width:590px),(max-height:510px) and (orientation:landscape){\n  .auto-stop[data-path=\"draft\"]{padding:9px 0}\n  .auto-stop[data-path=\"draft\"] .road-head{position:relative;gap:4px}\n  .auto-stop[data-path=\"draft\"] .road-head h2{padding-right:78px}\n  .auto-stop[data-path=\"draft\"] .road-status>span:last-child{position:absolute;right:0;top:5px}\n  .auto-stop[data-path=\"draft\"] .road-scene{padding:7px;margin-top:9px}\n  .auto-stop .fresh-offer{margin-top:5px;gap:4px 10px}\n  .auto-stop .fresh-offer button{font-size:13px;padding:7px 10px;min-height:36px}\n  .auto-stop .fresh-offer small{font-size:12px}\n  .offer.round-offer{display:flex;flex-flow:column nowrap;justify-content:flex-start;gap:9px;padding:5px;width:100%}\n  .round-offer .card{width:100%;aspect-ratio:auto;padding:3px;border-radius:10px}\n  .round-offer .card:hover:enabled{transform:none}\n  .round-offer .card-ink{position:relative;inset:auto;display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;\n    grid-template-rows:auto 1fr;text-align:left;gap:3px 7px;align-items:center;padding:6px;border-radius:6px}\n  .round-offer .card-ink .illustration{grid-area:1/1/3/2;height:52px;border-width:2px}\n  .round-offer .card-ink .cost{z-index:3;left:-5px;top:-5px;width:24px;border-width:1px;box-shadow:inset 0 0 0 1px #bcf3f3;font-size:16px}\n  .round-offer .card-ink .star-price{left:0;top:auto;bottom:0;font-size:12px;border-width:1px;padding:2px 4px}\n  .round-offer .card-ink>strong{grid-area:1/2;justify-content:start;padding:0;height:auto;white-space:normal;font-size:15px;line-height:1.25}\n  .round-offer .card-ink .card-type{grid-area:1/3;margin:0;transform:none;border-radius:4px;font-size:11px;padding:2px 5px;letter-spacing:0}\n  .round-offer .card-label{display:block;grid-area:1/4;position:static;color:#664424;font:600 11px var(--font)}\n  .round-offer .card-ink .desc{grid-area:2/2/3/-1;align-self:start;padding:0;font-size:13px;line-height:1.38;overflow-wrap:anywhere}\n  .round-offer .card.picked{box-shadow:0 0 0 3px #ffdb76}\n  .round-offer .card.picked:after{left:39px;top:auto;bottom:3px;width:22px;font-size:15px;line-height:22px}\n  .round-offer .card.picked .card-ink{background:linear-gradient(150deg,#fff7d9,#ffda8b)}\n  .rewards.selection{padding:10px 0;gap:10px}\n}\n@media(max-width:590px) and (max-height:630px){\n  .auto-stop[data-path=\"draft\"] .road-head p{font-size:12px}\n  .auto-stop[data-path=\"draft\"] .road-scene{margin-top:6px;padding:4px}\n  .offer.round-offer{gap:6px}\n  .round-offer .card-ink{grid-template-columns:44px minmax(0,1fr) auto auto;padding:4px;gap:2px 6px}\n  .round-offer .card-ink .illustration{height:44px}\n  .round-offer .card-ink .desc{line-height:1.28}\n  .round-offer .card.picked:after{left:32px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .auto-stop[data-path=\"draft\"]{padding:5px 0}\n  .auto-stop[data-path=\"draft\"] .road-head{align-items:center;gap:0 8px}\n  .auto-stop[data-path=\"draft\"] .road-head h2{padding:0;font-size:16px}\n  .auto-stop[data-path=\"draft\"] .road-head p{display:none}\n  .auto-stop[data-path=\"draft\"] .road-status>span:last-child{position:static}\n  .auto-stop[data-path=\"draft\"] .road-scene{padding:3px 5px;margin-top:4px}\n  .auto-stop .fresh-offer{margin:1px 0}\n  .auto-stop .fresh-offer button{min-height:30px;padding-block:4px}\n  .offer.round-offer{flex-direction:row;align-items:stretch}\n  .round-offer .card{flex:1;width:auto;display:flex;align-items:stretch}\n  .round-offer .card-ink{width:100%;grid-template-columns:42px auto 1fr;grid-template-rows:auto auto 1fr;\n    gap:3px 6px;padding:4px 6px}\n  .round-offer .card-ink .illustration{height:42px}\n  .round-offer .card-ink>strong{grid-area:1/2/2/-1;font-size:14px}\n  .round-offer .card-ink .card-type{grid-area:2/2}\n  .round-offer .card-label{grid-area:2/3}\n  .round-offer .card-ink .desc{grid-area:3/1/4/-1;font-size:13px;line-height:1.3}\n  .round-offer .card-ink .star-price{bottom:auto;top:27px}\n  .round-offer .card.picked:after{left:30px;top:0;bottom:auto}\n}\n\n/* The balance stays visible even when the travel bag collapses to its icon. */\n.gold-balance{display:inline-flex;flex:none;align-items:center;vertical-align:middle;gap:6px;padding:6px 10px;\n  white-space:nowrap;border-radius:9px;border:1px solid #d5a14c94;background:linear-gradient(120deg,#4c3824,#292328);\n  color:#ffe491;line-height:1.1;font-variant-numeric:tabular-nums}\n.gold-balance small{font-size:13px;color:#ffda8e;font-weight:600}\n.gold-balance strong{font-size:18px;color:#ffea9f}\n.gold-balance em{padding-left:6px;border-left:1px solid #edc27d80;font:700 14px/1 var(--font);color:#fff3cc}\n.gold-coin{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid #ffe998;\n  background:linear-gradient(140deg,#fff4b1,#ffbe42 55%,#db781b);box-shadow:inset 0 0 0 2px #ad561a99,0 1px 0 #874612}\n.gold-coin:after{content:\"\";width:5px;height:5px;transform:rotate(45deg);background:#a85919;box-shadow:1px 1px #fff090}\n.hud .mode,.hud .tool,.hud .road-bag b{flex:none}\n.hud .road-bag{min-width:0;white-space:nowrap}\n.hud .road-bag span{overflow:hidden;text-overflow:ellipsis}\n@media(min-width:1201px){\n  .hud>div:first-child{max-width:calc(50% - 165px);gap:10px}\n  .hud.scored>div:first-child,.hud:has(.timer)>div:first-child{max-width:calc(50% - 208px)}\n}\n@media(max-width:1399px){\n  .hud .road-bag .bag-when{display:none}\n  .hud.scored:has(.road-bag) .mode small,.hud:has(.timer,.road-bag b) .mode small{display:none}\n}\n@media(max-width:1200px){\n  .hud .round-title{position:relative;left:auto;transform:none;flex:1;min-width:0}\n  .hud .round-title i,.hud .road-bag span{display:none}\n  .hud>div:not(.round-title){flex:none}\n}\n@media(max-width:850px){\n  .hud .mode{display:none}\n  .gold-balance{gap:4px;padding:5px 7px}\n  .gold-balance strong{font-size:16px}\n}\n@media(max-width:680px){\n  .live-score small{display:none}\n  .gold-coin{width:16px;height:16px}\n  .hud .road-bag{position:relative}\n  .hud .road-bag b{position:absolute;top:-6px;right:-4px;padding:1px 3px;background:#14343d;border-radius:6px;font-size:11px}\n  .hud .road-bag b .ico{display:none}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud{padding-inline:7px}\n  .board .hud .round-title{margin-inline:6px}\n  .hud .live-points{gap:5px;font-size:11px}\n  .hud .live-points>span{gap:2px}\n  .hud .timer .ico{display:none}\n}\n\n/* Keep the stage, name positions and health bars continuous with the turn. */\n.board.resolving{--rise:cubic-bezier(.22,.73,.18,1);font-variant-numeric:tabular-nums}\n.resolving .scenery:after{content:\"\";position:absolute;inset:0;background:linear-gradient(#10193355,transparent 45%,#0c1528 70%);animation:resolve-veil .52s both}\n.screen>.resolve-title{position:relative;gap:12px;justify-content:center;background:#101b31ee;color:#ffdc98;border-bottom:1px solid #d4b68261}\n.resolve-title .gold-balance{position:absolute;left:2.6%}\n.resolve-title .text-btn{position:absolute;right:calc(2.6% + 41px);height:34px;min-width:32px}\n.resolve-title .tool{position:absolute;right:2.6%;width:34px;height:34px}\n.resolve-title h2{font-size:clamp(16px,2.45vh,24px);letter-spacing:.085em}\n.resolve-title:before,.resolve-title:after{content:\"\";height:1px;width:min(13vw,160px);background:linear-gradient(90deg,transparent,#b49a6a)}\n.resolve-title:after{transform:scaleX(-1)}\n.resolving .unit{gap:7px}\n.resolving .unit-name{display:flex;align-items:center;gap:6px;min-height:1.7em}\n.resolving .unit .unit-face{z-index:2;bottom:-26px}\n.resolving .unit .unit-face:focus-visible{outline:2px solid #ffd689}\n.impact-tally{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;line-height:1.15;pointer-events:none}\n.impact-tally>*{display:inline-flex;align-items:center;gap:3px;border:1px solid #9cddca;color:#c6ffe9;background:#114343;padding:5px 9px;border-radius:7px;font-size:clamp(14px,1.25vw,21px);font-weight:bold;\n  animation:resolve-tally calc(var(--impact)*1.15) calc(var(--impact)*.2) var(--rise) both}\n.impact-tally strong{animation-delay:calc(var(--impact)*.95)}\n.impact-tally span{background:#144369;border-color:#84cfff;color:#b4e7ff}\n.impact-tally .heal{background:#12483e;border-color:#92dcc2;color:#c1ffe8;animation-delay:calc(var(--impact)*1.95)}\n.struck .impact-tally strong{background:#802c35;border-color:#ff9184;color:#fff1d8}\n.resolving .hp span{animation:settle-hp calc(var(--impact)*1.9) calc(var(--impact)*.95) var(--rise) both}\n.resolving .hp .recovered{animation-name:settle-recover;animation-duration:calc(var(--impact)*2.4)}\n.resolving .struck .model{animation:settle-hit calc(var(--impact)*2) calc(var(--impact)*.95)}\n.resolving .fallen .model{filter:grayscale(.85);opacity:.58;transform:rotate(-10deg) scale(.85);transform-origin:50% 100%}\n.resolve-content{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;\n  gap:clamp(9px,2.4vh,26px);padding:clamp(30px,5.5vh,64px) 12px max(16px,env(safe-area-inset-bottom));animation:resolve-tally .5s .18s var(--rise) both}\n.impact-summary{max-width:min(100%,820px);flex:none;padding:9px 14px;gap:16px;color:#eee9d9;border:1px solid #b1986977;\n  border-radius:10px;background:linear-gradient(115deg,#1f324a,#1b293e);font-size:clamp(14px,1.8vh,18px);font-variant-numeric:tabular-nums}\n.impact-summary:hover,.attack-receipt:hover{border-color:#ffce7b;background-color:#30435e}\n.impact-summary>b{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#ffdc97;font-size:14px}\n.impact-summary-body{display:grid;min-width:0;gap:5px;text-align:left}\n.impact-summary-body small{color:#ffe2a5;font-size:.94em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-spacing:2px}\n@media(min-height:591px),(orientation:portrait){\n  .impact-summary-body small{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;white-space:normal;overflow-wrap:anywhere;word-spacing:normal}\n}\n.impact-routes{display:flex;align-items:center;flex-wrap:wrap;gap:3px 22px}\n.impact-routes>span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.impact-routes b{color:#9db8db;font-weight:500;margin-right:3px}\n.impact-routes strong{color:#ffaf98}\n.impact-routes>.dealt strong{color:#ffd688}\n.impact-routes em{font-size:.92em;color:#a5dfff;font-style:normal;white-space:nowrap;margin-left:.5em}\n.impact-routes .past-attacks{color:#cad8ec;white-space:nowrap}\n.loss-equation{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px .42em;color:#dbe6f9;font-variant-numeric:tabular-nums}\n.loss-equation>*{white-space:nowrap}\n.loss-equation .loss{color:#ffad9b}\n.loss-equation .safe{color:#98e7c8}\n.turn-history .loss-equation{margin:7px 0 5px}\n.turn-history article.reviewing{border-color:#debb78;background:linear-gradient(#5f4d2d44,transparent 90px)}\n.impact-routes>.received+.dealt{border-left:1px solid #70839f88;padding-left:12px}\n.resolve-moves{max-width:min(100%,820px);min-height:0;overflow:auto;display:grid;gap:8px;font-size:clamp(14px,1.15vw,19px);color:#eef2f7}\n.resolve-moves p{display:grid;grid-template-columns:minmax(3em,auto) 1fr;gap:18px}\n.resolve-moves p>span{word-break:keep-all;overflow-wrap:anywhere}\n.resolve-moves b{display:flex;align-items:center;gap:5px;color:#ffd797;max-width:9em}\n.resolve-moves b>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}\n.resolve-moves i:not(.seat-pin){font-style:normal;margin:0 .3em;color:#c6a266}\n.resolve-moves small{font-size:.94em;color:#afcee5;text-align:center}\n.resolve-actions{flex:none}\n.resolve-actions button{font-size:15px;min-height:44px;min-width:164px;padding:8px 16px}\n@keyframes resolve-veil{from{opacity:0}}\n@keyframes settle-hp{from{width:var(--from)}}\n@keyframes settle-recover{from{width:var(--from)}43%,53%{width:var(--low)}}\n@keyframes resolve-tally{from{opacity:0;transform:translateY(8px)}}\n@keyframes settle-hit{24%{filter:brightness(1.45);transform:translateY(-4px) scale(.97)}}\n@media(max-width:740px),(max-height:510px){\n  .resolving .unit{gap:3px}\n  .impact-tally{gap:3px}\n  .impact-tally>*{font-size:12px;padding:3px 5px}\n  .resolve-moves{gap:5px;font-size:13px}\n  .resolve-moves p{gap:10px;grid-template-columns:5em 1fr}\n  .resolve-moves i:not(.seat-pin){margin:0}\n  .resolve-actions button{padding:7px 11px;font-size:14px}\n  .impact-summary{font-size:13px;padding:7px 10px;gap:10px}\n  .impact-summary>b{font-size:12px}\n  .impact-routes{column-gap:12px}\n  .impact-summary-body{gap:3px}\n  .impact-summary-body .impact-routes{flex-wrap:nowrap}\n  .impact-summary-body .impact-routes>span{min-width:0}\n}\n@media(max-width:600px){\n  .resolve-title:before,.resolve-title:after,.resolve-title .text-btn span{display:none}\n  .resolve-title h2{font-size:clamp(14px,4vw,18px)}\n  .screen>.resolve-title{gap:5px}\n}\n@media(max-width:540px){\n  .board{--head:70px}\n  .screen>.hud,.screen>.resolve-title{display:grid;grid-template-columns:1fr auto;grid-template-rows:40px 27px;\n    gap:0;min-height:70px;padding:0 8px}\n  .screen>.hud>div:first-child,.screen>.hud>div:last-child{grid-row:1;gap:clamp(3px,1.4vw,8px)}\n  .screen>.hud>div:last-child{justify-self:end}\n  .screen>.hud .tool[data-act=\"guide\"]{display:none}\n  .screen>.hud .round-title,.resolve-title h2{grid-area:2/1/3/-1;width:100%;text-align:center;font-size:14px;letter-spacing:0}\n  .hud .live-score,.round-title .round-change{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}\n  .round-title .round-change{width:100%;font-size:11px;gap:5px}\n  .round-title .timer{position:static;transform:none;padding:0 0 0 4px;font-size:12px}\n  .hud .live-points{min-width:0;gap:8px}\n  .hud .live-points>span>span{max-width:3em}\n  .resolve-title>.i-swords{display:none}\n  .resolve-title .gold-balance{position:static;justify-self:start;grid-area:1/1}\n  .resolve-title .text-btn,.resolve-title .tool{grid-area:1/2;position:relative;right:auto;justify-self:end}\n  .resolve-title .text-btn{margin-right:46px}\n  .resolve-title .text-btn span{display:inline}\n  .screen>.hud .text-btn[data-act=\"log\"]{display:inline-flex}\n}\n@media(max-width:370px){\n  .gold-balance{gap:3px;padding:5px}\n  .gold-balance small{font-size:12px}\n  .screen>.hud>div:first-child,.screen>.hud>div:last-child{gap:3px}\n  .screen>.hud .tool,.screen>.hud .text-btn{width:26px}\n  .hud .live-score{font-size:13px;gap:6px}\n}\n/* In a compact header the clock shares the title line, including during a notice. */\n@media(max-width:540px),(max-height:590px) and (orientation:landscape){\n  .hud .round-title:has(.timer):has(.round-change){padding-right:54px}\n  .hud .round-title:has(.timer) .round-change{left:0;right:54px;min-width:0;width:auto;transform:translateY(-50%)}\n  .hud .round-title:has(.round-change) .timer{position:absolute;left:auto;right:0;top:50%;transform:translateY(-50%);padding:0 3px;font-size:12px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .board.resolving .unit .model{height:min(19vh,calc(100% - 58px))}\n  .resolve-content{padding-block:24px 13px;gap:9px}\n  .resolve-moves{gap:1px;font-size:12px}\n  .resolve-moves p{grid-template-columns:6em 1fr}\n  .resolve-actions button{min-height:36px;padding:4px 10px}\n  .impact-summary{padding-block:4px;font-size:12px}\n  .impact-summary-body{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px}\n  .impact-summary-body .impact-routes{min-width:0;flex-wrap:wrap}\n  .impact-summary-body small{display:flex;flex-wrap:wrap;gap:2px 10px;white-space:normal;word-spacing:normal}\n  .resolving.multi .resolve-moves{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}\n  .resolving.multi .resolve-moves small{grid-column:1/-1}\n  .resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:6px}\n  .resolving.multi .resolve-moves b>span{max-width:3em}\n}\n@media(max-height:420px) and (min-width:541px) and (orientation:landscape){\n  .resolving .resolve-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);\n    align-items:center;gap:6px 14px;padding:23px 12px 12px}\n  .resolve-content .impact-summary{grid-column:1/-1;justify-self:center}\n  .resolving .resolve-moves{min-width:0;max-height:100%;justify-self:center}\n  .resolve-content .resolve-actions button{min-width:112px;min-height:42px;font-size:13px;padding:4px 8px}\n}\n@media(max-height:355px) and (min-width:541px) and (orientation:landscape){\n  .resolving .resolve-content{column-gap:8px}\n  .resolving.multi .resolve-moves{gap:2px 6px}\n  .resolve-content .resolve-actions button{min-width:103px}\n  .impact-summary-body .impact-routes>.received+.dealt{border:0;padding:0}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .impact-summary{width:100%;justify-content:space-between}\n  .impact-summary-body .impact-routes{flex-wrap:wrap}\n  .impact-summary-body .impact-routes>.received+.dealt{border:0;padding:0}\n  .resolve-content{gap:clamp(9px,2.2vh,18px)}\n}\n\n@media(min-width:760px) and (min-height:591px){\n  .resolving.multi .resolve-moves{width:min(92%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}\n  .resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:10px}\n  .resolving.multi .resolve-moves small{grid-column:1/-1}\n}\n@media(max-width:540px) and (max-height:650px) and (orientation:portrait){\n  .resolving .resolve-content{padding-block:29px 15px;gap:7px}\n  .resolving .resolve-moves{gap:3px;font-size:12px;line-height:1.28}\n  .resolving .impact-summary{padding:5px 7px;gap:6px;font-size:12px}\n  .resolving .impact-routes{column-gap:8px}\n  .resolving .impact-summary-body{gap:2px}\n}\n@media(max-height:355px) and (min-width:541px) and (orientation:landscape){\n  .resolving.multi .resolve-moves{line-height:1.22;min-height:15px}\n  .resolving.multi .resolve-moves .seat-pin{font-size:10px}\n}\n\n/* Relay resolves at each actor's turn end. Keep the next defense visually\n   separate from the completed rows and the destination outside the scroll. */\n.resolving.relay .resolve-content{gap:clamp(8px,1.7vh,20px);padding-block:clamp(30px,4.5vh,54px) max(12px,env(safe-area-inset-bottom))}\n.relay-report{display:flex;flex-direction:column;width:min(100%,790px);min-height:0;overflow:hidden;\n  color:#e4efff;background:#15233a;border:1px solid #889fbc66;border-radius:12px;font-size:clamp(14px,1.1vw,18px);line-height:1.4;scrollbar-width:thin}\n.relay-events,.relay-next{overflow:auto;overscroll-behavior:contain}\n.relay-events{min-height:0}\n.relay-events thead{position:sticky;top:0;z-index:1;background:#15233a}\n.relay-heading,.relay-next{flex:none}\n.relay-next{max-height:33%}\n.turn-history .relay-next{max-height:none;margin-bottom:10px;border-radius:7px;font-size:14px}\n.relay-heading,.relay-heading>span,.relay-pending{display:flex;align-items:center;gap:8px}\n.relay-heading{justify-content:space-between;padding:3px 12px 3px 17px;background:#20334d;color:#d7e7fb;font-size:.95em}\n.relay-heading .i-cycle{color:#ffce80}\n.relay-heading .text-btn{padding:5px;color:#ffda93;font-size:inherit;min-height:30px}\n.relay-report table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}\n.relay-report th,.relay-report td{padding:7px 9px;border-bottom:1px solid #8199b63d}\n.relay-report tr>:first-child,.relay-report tr>:nth-child(2){text-align:left}\n.relay-report tr>:first-child{width:19%;padding-left:17px}\n.relay-report tr>:nth-child(3){width:24%}\n.relay-report tr>:nth-child(n+4){width:10%}\n.relay-report thead th{font-size:.9em;font-weight:500;color:#b2c8e3;padding-block:6px}\n.relay-report tr.self{background:#1b2c46}\n.relay-name{display:flex;justify-content:start;gap:8px;color:#ffdc98;font-size:inherit;font-weight:700;width:100%;padding:2px 0}\n.relay-name:hover span{text-decoration:underline}\n.relay-name i:not(.seat-pin){border:1px solid #b4c7dd7a;color:#cadcf2;border-radius:50%;font-size:.84em;line-height:1.52;width:1.66em;text-align:center;font-style:normal;flex:none}\n.relay-name small{flex:none;white-space:nowrap}\n.relay-name span,.relay-hit small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.relay-report small{color:#b4cae4;font-weight:400;font-size:.88em}\n.relay-chain{overflow-wrap:anywhere}\n.relay-chain i{font-style:normal;color:#cbac75;margin:0 3px}\n.relay-chain .relay-notes{display:block;color:#f4cd91;margin-top:2px}\n.relay-hit small{display:inline-block;max-width:calc(100% - 3em);vertical-align:middle;margin-right:.6em}\n.relay-hit strong,.relay-report tr td:nth-last-child(-n+2){font-size:1.1em;font-weight:700}\n.relay-block{color:#80d9ff}\n.relay-report .loss{color:#ff9f8f}\n.relay-report .safe{color:#92e6c4}\n.relay-pending{padding:9px 17px;gap:14px;flex-wrap:wrap;overflow-wrap:anywhere;background:#193451}\n.relay-pending b{color:#91dbff}\n.relay-pending strong{color:#ffcc8c}\n.relay-pending small{margin-left:auto;color:#cadff4}\n.relay-pending.outgoing{background:#2e3042}\n.relay-pending.outgoing b{color:#ffcf87}\n.relay-bonus{color:#ffdc9d;padding:6px 12px;font-size:.93em;text-align:center}\n@media(min-height:511px) and (min-width:741px){\n  .board.resolving.relay.multi{--top:46%}\n  .multi .relay-report{width:min(96%,910px)}\n  .multi .relay-report :is(th,td){padding-block:4px}\n  .multi .relay-heading,.multi .relay-bonus{padding-block:3px}\n  .multi .relay-pending{padding-block:6px}\n}\n@media(max-width:740px),(max-height:650px){\n  .relay-report{font-size:13px}\n  .relay-report th,.relay-report td{padding:5px}\n  .relay-name,.relay-pending{gap:6px}\n  .relay-report tr>:first-child{padding-left:9px}\n  .relay-heading,.relay-pending{padding-inline:9px}\n  .relay-heading{padding-block:0}\n  .relay-pending{padding-block:6px}\n  .relay-chain i{margin:0}\n}\n@media(max-width:540px){\n  .resolving.relay .resolve-content{padding-inline:8px;gap:9px}\n  .relay-report tr>:first-child{width:24%}\n  .relay-report tr>:nth-child(3){width:21%}\n  .relay-report tr>:nth-child(n+4){width:13%}\n  .relay-report th,.relay-report td{padding-inline:2px}\n  .relay-heading,.relay-heading>span,.relay-name{gap:4px}\n  .relay-name i{font-size:11px}\n  .relay-name:has(small){flex-wrap:wrap;row-gap:0}\n  .relay-name small{width:100%;text-align:left}\n  .relay-hit small{display:block;max-width:100%;margin:0}\n  .relay-pending{gap:3px 8px}\n  .relay-pending small{font-size:12px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .resolving.relay .resolve-content{padding:23px 8px 7px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:7px}\n  .relay-report{font-size:12px;max-height:100%;justify-self:center}\n  .relay-report th,.relay-report td,.relay-report thead th{padding-block:2px}\n  .relay-heading .text-btn{min-height:24px;padding:2px}\n  .relay-pending,.relay-bonus{padding-block:3px}\n  .relay-pending{gap:2px 8px}\n  .relay-hit small{max-width:calc(100% - 2.4em);margin-right:3px}\n  .relay-report tr>:nth-child(3){width:27%}\n  .relay-report tr>:first-child{width:18%}\n  .relay-report small{font-size:11px}\n  .relay .resolve-actions button{min-width:100px}\n  .relay-report:has(.relay-name small) tr>:first-child{width:23%}\n  .relay-name:has(small){flex-wrap:nowrap;gap:3px}\n  .relay-name small{width:auto}\n  .relay-name{padding-block:0}\n  .relay-name i{font-size:10px}\n  .relay-report :is(th,td),.relay-report thead th{padding-block:1px}\n}\n@media(max-height:355px) and (orientation:landscape){\n  .board.resolving.relay.multi{--top:42%}\n  .multi .relay-report{line-height:1.3}\n  .multi .relay-report :is(th,td){padding-block:0}\n}\n\n/* Playback uses the existing instruction line so that the hand stays still. */\n.trace-controls{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:1px 5px;\n  border-radius:9px;background:#14243b;border:1px solid #ad9465;line-height:1.25;color:#ffdc94}\n.trace-controls span{min-width:0;margin:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.trace-controls button{height:29px;min-width:31px;padding:0 5px;color:#d9efff;font-size:13px;flex:none;border-radius:6px}\n.trace-controls button:hover:enabled{background:#39557a}\n.prompt:has(.trace-controls)>:not(.trace-controls){display:none}\n.board:has(.trace-controls) .tracing .casts .cast-caption{display:none}\n.board:has(.trace-controls) .trace-step{outline:2px solid #ffda80;outline-offset:-2px}\n@media(max-width:800px),(max-height:590px){\n  .trace-controls{gap:2px;padding:1px 3px}\n  .trace-controls span{margin:0 3px}\n  .trace-controls button{height:25px;min-width:27px;padding:0 3px;font-size:12px}\n}\n@media(max-height:500px) and (orientation:landscape){\n  .trace-controls{position:absolute;bottom:0}\n  .trace-controls button{height:20px}\n}\n.hand-lookup{border:1px solid #8aa8c67a;border-radius:8px;background:#1c2b42;padding:4px 9px;color:#ffdfa7}\n.hand-lookup:has(.can-count){display:grid;grid-template-columns:auto auto;gap:1px 6px;line-height:1.16}\n.hand-lookup .ico{grid-row:1/3}\n.hand-lookup .can-count{color:#93e8d8;font-size:12px}\n.hand .card.unavailable[aria-description]{filter:saturate(.48) brightness(.79)}\n.hand .card[aria-description] .card-type.live{background:#642e27;color:#fff3dd}\n.hand .desc strong{color:#07517a;font-size:1.16em;font-weight:800}\n.hand-insight{margin:0 0 12px;padding:10px 12px;border-left:3px solid #69d4c6;border-radius:5px;background:#10263a;color:#dbeaf7;overflow-wrap:anywhere}\n.hand-insight h3{font-size:14px;color:#93e9ce}\n.card-detail .hand-insight p{margin:4px 0 0;font-size:14px}\n.prompt:has(.play-outlook) .instruction{visibility:hidden}\n.play-outlook{position:absolute;inset-inline:20%;display:flex;align-items:center;justify-content:center;\n  gap:clamp(8px,1.35vw,20px);color:#e9f2ff;font-variant-numeric:tabular-nums;line-height:1.4;\n  white-space:nowrap;pointer-events:none;overflow:hidden}\n.play-outlook b{color:#ffdb91;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}\n.play-outlook span{flex:none}\n.play-outlook span:last-child{color:#a4ebdf;font-weight:700}\n.unit .statusbar:has(.outlook-badge)>:not(.outlook-badge){display:none}\n.unit .statusbar .outlook-badge{color:#c6f6f4;padding:0 5px;font-weight:700;font-size:clamp(11px,1vw,14px);background:#163e4d;border-radius:5px;box-shadow:inset 0 0 0 1px #5eafb5}\n.unit.rival .statusbar .outlook-badge{color:#ffe4b8;background:#59302d;box-shadow:inset 0 0 0 1px #cb8562}\n.unit:has(.outlook-badge) .hp{border-color:#ffcf78}\n.unit.eligible:has(.unit-face:focus-visible){outline:2px solid #ffe0a7;background:#ffd98719}\n.unit.eligible .unit-face:focus-visible{outline:none}\n.actions .end.fatal-end{color:#fff6e6;border-color:#ffb4a1;background:linear-gradient(#b94b3d,#8a282f);gap:4px}\n.actions .end.fatal-end:before{content:\"!\";font:bold .86em/1.05 var(--font);width:1.1em;border:1px solid;border-radius:50%}\n.results .fall-link,.bout-record .fall-link{color:#ffd694}\n.results .deciding-round{margin-top:10px;color:#eedcba;line-height:1.5}\n@media(max-width:560px){\n  .results .result-links:has(.fall-link){gap:5px 10px}\n  .results .result-links:has(.fall-link) button{font-size:12px;min-height:32px}\n}\n.exchange b.preview-value{border-radius:4px;background:#f8bc5521;box-shadow:0 0 0 1px #e6bb6c88}\n.exchange .time-label .preview-value{color:#ffe19b}\n.trace-layer b{text-align:center}\n.trace-layer b small{display:block;margin-top:2px;color:#bdedff;font-size:.9em}\n.float.guard{font:800 clamp(13px,1.65vw,25px)/1.2 var(--font);white-space:nowrap}\n@media(max-width:980px){.play-outlook{inset-inline:23% 26%;font-size:12px}}\n@media(max-width:600px) and (orientation:portrait){.play-outlook{inset-inline:6px;gap:9px}}\n@media(max-height:590px) and (orientation:landscape){.play-outlook{inset-inline:1% 36%;font-size:11px}}\n.attack-receipt{border:1px solid #7999bd77;border-radius:8px;background:#1b2c44;color:#e1edff;\n  padding:4px 12px;min-width:120px;align-items:center;text-align:center;min-height:36px;font-variant-numeric:tabular-nums}\n.attack-receipt:hover{text-decoration:none}\n.attack-receipt span:after{content:\" ›\";color:#ffd79a}\n.turn-dialog>header{gap:16px;padding-block:12px}\n.turn-tabs{flex:1;display:flex;align-items:center;gap:7px}\n.turn-tabs button{padding:7px 12px;min-height:36px;font-size:14px;border-radius:8px;white-space:nowrap}\n.turn-tabs button[aria-pressed]{background:#132137;border:1px solid #516785;color:#c2daef}\n.turn-tabs button[aria-pressed=true]{color:#ffde9c;background:#413634;border-color:#dcb576}\n.turn-tabs .text-btn{margin-left:auto;padding-inline:3px}\n.turn-history{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n.turn-history header{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap}\n.turn-history h3{font-size:17px;color:#ffde9c}\n.turn-history .impact-routes{padding:8px 0 12px;gap:5px 12px;font-size:15px;overflow-wrap:anywhere}\n.turn-history .impact-routes>span{white-space:normal}\n.turn-history .round-income{color:#ffdb92;font-size:14px;line-height:1.55}\n.turn-history article{border-top:1px solid #819abc55;padding:12px 0;font-size:14px;color:#cbdbee}\n.turn-history article:last-child{padding-bottom:0}\n.turn-history article h4{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#ffde9c;font-weight:700}\n.turn-history article h4 span{margin-left:auto;font-weight:500;color:#d6e7fb}\n.turn-history h4 .loss{color:#ffa28f}\n.turn-history h4 .safe{color:#94e8c8}\n.turn-history article p{margin:5px 0;line-height:1.55}\n.turn-history summary{display:flex;align-items:center;gap:9px;line-height:1.5;min-height:34px;cursor:pointer;color:#c4d7ed}\n.turn-history summary::-webkit-details-marker{display:none}\n.turn-history summary b{flex:none;font-size:13px;font-weight:500;color:#a9daff}\n.settled-cards summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.settled-hits summary b,.turn-history .hit-line b{color:#ffceb0}\n.turn-history .hit-line b{font-size:13px;font-weight:500;margin-right:5px;white-space:nowrap}\n.settled-hits[open] p{border-left:2px solid #eab79588;padding-left:9px;font-size:13px}\n.turn-history summary:after{content:'';flex:none;width:6px;height:6px;border:solid #a9daff;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px auto}\n.turn-history details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}\n.turn-history summary:hover b{color:#ffe0a7}\n.turn-history summary:focus-visible{outline:2px solid #ffe0a7;outline-offset:2px}\n.summary .victors{margin:0 0 10px;overflow-wrap:anywhere}\n.summary .victors b{font-size:17px;color:#ffda94}\n.summary p:has(.deciding-score){margin-top:14px}\n.deciding-score{display:block;font-size:17px;color:#ffe0a2;font-variant-numeric:tabular-nums;text-wrap:balance;overflow-wrap:anywhere}\n.deciding-score span{display:inline-block;max-width:100%}\n.turn-history .knockout{grid-template-columns:auto 2fr 3fr}\n@media(max-width:440px){\n  .turn-dialog>header{gap:9px}\n  .turn-tabs{gap:5px}\n  .turn-tabs button{font-size:12px;padding-inline:7px}\n  .turn-tabs .text-btn{gap:3px}\n  .turn-history article h4{font-size:13px}\n  .turn-history .brief-play small{margin-left:0}\n}\n@media(min-width:601px) and (max-width:980px),(max-height:590px) and (orientation:landscape){\n  .board .prompt>.attack-receipt{display:flex;position:static;flex:none;max-width:24%;min-width:0;min-height:0;padding:3px 7px;font-size:11px}\n  .board .prompt>.instruction{flex:1;min-width:0}\n  .board .prompt{padding-inline:8px;justify-content:space-between}\n  .board .prompt>.owned{position:static;max-width:21%}\n  .board .prompt>.attack-receipt{min-width:min(116px,21vw)}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board .prompt>.owned{display:none}\n  .board .prompt>.attack-receipt{flex-direction:row;gap:5px;max-width:35%;padding:2px 5px;font-size:10px}\n  .board .prompt>.attack-receipt b{flex:none}\n  .board .prompt{padding-inline:1px}\n  .board .hand-lookup{padding-block:2px}\n  .board .hand-lookup .can-count{font-size:10px}\n}\n.hand-lookup:hover{border-color:#ffcf80}\n.playzone .hand-edge{position:absolute;z-index:12;width:24px;height:49px;padding:0;flex-direction:column;gap:2px;\n  translate:0 -50%;background:#152841f7;border:1px solid #c7b17a;color:#ffdf9e;border-radius:0 9px 9px 0;\n  font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0008;touch-action:manipulation}\n.playzone .hand-edge.forward{translate:-100% -50%;border-radius:9px 0 0 9px}\n.hand-edge b{font:700 24px/.75 var(--font)}\n.playzone .hand-edge[hidden]{display:none}\n.playzone .hand-edge:hover{background:#354965}\n.playzone .hand-edge.hint-edge{border-color:#ffdb77;background:#543912;color:#ffe092;box-shadow:0 0 8px #ffb53599}\n.playzone .hand-edge.hint-edge::before{content:\"✦\";position:absolute;top:-10px;background:#432e17;border-radius:50%;width:16px;color:#ffdc76}\n.hand .card.located,.hand .card:focus-visible{z-index:10;box-shadow:0 0 0 3px #ffdb84,0 0 22px #ffb74f66;filter:none;outline:none}\n.hand .card.located.unavailable{filter:saturate(.55)}\n@media(min-width:801px) and (min-height:591px){\n  .resources{gap:8px}\n  .energy-btn{gap:2px}\n  .hand-lookup{min-height:32px}\n  .hand.packed{padding:12px 8px 25px;margin-block:-12px -25px;box-sizing:content-box;gap:9px;overflow:auto hidden;justify-content:safe center;overscroll-behavior-x:contain}\n  .hand.packed .card{width:clamp(112px,calc((100% + 9px)/var(--n) - 9px),var(--card))}\n  .hand.packed .card+.card{margin:0}\n  .hand.packed .card:hover{transform:translateY(-4px)}\n}\n@media(max-width:800px) and (min-height:591px){\n  .resources{gap:7px}\n  .hand-lookup{min-height:32px}\n  .playzone .hand{scroll-padding-inline:12px}\n  .playzone .energy-btn .compact-kit{max-width:20vw;overflow:hidden;text-overflow:ellipsis}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .resources:has(.attack-receipt) .energy-btn .energy-name{display:none}\n  .resources:has(.attack-receipt){gap:4px;padding-inline:7px}\n  .resources .attack-receipt{flex:1;max-width:36%;padding-inline:4px}\n  .resources .pile-btn{gap:3px}\n  .resources .hand-lookup{padding:4px 7px}\n  .hand .card .card-label{display:block;top:46%;right:5%;z-index:2;min-width:17px;line-height:17px;background:#111d32ee;border-radius:4px;color:#ffecba;font:600 11px/17px var(--font)}\n  .board .ghost[data-aim],#fx .ghost[data-aim]{width:118px;aspect-ratio:1/1.13}\n  #fx .ghost[data-aim] .illustration{display:none}\n  #fx .ghost[data-aim] .card-type{transform:none;margin:4px 0}\n}\n@media(max-width:425px) and (orientation:portrait){\n  .resources:has(.attack-receipt) .energy-btn{flex-direction:column;gap:1px}\n  .resources .hand-lookup .ico{display:none}\n  .resources .hand-lookup:has(.can-count){grid-template-columns:auto}\n  .resources .hand-lookup .can-count{font-size:11px}\n  .resources .attack-receipt{max-width:40%}\n  .resources .pile-btn[data-act=\"draw\"] .ico{display:none}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .resources{gap:4px}\n  .hand-lookup{padding:2px 6px}\n  .board .unit .unit-foot .badges{top:-20px;left:auto;right:0;max-width:100%;max-height:15px;overflow:hidden}\n}\n\n/* Reserve the room taken by health, status and the forecast. At short\n   heights the stage can give up space before the hand would cover them. */\n.board:not(.resolving){\n  --foot-space:78px;\n  grid-template-rows:var(--head) minmax(0,calc(var(--top) - var(--head))) minmax(max-content,1fr)\n}\n.board .dashboard{padding-top:var(--foot-space)}\n@media(min-width:981px){\n  .board .prompt{min-height:42px}\n}\n@media(max-height:760px),(max-width:800px){\n  .board:not(.resolving){--foot-space:69px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board:not(.resolving){--foot-space:65px}\n}\n@media(max-width:600px) and (max-height:610px) and (orientation:portrait){\n  .board:not(.resolving){--foot-space:48px}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board:not(.resolving){--foot-space:37px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot{display:grid;grid-template-columns:1fr auto;gap:0 4px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .hp{grid-column:1/-1;justify-self:center}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .statusbar{gap:3px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .badges:empty{display:none}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .badges{position:static;min-height:0}\n  .board.multi .unit .meters .split:has(>:nth-child(3)){gap:1px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .route-mark{font-size:10px;padding-inline:2px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .seat-pin{font-size:8px}\n}\n@media(max-height:365px) and (orientation:landscape){\n  .board{--card:clamp(72px,calc(50dvh - 84px),90px)}\n  .board .forecast .after{display:none}\n  .playzone .hand{padding-block:5px}\n  .playzone .energy{width:40px}\n  .playzone .actions .end{min-height:30px}\n  .board .unit-foot .statusbar{font-size:9px;line-height:14px}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .board .unit{padding-top:5px}\n  .board .unit .model{min-height:0;container-type:size}\n  .board .model .pawn{width:min(100cqw,100cqh);height:auto}\n}\n@media(max-width:540px) and (max-height:610px) and (orientation:portrait){\n  .board.multi{--top:40%}\n}\n\n/* Fit an ordinary hand in two rows on tall phones. Keep the same space\n   after a play, so the battlefield and end-turn button stay put. */\n@media(max-width:600px) and (min-width:350px) and (min-height:735px) and (orientation:portrait){\n  .board:not(.resolving) .scenery{grid-area:1/1/3/2;height:197%}\n  .board .playzone .hand{--third:calc((100% - 18px)/3);height:clamp(268px,33dvh,316px);gap:9px;padding:10px 10px 12px}\n  .hand:not(.split-hand):has(>:nth-child(3)) .card{width:min(var(--third),var(--card))}\n  .hand.split-hand{justify-self:center;max-width:506px;flex-wrap:wrap;align-content:center;overflow:visible}\n  .hand.split-hand .card{height:calc((100% - 9px)/2);width:var(--third);aspect-ratio:auto}\n  .hand.split-hand:not(:has(>:nth-child(5))){max-width:365px}\n  .hand.split-hand:not(:has(>:nth-child(5))) .card{width:46%}\n  .board .playzone .hand.packed{--minimum:105px;display:grid;grid-template-columns:repeat(var(--columns),minmax(var(--minimum),1fr));\n    grid-template-rows:repeat(2,minmax(0,1fr));column-gap:6px;max-width:none;overflow:auto hidden}\n  .board .playzone .hand.packed.short-faces{--minimum:84px}\n  .hand.split-hand.packed .card{height:100%;width:100%}\n  .split-hand .card-ink{inset:2px;display:grid;grid-template-rows:22px minmax(0,1fr) auto auto;padding:0 3px;justify-items:center}\n  .split-hand .card-ink>strong{height:100%;font-size:clamp(11px,10.7cqw,15px);padding-left:14%}\n  .split-hand .card-ink>.small-name{font-size:10px;padding-left:20%}\n  .split-hand .card-ink .illustration{height:100%}\n  .split-hand .card-type{font-size:10px;letter-spacing:0;transform:translateY(-48%);margin-bottom:-7px}\n  .split-hand .card .desc{font-size:11px;line-height:1.18;min-height:25px;padding:0 0 2px;overflow-wrap:anywhere}\n  .split-hand .card .desc.long,.split-hand .card .desc.very-long{font-size:10px;line-height:1.15;text-wrap:wrap}\n  .hand.split-hand .card .card-label{font-size:10px;top:-4px;right:-4px;line-height:14px;min-width:14px}\n  .split-hand .card-ink .star-price{top:22px}\n  .split-hand .card-ink .cost{width:min(26%,29px);font-size:min(16cqw,18px);left:-6px;top:-5px}\n  /* Give long rule text and replay badges a full-size face. */\n  .board .playzone .hand.split-hand:has(.very-long,.gem-replay){display:flex;flex-wrap:nowrap;max-width:none;overflow:auto hidden}\n  .hand.split-hand:has(.very-long,.gem-replay) .card{width:clamp(140px,18dvh,180px);height:auto;aspect-ratio:1/1.46}\n}\n\n.dialog.pile-dialog{height:min(86dvh,800px);width:min(920px,100%)}\n.pile-dialog .dialog-scroll{padding-top:0}\n.pile-tools{position:sticky;top:0;background:#1c2c46;padding:14px 0 8px;z-index:3;border-bottom:1px solid #526581}\n.pile-tools nav{display:flex;gap:6px;margin-bottom:10px}\n.pile-tools button{flex:1;border-radius:7px;gap:6px;min-height:38px;font-weight:bold;background:#152339;border:1px solid #53617c}\n.pile-tools button[aria-pressed=true]{color:#ffe1a4;border-color:#e5ba78;background:#573f2d}\n.pile-tools button[aria-pressed=true] small{color:inherit}\n.pile-query{display:flex;gap:8px}\n.pile-query input{min-width:0}\n.pile-query button[data-act]{flex:none;padding-inline:12px;font-size:14px}\n.pile-tools input,#choice-search{border:1px solid #617696;border-radius:8px;background:#101c30;color:#fff4de;width:100%;min-height:40px;padding:6px 11px;font-size:16px}\n.pile-tools>small{display:block;margin-top:6px;font-size:13px}\n.hand-result{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) auto;gap:15px;padding:13px 0;border-bottom:1px solid #394e69;line-height:1.5}\n.hand-result .art{width:100%;border-radius:6px}\n.hand-result p{font-size:14px;color:#d0def3;overflow-wrap:anywhere}\n.hand-result b{color:#a2dfff;font-size:14px}\n.hand-result small{margin-left:6px;color:#f0b2a7}\n.hand-result .can-cast{color:#8aeac9}\n.hand-result [data-act=\"locate\"]{border:1px solid #bba475;background:#2a3548;border-radius:7px;padding:7px 14px;color:#ffdb92}\n.choices [hidden]{display:none}\n#choice-search{margin-bottom:10px}\n@media(max-width:600px){\n  .pile-dialog .dialog-scroll{padding-inline:12px}\n  .pile-tools nav{gap:3px}\n  .pile-tools button{font-size:12px;flex-direction:column;gap:1px;padding:4px 0}\n  .hand-result{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}\n  .hand-result [data-act=\"locate\"]{font-size:13px;padding:9px}\n  .hand-result small{margin-left:2px}\n}\n\n/* Rotating free-for-alls use the existing prompt and empty hand space. */\n.watching .prompt>.instruction{max-width:65%;min-width:0}\n.initiative,.initiative-seat,.relay-wait strong,.relay-watch small,.relay-watch strong,.relay-effects,.relay-effects>span{\n  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0}\n.initiative{max-width:100%;gap:clamp(3px,.75vw,12px);color:#dee8f6;font-size:clamp(12px,1.03vw,16px)}\n.initiative>i{font:600 1.3em/1 var(--font);color:#889cb7}\n.initiative-seat{gap:.33em;white-space:nowrap}\n.initiative-seat>span,.relay-watch small>span,.relay-effects span>span,.relay-wait strong>span{\n  display:inline-block;max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.initiative-seat.finished{color:#aebcd2}\n.initiative-seat.finished .ico{color:#8fdaba}\n.initiative-seat.current{flex-shrink:.4;padding:3px 8px 3px 4px;border-radius:18px;color:#fff1ca;\n  background:#503a25;box-shadow:inset 0 0 0 1px #e8be71,0 0 12px #ffbf5c18}\n.initiative-seat b{color:#ffe09a;font-size:.9em;font-weight:600}\n.initiative-seat .seat-pin{font-size:.84em}\n.relay-wait,.relay-watch{min-width:0;color:#f1e7d4;max-width:100%;--cue:460ms}\n.relay-wait{display:grid;gap:10px;text-align:center}\n.relay-wait strong{font-size:clamp(17px,1.55vw,23px);color:#ffdc94;gap:8px}\n.relay-wait strong i{width:5px;height:5px;background:currentColor;border-radius:50%;\n  box-shadow:9px 0 currentColor,18px 0 currentColor;margin-right:18px;animation:relay-thinking 1.15s ease-in-out infinite alternate}\n.relay-wait>span{color:#adbed7;font-size:14px;min-height:1.5em}\n.relay-watch{display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);font-size:clamp(14px,1.12vw,18px)}\n.relay-face{width:clamp(64px,min(11vh,9vw),108px);aspect-ratio:4/5;flex:none;border:2px solid #e5c486;\n  border-radius:9px;display:grid;place-items:center;padding:4px;box-shadow:0 5px 11px #0006;background:#423831}\n.relay-face .art{width:100%;aspect-ratio:1;border-radius:5px}\n.relay-watch>div{display:grid;gap:.45em;justify-items:start;min-width:0}\n.relay-watch small{font-size:.94em;color:#c0d2ea}\n.relay-watch strong{font-size:1.55em;color:#ffdc96;line-height:1.14}\n.relay-watch .relay-timing{color:#becde1;font-size:.9em}\n.relay-effects{gap:.5em;justify-content:flex-start;flex-wrap:wrap;max-width:100%}\n.relay-effects>b,.relay-effects>span{font-weight:600;background:#163c58;color:#9be6ff;border-radius:6px;padding:.2em .48em}\n.relay-effects .target-danger{background:#6d2834;color:#ffc2ad}\n.relay-effects .target-strike{background:#443426;color:#ffdf9f}\n.relay-effects .seat-pin{font-size:.74em}\n.relay-effects b{white-space:nowrap}\n.rotating .unit.acting .unit-name{color:#fff1b7;text-shadow:0 2px 3px #191220,0 0 7px #572e0c}\n.rotating .unit.acting .model i{background:#ffce638c;box-shadow:0 0 12px #ffe18a85}\n.watching .relay-thinking{color:#ffedbb;font-size:12px;white-space:nowrap;gap:3px;padding-inline:5px;\n  background:#19233ddd;border:1px solid #ecce90b3}\n.relay-thinking .ico{animation:turn-card 1.6s ease-in-out infinite}\n.watching .unit:has(.relay-thinking) .model i{animation:turn-ring 1.3s ease-in-out infinite alternate}\n@keyframes turn-card{0%,100%{rotate:-10deg}50%{rotate:10deg;translate:0 -2px}}\n@keyframes turn-ring{from{opacity:.68;scale:.89}to{opacity:1;scale:1.04}}\n.rotating .field{--cue:460ms}\n.accelerated .rotating :is(.field,.relay-watch){--cue:153ms}\n.rotating .relay-spark{stroke:#fff4cc;stroke-width:5;stroke-dasharray:.11 1;stroke-dashoffset:.12;opacity:0;\n  animation:relay-bolt var(--cue) ease-in both}\n.rotating .relay-cast b{animation:relay-label var(--cue) ease-out both}\n.relay-call{position:absolute;display:flex;align-items:center;gap:9px;left:50%;transform:translate(-50%,-50%);\n  width:max-content;max-width:98%;font-size:13px;line-height:1.2;padding:4px 12px;white-space:nowrap;\n  background:#101e33f7;color:#c3d3e7;border:1px solid #d6ad65;border-radius:7px;box-shadow:0 2px 5px #0a0f1c55}\n.relay-call strong{color:#ffdf9c;font-size:1.13em;min-width:0}\n.relay-call span,.relay-call strong{overflow:hidden;text-overflow:ellipsis}\n.relay-call span{max-width:6em}\n.rotating .tracing .casts:has(.trace-step) .cast-caption{top:50%;transform:translate(-50%,-50%);\n  max-width:calc(24vw - 4px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\n  text-align:center;line-height:1.18;padding:2px 5px}\n.rotating .field:has(.relay-call) .tracing .casts .cast-caption,\n.rotating:has(.relay-watch) .acting.tracing .casts .cast-caption,\n.rotating:has(.relay-watch) .field:has(.acting.tracing) .relay-call{display:none}\n.rotating .actions .relay-skip{background:#1d3049;color:#c8e1fa;border:1px solid #4a6581;font-size:15px}\n.rotating .actions .relay-skip:hover{background:#284366;color:#fff5ce}\n.rotating .field:has(.relay-cast) .tracing .model .pawn{animation:relay-stride var(--cue) ease-in-out}\n.rotating .field:has(.self-cast) .tracing .model .pawn{filter:brightness(1.12) drop-shadow(0 0 9px #73dcff)}\n.rotating:has(.relay-cast) .relay-face{animation:relay-deal var(--cue) ease-out}\n@keyframes relay-thinking{from{opacity:.36}to{opacity:1}}\n@keyframes relay-bolt{0%{stroke-dashoffset:.12;opacity:0}16%,80%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}\n@keyframes relay-label{0%{opacity:.25;translate:0 6px}62%{opacity:1;translate:0 -3px}100%{translate:0 0}}\n@keyframes relay-stride{0%,100%{translate:0 0}38%{translate:var(--cast-shift) -4px}}\n@keyframes relay-deal{from{translate:-8px 5px;rotate:-4deg}to{translate:0 0;rotate:0deg}}\n@media(max-width:900px),(max-height:535px){\n  .initiative{gap:4px}\n  .initiative-seat:not(.current)>span{max-width:3em}\n  .initiative-seat.current>span{max-width:4.5em}\n  .initiative-seat.current{padding:2px 6px 2px 3px}\n  .relay-effects span>span{max-width:3em}\n}\n@media(max-width:690px){\n  .watching .relay-thinking{font-size:11px;padding-inline:3px}\n  .watching.four .relay-thinking .ico{display:none}\n  .board.watching .prompt{justify-content:center}\n  .board.watching .prompt>.instruction{max-width:100%}\n  .board.watching .prompt>:is(.owned,.attack-receipt){display:none}\n  .initiative-seat:not(.current)>span{max-width:2.7em}\n  .belt .initiative-seat:not(.current)>span,.belt .initiative-seat .ico{display:none}\n  .relay-effects{gap:4px}\n  .relay-effects>span{gap:3px;padding:3px 5px}\n  .relay-watch{gap:8px;font-size:13px}\n  .relay-watch strong{font-size:1.35em}\n  .relay-call{font-size:12px;gap:7px;padding:4px 8px}\n  .rotating .tracing .casts:has(.trace-step) .cast-caption{font-size:11px;padding:1px 2px}\n}\n@media(max-height:510px){\n  .initiative-seat.current{padding-block:0}\n  .initiative .seat-pin{font-size:10px}\n  .relay-watch{font-size:13px}\n  .relay-watch>div{gap:3px}\n  .relay-watch strong{font-size:1.35em}\n}\n\n/* Advisory marks are separate from selection, keyboard focus and drag targets. */\nbutton[data-assist]{--hint:#ffdc78;--halo:#ffb83273;--symbol:\"✦\";--badge:#392614}\nbutton[data-assist=\"remove\"]{--hint:#ff906c;--halo:#ff503f80;--symbol:\"−\";--badge:#5e211f}\n#app button[data-assist]:not(.dragging),#layers button[data-assist]{\n  box-shadow:inset 0 0 0 2px var(--hint),0 0 0 2px #372518,0 0 14px var(--halo)\n}\n#app .card[data-assist]:not(.dragging){\n  border-color:var(--hint);box-shadow:0 0 0 1px #30201b,0 0 0 3px var(--hint),0 2px 14px 3px var(--halo)\n}\n#app .card[data-assist=\"next\"]:not(.dragging){\n  border-color:#edc675;box-shadow:0 0 0 1px #513715,0 0 6px #ffca5870\n}\n#app .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{\n  content:var(--symbol);position:absolute;right:2%;top:20%;z-index:3;\n  display:grid;place-items:center;width:clamp(16px,19%,26px);aspect-ratio:1;\n  background:var(--badge);color:var(--hint);border:1px solid;border-radius:50%;\n  font:bold clamp(12px,1.2vw,18px)/1 var(--font);pointer-events:none\n}\n#app .card.held[data-assist]::before{top:41%}\n#app .road-option:has(.road-pick[data-assist]){border-color:#ffd979;box-shadow:0 0 12px #ffbf394d}\n#app .road-option:has(.road-pick[data-assist=\"remove\"]){border-color:#ff906c;box-shadow:0 0 12px #ff503f50}\n#app .road-option button.road-pick[data-assist]{border-radius:9px;box-shadow:inset 0 0 0 1px var(--hint)}\n#app .road-pick[data-assist] i:empty::before,#app .road-target[data-assist]::after{\n  content:var(--symbol);font:bold 18px/1 var(--font);color:var(--hint);margin-left:auto\n}\n#app .primary[data-assist],#app .secondary[data-assist],#layers .secondary[data-assist]{position:relative}\n#app :is(.primary,.secondary)[data-assist]::after,#layers .secondary[data-assist]::after{\n  content:var(--symbol);position:absolute;right:-4px;top:-5px;width:17px;height:17px;\n  border-radius:50%;border:1px solid;color:var(--hint);background:var(--badge);\n  font:bold 14px/17px var(--font);text-align:center;pointer-events:none\n}\n#app:not(:has(.dragging)) .unit[data-assist-aim] .model i{\n  background:#ffbd4b55;filter:none;border:2px solid #ffe29b;box-shadow:0 0 12px #ffb033ad\n}\n#app:not(:has(.dragging)) .unit[data-assist-aim]:not(:hover) .model .pawn{\n  filter:drop-shadow(0 0 5px #ffcd67) drop-shadow(0 0 8px #ffcc6288)\n}\n#app .board:not(:has(.assist-arrow,.dragging)) .unit[data-assist-aim] .model::after{\n  content:\"✦\";position:absolute;z-index:3;right:6%;bottom:8%;\n  display:grid;place-items:center;width:clamp(20px,2.2vw,30px);aspect-ratio:1;\n  color:#301f0c;background:#ffe089;border:2px solid #563106;border-radius:50%;\n  box-shadow:0 0 10px #ffba33;font-size:clamp(16px,1.7vw,23px);line-height:1\n}\n.board .assist-arrow,.assist-arrow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.assist-arrow svg{z-index:1;color:#ffda65;fill:none;stroke:#241826;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}\n.assist-arrow svg:last-child{z-index:4}\n.assist-arrow .guide-edge,.assist-arrow .guide-line{stroke-dasharray:7 9}\n.assist-arrow .guide-edge{stroke-width:6}\n.assist-arrow .guide-line{stroke:currentColor}\n.assist-arrow .guide-head{fill:currentColor;stroke-width:3;filter:drop-shadow(0 0 3px #ffbc27b3)}\n.board:has(.assist-arrow) .prompt :is(.instruction,.play-outlook){\n  background:#0e182b;box-shadow:0 0 4px 2px #0e182b;border-radius:6px\n}\n.board:has(.assist-arrow) .unit .statusbar>:is(i,strong):not(:empty){\n  text-shadow:0 0 2px #0b162d,0 0 3px #0b162d,0 0 5px #0b162d,0 0 5px #0b162d\n}\n.board:has(.trace-layer,.hover-target.eligible:not([data-assist-aim])) .assist-arrow{visibility:hidden}\n#app .assist-locate{border:1px solid #b48a4a;border-radius:8px;background:#45321f;color:#ffdf91;\n  padding:7px 10px;min-height:34px;gap:4px;font-size:14px;white-space:nowrap}\n@media(max-width:540px){\n  #app .assist-locate span{display:none}\n  #app .assist-locate{min-width:32px;padding:4px;font-size:17px}\n  #app .draft-controls:has(.assist-locate){gap:5px;flex-wrap:wrap}\n}\n@media(max-width:590px),(max-height:510px) and (orientation:landscape){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{top:auto;bottom:4px;left:39px;width:16px}\n}\n@media(max-width:590px) and (max-height:630px){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{left:32px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{top:3px;left:32px}\n}\n\n/* Keep the search field under the pointer when only one round matches. */\n.dialog:has(.record-search){height:min(86dvh,800px)}\n.dialog-scroll:has(.record-search){padding-top:0}\n.record-search{\n  position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;\n  align-items:center;gap:6px 10px;padding:14px 1px 9px;margin-bottom:12px;\n  background:#1d2d47;border-bottom:1px solid #526581\n}\n.record-search:has(select){grid-template-columns:minmax(0,1fr) minmax(95px,36%) auto}\n.record-search input,.record-search select{\n  min-width:0;width:100%;height:39px;border:1px solid #607694;border-radius:7px;\n  background:#101b31;color:var(--paper);padding:5px 10px;font:inherit\n}\n.record-search input::placeholder{color:#aebcd2}\n.record-search select:focus-visible{outline:3px solid #ffe797;outline-offset:2px}\n.record-reset,.record-meta .text-btn{color:var(--pale);font-size:14px}\n.record-reset{height:39px;padding:0 7px}\n.record-meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;color:#bed0e6;font-size:13px}\n.record-meta small,.record-meta .text-btn{margin-left:auto}\n.record-meta .text-btn{padding:2px 0}\n.dialog-scroll .record-empty{margin-top:28px;font-size:16px;color:var(--paper);text-align:center}\n.record-search [hidden],[data-record][hidden],.record-bout,\n.record-search:not(.filtering)~.record-older,\n.record-search.filtering~:is(.logs,.round-detail,.power-line,.gear-history,h4){display:none}\n.record-search.filtering~.past-hand .record-bout{display:inline}\n.record-count,.settled .record-hits,.past-hand .record-hits{color:#98edde;font-weight:600}\n.record-hits:not(:empty){margin-left:9px;font-size:13px}\n.brief-play .record-match,.order-title .record-match{\n  color:#102338;background:#ffdd93;box-shadow:0 0 0 2px #ffdd93;border-radius:2px\n}\n@media(max-width:500px){\n  .record-search{gap:5px 6px;padding-top:9px}\n  .record-search input,.record-search select{font-size:16px;padding-inline:6px}\n  .record-reset{padding:0 3px}\n  .record-meta{font-size:12px}\n}\n\n/* Landscape phones. Use the visible viewport while the address bar opens\n   and closes. Keep the stage, forecast and hand in separate rows. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  html:has(.screen.board){overscroll-behavior-x:none}\n  .screen{\n    --safe-x:max(env(safe-area-inset-left),env(safe-area-inset-right));\n    --visible:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))\n  }\n  .screen.board{\n    --head:clamp(36px,calc(var(--visible)*.11),46px);\n    padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom);\n    font-variant-numeric:tabular-nums\n  }\n  .board:not(.resolving){\n    --tray:clamp(112px,calc(var(--visible)*.32 + 29px),184px);\n    --forecast:clamp(29px,calc(var(--visible)*.085),38px);\n    --foot-space:0px;\n    grid-template-rows:var(--head) minmax(0,1fr) auto\n  }\n  .board .hud{padding-inline:8px;min-height:0;gap:6px}\n  .board .hud>div{gap:7px}\n  .board .hud .tool{width:34px;height:34px}\n  .board .hud .text-btn{min-height:34px;font-size:13px}\n  .board .hud .round-title{font-size:16px}\n  .board .scenery{grid-area:1/1/3/2;height:187%;background-size:100% 100%,100% 100%;background-position:top}\n  .board .field{width:100%;container:arena / size}\n  .board .versus{display:none}\n  .board .field .unit-face{bottom:0}\n  .board .field .hp{height:21px;max-width:215px;flex:none}\n  .board .field .hp b{font-size:14px;line-height:1.1}\n  .board .field .unit-name{font-size:14px;line-height:1.25;letter-spacing:0}\n  .board .field .unit-foot .statusbar{font-size:12px;line-height:17px;gap:5px}\n  .board .field .unit-foot .statusbar i{min-width:0;overflow:hidden;text-overflow:ellipsis}\n  .board .field .unit-foot .statusbar strong{flex:none}\n  .board .field .unit .model{container-type:size;min-height:0;margin:0}\n  .board .field .unit .model .pawn{width:min(100cqw,100cqh);height:auto;flex-shrink:0}\n  .board .field .unit .model i{width:min(90cqh,90cqw)}\n\n  /* In duels the fighters face each other across the middle. Each side\n     owns a single hit target, including the space under its stat panel. */\n  .board:not(.multi) .field .unit{\n    --figure:min(44%,155px);--tile:clamp(17px,13cqh,24px);\n    width:100%;max-width:none;justify-content:center;gap:clamp(1px,2cqh,5px);\n    padding:0 calc(var(--figure) + 4px) 0 10px;border-radius:0\n  }\n  .board:not(.multi) .field .right .unit{padding-inline:calc(var(--figure) + 4px) 10px}\n  .board:not(.multi) .field .unit::before{\n    content:\"\";position:absolute;z-index:-1;left:6px;top:50%;translate:0 -50%;\n    width:calc(100% - var(--figure) - 6px);height:min(94%,146px);\n    border-radius:11px;background:linear-gradient(120deg,#0c1b31ed,#101c31d6);\n    box-shadow:inset 0 0 0 1px #bad9ff4d;pointer-events:none\n  }\n  .board:not(.multi) .field .right .unit::before{left:auto;right:6px}\n  .board:not(.multi) .field .eligible::before{box-shadow:inset 0 0 0 2px var(--gold)}\n  .board:not(.multi) .field .unit .model{\n    position:absolute;right:0;bottom:5%;width:var(--figure);height:90%\n  }\n  .board:not(.multi) .field .right .model{left:0;right:auto}\n  .board:not(.multi) .field .unit .unit-top{gap:3px}\n  .board:not(.multi) .field .unit .meters{gap:5px;min-height:0}\n  .board:not(.multi) .field .unit .meters b{font-size:14px;padding:3px 6px;gap:3px}\n  .board:not(.multi) .field .unit .meters .ico{width:14px;height:14px}\n  .board:not(.multi) .field .unit .unit-foot{\n    position:static;display:flex;width:95%;gap:2px;container-type:normal\n  }\n  .board:not(.multi) .field .unit .casts{order:1;max-width:95%}\n  .board:not(.multi) .field .unit .empty-casts{visibility:hidden}\n  .board:not(.multi) .field .unit .cast-caption{top:auto;bottom:calc(100% + 2px)}\n  .board:not(.multi) .field .unit .unit-foot .debuffs,\n  .board:not(.multi) .field .unit .unit-foot .badges{\n    position:absolute;right:0;left:auto;top:auto;bottom:3px;width:var(--figure);max-height:none;\n    align-items:center;justify-content:center;flex-direction:row;flex-wrap:wrap;font-size:12px\n  }\n  .board:not(.multi) .field .unit .unit-foot .badges{top:3px;bottom:auto}\n  .board:not(.multi) .field .right .unit .unit-foot :is(.debuffs,.badges){left:0;right:auto}\n  .board:not(.multi) .field .unit .unit-foot .badges b{font-size:12px;line-height:16px}\n  .board:not(.multi) .field .unit .model .arrow-pin{left:2px;top:15%;right:auto}\n  .board:not(.multi) .field .right .unit .model .arrow-pin{right:2px;left:auto}\n  .board:not(.multi) .field .model .pet{right:2px;bottom:18%;left:auto}\n  .board .field .exchange{display:none}\n  .board .field:has(.exchange)+.dashboard .forecast-base{display:inline-flex}\n  @container arena (min-width:780px) and (min-height:125px){\n    .board .field .exchange{\n      display:block;flex:none;position:static;transform:none;align-self:center;\n      width:clamp(177px,22.5cqw,212px);padding:5px 9px 9px\n    }\n    .board .exchange .time-label{font-size:12px;margin-bottom:2px}\n    .board .exchange .peek-current{font-size:12px;min-height:26px}\n    .board .exchange-grid{gap:4px 2px}\n    .board .exchange-grid :is(small,span){font-size:12px;padding-bottom:1px}\n    .board .exchange-grid b{font-size:16px}\n    .board .exchange-grid b.pending{font-size:13px}\n  }\n  @container arena (max-height:127px){\n    .board:not(.multi) .field .unit{gap:1px;--tile:16px}\n    .board:not(.multi) .field .unit .unit-top{gap:1px}\n    .board:not(.multi) .field .unit .meters b{font-size:13px;padding:2px 4px}\n    .board:not(.multi) .field .unit .unit-name{font-size:13px;padding-block:0}\n    .board:not(.multi) .field .unit .unit-foot{gap:0}\n  }\n}\n\n/* Let the artwork yield space to card text. Variable card widths preserve\n   useful type sizes for long effects without changing the row height. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board .dashboard{padding:0;background:#0b1528}\n  .board .prompt{\n    min-height:var(--forecast);margin:0;padding:0 7px;gap:6px;background:#14243b;\n    border-block:1px solid #8ba4be52;font-size:14px;line-height:1.2\n  }\n  .board .prompt>.instruction{font-size:14px;max-width:none;gap:5px;line-height:1.25;overflow-wrap:anywhere}\n  .board .prompt .forecast{font-size:14px;gap:4px 13px}\n  .board .prompt>.attack-receipt{min-height:calc(var(--forecast) - 5px);font-size:12px;padding-inline:8px;max-width:30%}\n  .board .play-outlook{font-size:13px;inset-inline:1% 31%}\n  .board .dashboard .playzone{\n    height:var(--tray);padding:0 4px;gap:3px;--rail:clamp(84px,11vw,104px)\n  }\n  .board .playzone :is(.resources,.actions){width:var(--rail);padding:0;gap:clamp(2px,1.4dvh,7px);max-height:100%}\n  .board .playzone .energy{width:clamp(40px,12dvh,52px);font-size:22px}\n  .board .playzone .hand-lookup{padding:3px 6px;gap:1px 4px;font-size:13px}\n  .board .playzone .hand-lookup .can-count{font-size:12px}\n  .board .playzone :is(.pile-btn,.undo,.reserve-btn){font-size:13px;min-height:30px;gap:4px}\n  .board .playzone .actions.reservable{gap:clamp(1px,1dvh,5px)}\n  .board .playzone .actions .end{width:100%;min-height:clamp(38px,11.3dvh,49px);font-size:15px;gap:3px;padding:4px 2px}\n  .board .playzone .hand{\n    height:100%;box-sizing:border-box;gap:7px;padding:9px 10px;overflow:auto hidden;\n    scroll-padding-inline:10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;\n    --slots:5;container:fan / inline-size;scrollbar-width:none\n  }\n  .board .playzone .hand:has(>:nth-child(6)){padding-inline:17px;scroll-padding-inline:17px}\n  .board .playzone .hand::-webkit-scrollbar{display:none}\n  .board .playzone .hand .card{\n    --face:calc((100% + 7px)/var(--slots) - 7px);\n    width:clamp(104px,var(--face),144px);height:100%;margin:0;aspect-ratio:auto;\n    scroll-snap-align:start;scroll-snap-stop:normal\n  }\n  @container fan (max-width:555px){.board .hand .card{--slots:4}}\n  @container fan (max-width:440px){.board .hand .card{--slots:3}}\n  @container fan (max-width:340px){.board .hand .card{--slots:2}}\n  .board .hand .card:has(.small-name){min-width:132px}\n  .board .hand .card:has(.desc.long){min-width:154px}\n  .board .hand .card:has(.desc.very-long){min-width:187px}\n  .board .hand .card-ink{\n    inset:2px;display:grid;grid-template-rows:23px minmax(0,1fr) auto auto;\n    justify-items:center;padding:0 4px\n  }\n  .board .hand .card-ink>strong{height:100%;font-size:14px;padding-left:15px;line-height:1.1;letter-spacing:0}\n  .board .hand .card-ink>strong.small-name{font-size:12px;padding-left:18px;white-space:nowrap}\n  .board .hand .card .cost{z-index:3;left:-7px;top:-6px;width:27px;font-size:18px;border-width:2px;box-shadow:inset 0 0 0 1px #bcf3f3,0 2px #17163345}\n  .board .hand .card .star-price{font-size:12px;top:22px;left:-4px;padding:1px 3px;border-width:1px}\n  .board .hand .card-ink .illustration{height:100%;width:100%;min-height:0;border-width:1px}\n  .board .hand .card-ink .art{flex:none}\n  .board .hand .card-ink .card-type{font-size:11px;line-height:1.2;letter-spacing:0;transform:translateY(-44%);margin-bottom:-5px;padding:1px 6px}\n  .board .hand .card-ink .card-type.live{font-size:12px}\n  .board .hand .card .desc{\n    width:100%;min-height:29px;font-size:clamp(12px,11.5cqw,13px);padding:0 0 3px;line-height:1.2;\n    overflow-wrap:anywhere;text-wrap:wrap;word-break:normal\n  }\n  .board .hand .card .desc:is(.long,.very-long){font-size:12px;line-height:1.2}\n  .board .hand .card .desc b{color:#8b291a;font-weight:900}\n  .board .hand .card.chosen{transform:translateY(-3px);box-shadow:0 0 0 3px var(--gold),0 0 14px #ffbf5559}\n  .board .hand .card.unavailable{filter:saturate(.45) brightness(.82)}\n  .board .hand-edge{width:25px;height:54px;font-size:13px}\n  .board .hand-edge.backward{margin-left:-3px}\n  .board .hand-edge.forward{margin-left:3px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:350px){\n  .board .playzone :is(.pile-btn,.undo,.reserve-btn){min-height:25px;font-size:12px}\n  .board .playzone .actions.reservable{gap:1px}\n  .board .playzone .actions.reservable .end{min-height:36px}\n  .board .playzone .hand{padding-block:7px}\n  .board .hand .card-ink{grid-template-rows:20px minmax(0,1fr) auto auto}\n  .board .hand .card-ink>strong{font-size:13px}\n  .board .hand .card .desc{font-size:12px;line-height:1.2;min-height:21px;padding-bottom:2px}\n  .board .hand .card-ink .card-type{margin-bottom:-7px}\n  .board .hand .card .cost{width:24px;font-size:16px}\n  .board .hand .card:has(.desc.long){min-width:169px}\n  .board .hand .card:has(.desc.very-long){min-width:201px}\n  .board .hand .card-ink:has(.long,.very-long){\n    grid-template-columns:40px minmax(0,1fr);grid-template-rows:1fr 1fr auto;\n    gap:0 3px;align-items:center;padding-top:2px\n  }\n  .board .hand .card-ink:has(.long,.very-long) .illustration{grid-area:1/1/3/2;max-height:40px;margin-left:8px}\n  .board .hand .card-ink:has(.long,.very-long)>strong{grid-area:1/2;padding:0;align-self:end;height:auto}\n  .board .hand .card-ink:has(.long,.very-long) .card-type{grid-area:2/2;transform:none;margin:0;font-size:11px}\n  .board .hand .card-ink :is(.long,.very-long){grid-area:3/1/4/-1;padding-top:2px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:315px){\n  .board .playzone .hand .card{min-width:128px}\n  .board .playzone .hand .card:has(.small-name){min-width:132px}\n  .board .playzone .hand .card:has(.desc.long){min-width:169px}\n  .board .playzone .hand .card:has(.desc.very-long){min-width:201px}\n}\n\n/* Multiplayer keeps equal columns so a seat, its arrows and its HP stay\n   together. Place the last cards beside the fighter in the middle row. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board.multi .field{padding-inline:4px;gap:4px}\n  .board.multi .field .side{gap:4px}\n  .board.multi .field .unit{\n    --tile:19px;display:grid;width:100%;max-width:100%;min-width:0;flex:1;\n    grid-template-columns:minmax(0,46fr) minmax(0,54fr);\n    grid-template-rows:auto minmax(0,1fr) auto;\n    gap:1px;justify-items:center;padding:3px 2px 2px;\n    background:linear-gradient(#101d33c4,transparent 50%,#0c192ae8 88%);border-radius:6px\n  }\n  .board.multi .field .unit.eligible{box-shadow:inset 0 0 0 2px #ffd275}\n  .board.multi .field .unit .unit-top{grid-area:1/1/2/-1;gap:2px}\n  .board.multi .field .unit-name{font-size:13px;padding:1px 3px;gap:4px}\n  .board.multi .field .unit-name .seat-pin{font-size:11px}\n  .board.multi .field .unit .meters{\n    flex-direction:row;height:auto;min-height:21px;justify-content:center;align-items:center;gap:3px\n  }\n  .board.multi .field .unit .meters b{font-size:13px;line-height:1.05;padding:2px 4px}\n  .board.multi .field .unit .meters .shield{padding:3px 4px}\n  .board.multi .field .unit .route-mark .route-name{display:none}\n  .board.multi .field .unit .meters .split .route-mark{padding:2px 3px;gap:1px}\n  .board.multi .field .unit .model{\n    grid-area:2/1/3/2;width:100%;height:100%;max-width:105px;max-height:106px\n  }\n  .board.multi .field .unit .casts{\n    grid-area:2/2;max-width:100%;min-width:0;justify-self:center;align-self:start;\n    padding:2px 3px;gap:2px;margin-top:3px\n  }\n  .board.multi .field .unit .casts>.ico{display:none}\n  .board.multi .field .unit .ally-last{max-width:44%;font-size:11px}\n  .board.multi .field .unit .cast-caption{max-width:155%;overflow:hidden;text-overflow:ellipsis}\n  .board.multi .field .unit .unit-foot{\n    display:flex;position:relative;top:auto;grid-area:3/1/4/-1;width:100%;min-width:0;gap:0\n  }\n  .board.multi .field .unit .unit-foot .hp{height:20px;max-width:230px}\n  .board.multi .field .unit .unit-foot .hp b{font-size:13px}\n  .board.multi .field .unit .unit-foot .badges{\n    position:absolute;top:auto;bottom:calc(100% + 4px);left:auto;right:1px;\n    max-width:55%;min-height:0;max-height:34px;justify-content:end;flex-wrap:wrap\n  }\n  .board.multi .field .unit .unit-foot .debuffs{left:0;width:100%;bottom:calc(100% + 3px);font-size:11px}\n  .board.multi .field .unit:has(.debuffs) .unit-foot .badges{bottom:calc(100% + 24px)}\n  .board.multi .field .unit .unit-foot .badges b{font-size:11px;line-height:14px}\n  .board.multi .field .unit .model .pet{right:0;left:auto;bottom:0}\n  .board.multi .field .unit .model .arrow-pin{left:0;right:auto;top:0}\n  .board.multi .field .unit .unit-foot .statusbar{max-width:100%;white-space:nowrap}\n  .board.multi .field .unit .unit-foot .target-delta{max-width:100%;padding-inline:3px;overflow:hidden;text-overflow:ellipsis}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters{flex-direction:column;gap:1px}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters .split{flex-wrap:nowrap}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters .shield{position:absolute;right:3px;top:3px;padding:2px 3px}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .unit-name{max-width:calc(100% - 39px);align-self:flex-start}\n  @container arena (max-height:133px){\n    .board.multi .field .unit{--tile:16px;gap:0;padding-block:1px}\n    .board.multi .field .unit .unit-top{gap:0}\n    .board.multi .field .unit-name{font-size:12px;padding-block:0}\n    .board.multi .field .unit .meters b{font-size:12px;padding-block:1px}\n    .board.multi .field .unit .meters .shield{padding-block:2px}\n    .board.multi .field .unit .unit-foot .hp{height:18px}\n    .board.multi .field .unit .unit-foot .statusbar{line-height:15px;font-size:11px}\n    .board.multi .field .unit .casts{margin-top:1px}\n    .board.multi .field .unit .unit-foot .badges{max-height:16px;bottom:calc(100% + 1px)}\n  }\n}\n\n/* Settlement keeps the same seats and a persistent action beside the\n   report. Only the list of moves scrolls for unusually long rounds. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board.resolving{--top:51%;grid-template-rows:var(--head) calc(var(--top) - var(--head)) minmax(0,1fr)}\n  .board.resolving.relay.multi{--top:46%}\n  .board.resolving .field .unit-name{min-height:0;padding-block:1px}\n  .board.resolving .impact-tally{gap:4px}\n  .board.resolving .impact-tally>*{font-size:14px;padding:4px 6px}\n  .board.resolving.multi .unit-name{grid-area:1/1/2/-1}\n  .board.resolving.multi .impact-tally{grid-area:2/2;flex-direction:column;flex-wrap:nowrap}\n  .board.resolving.multi .impact-tally>*{font-size:13px;padding:3px 4px;white-space:nowrap}\n  .board.resolving .resolve-content{\n    padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;\n    grid-template-rows:auto minmax(0,1fr);gap:6px 12px;background:#0c172a\n  }\n  .board.resolving .resolve-actions{grid-area:1/2/-1/3}\n  .board.resolving .resolve-actions button{font-size:15px;min-height:46px;min-width:110px;padding:6px 10px}\n  .board.resolving .impact-summary{\n    grid-area:1/1;justify-self:stretch;width:100%;max-height:100%;min-height:36px;\n    padding:6px 12px;justify-content:space-between;font-size:14px;gap:7px\n  }\n  .board.resolving .impact-summary>b{font-size:14px}\n  .board.resolving .resolve-moves{\n    grid-area:2/1;width:100%;max-width:none;max-height:100%;justify-self:stretch;\n    font-size:14px;gap:5px;padding:4px 10px;align-self:center\n  }\n  .board.resolving .resolve-moves p{gap:12px;grid-template-columns:5.5em minmax(0,1fr);align-items:baseline}\n  .board.resolving .resolve-moves small{text-align:left;font-size:13px}\n  .board.resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:6px}\n  .board.resolving.relay .resolve-content{grid-template-rows:minmax(0,1fr);padding:6px 9px;gap:8px}\n  .board.resolving .relay-report{font-size:14px;max-height:100%}\n  .board.resolving .relay-report small{font-size:12px}\n  .board.resolving .relay-heading .text-btn{min-height:28px}\n  .board.resolving .relay-report :is(th,td){padding-block:2px}\n  .board.resolving .relay-pending{padding-block:4px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:360px){\n  .board.resolving.relay.multi{--top:43%}\n  .board.resolving .resolve-actions button{min-width:98px;font-size:14px;padding-inline:6px}\n  .board.resolving .relay-report{font-size:13px;line-height:1.25}\n  .board.resolving .relay-report :is(th,td){padding-block:1px}\n  .board.resolving .relay-heading .text-btn{min-height:24px}\n  .board.resolving .impact-summary{font-size:13px}\n  .board.resolving .relay-pending{padding-block:3px}\n}\n\n/* Leave all seven role choices above the fixed start bar on short phones. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .prematch:has(.seven-roles) .topline{height:clamp(44px,13dvh,58px)}\n  .workbench .setup:has(.seven-roles){padding-top:8px}\n  .setup .picker:has(.seven-roles){grid-column:1/-1}\n  .setup:has(.seven-roles) .rule-form{grid-area:2/2}\n  .dialog.seat-dialog:has(.seven-roles){width:min(810px,100%)}\n  .seat-form:has(.seven-roles){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}\n  .seat-form:has(.seven-roles)>*{flex-basis:100%;margin:0}\n  .seat-form:has(.seven-roles) h4{flex-basis:auto}\n  .seat-form:has(.seven-roles) h4+.pills{flex:1}\n  .seat-form:has(.seven-roles) .pills button{padding-block:6px;min-height:34px}\n  .seat-form:has(.seven-roles) p{font-size:13px;line-height:1.4}\n  .seat-form:has(.seven-roles) .wide{flex:1;padding:6px 12px;min-height:38px}\n  .setup .school-grid.seven-roles{margin-block:6px}\n  :is(.setup,.seat-form) .school-grid.seven-roles{\n    grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,8px)\n  }\n  :is(.setup,.seat-form) .school-grid.seven-roles button{\n    grid-column:auto;gap:2px;padding:4px 0;font-size:clamp(12px,1.7vw,14px)\n  }\n  :is(.setup,.seat-form) .school-grid.seven-roles .pawn{height:clamp(32px,14dvh,62px);width:auto}\n}\n\n/* Long-press comparison and hand search share the short viewport. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .overlay{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}\n  .dialog{max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}\n  .dialog>header{padding:5px 12px}\n  .dialog>header h2{font-size:17px}\n  .dialog .dialog-scroll{padding:10px 14px}\n  dialog.card-detail{\n    width:min(780px,calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)));\n    max-height:calc(100dvh - 16px - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)))\n  }\n  .card-detail .hand-insight{\n    display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;margin-bottom:6px;padding:6px 9px\n  }\n  .card-detail .hand-insight p{margin:0}\n  .card-detail p{font-size:14px;line-height:1.4;margin-bottom:7px}\n  .card-detail .card-meta{font-size:13px}\n  .card-detail .compare{gap:10px;margin-bottom:10px}\n  .card-detail .compare>div{max-width:none;min-width:0;gap:4px}\n  .card-detail .compare h3{font-size:15px}\n  .card-detail .compare h3 small{display:inline;margin-left:5px}\n  .card-detail .compare .card{\n    width:100%;aspect-ratio:auto;height:auto;padding:3px;align-self:stretch\n  }\n  .card-detail .compare .card-ink{\n    position:relative;inset:auto;display:grid;grid-template-columns:54px minmax(0,1fr) auto;\n    grid-template-rows:auto auto;gap:4px 8px;text-align:left;padding:7px\n  }\n  .card-detail .compare .card-ink>strong{height:auto;padding:0;justify-content:start;font-size:16px;white-space:normal}\n  .card-detail .compare .illustration{grid-area:1/1/3/2;height:54px;width:54px;border-width:2px}\n  .card-detail .compare .cost{z-index:3;top:-6px;left:-6px;width:26px;font-size:16px;border-width:1px;box-shadow:inset 0 0 0 1px #bcf3f3}\n  .card-detail .compare .star-price{top:40px;left:-4px;padding:2px;font-size:12px;border-width:1px}\n  .card-detail .compare .card-type{transform:none;margin:0;font-size:12px;padding:1px 5px;letter-spacing:0}\n  .card-detail .compare .desc{grid-area:2/2/3/-1;font-size:15px;line-height:1.35;padding:0;overflow-wrap:anywhere}\n  .card-detail .compare p{font-size:14px;text-align:left}\n  .dialog.pile-dialog{height:100%}\n  .pile-dialog .dialog-scroll{padding:0 12px 8px}\n  .pile-dialog .pile-tools{padding:6px 0}\n  .pile-tools nav{margin-bottom:6px}\n  .pile-tools button{min-height:34px;font-size:14px}\n  .pile-tools input{min-height:36px;padding:4px 9px}\n  .pile-tools>small{margin-top:2px;line-height:1.25;font-size:12px}\n  .pile-results:has(.hand-result){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}\n  .pile-results .hand-result{padding:7px 0;gap:8px;grid-template-columns:38px minmax(0,1fr) auto}\n  .pile-results .hand-result [data-act=\"locate\"]{padding:8px 10px}\n  .pile-results .hand-result small{display:inline;font-size:12px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:660px) and (max-height:510px){\n  .pile-tools nav button{flex-direction:row}\n  .pile-results .hand-result{gap:6px;grid-template-columns:31px minmax(0,1fr) auto}\n  .pile-results .hand-result [data-act=\"locate\"]{font-size:13px;padding:9px 6px}\n  .card-detail .compare .card-ink{column-gap:4px;grid-template-columns:43px minmax(0,1fr) auto}\n  .card-detail .compare .illustration{width:43px;height:43px}\n}\n\n/* A browser toolbar and a bottom gesture inset can leave under 280px.\n   Spend the extra width on the cards and keep all combat targets tappable. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:295px){\n  .board:not(.resolving){\n    --head:34px;--forecast:26px;--tray:clamp(98px,calc(var(--visible)*.4),111px)\n  }\n  .board .hud .tool{width:32px;height:32px}\n  .board .hud .gold-balance{padding-block:3px}\n  .board .playzone .actions.reservable .end{min-height:30px;font-size:14px}\n  .board .playzone .actions .reserve-btn{min-height:22px}\n  .board .playzone .actions :is(.pile-btn,.undo){min-height:21px}\n  .board .playzone .energy{width:32px;font-size:18px;border-width:2px}\n  .board .playzone .resources{gap:2px}\n  .board .playzone .hand{padding-block:6px}\n  .board .playzone .hand .card{min-width:137px}\n  .board .playzone .hand .card:has(.desc.long){min-width:191px}\n  .board .playzone .hand .card:has(.desc.very-long){min-width:216px}\n  .board .playzone .hand .card-ink .desc{line-height:1.12;padding-block:1px}\n  .board .prompt .forecast,.board .prompt>.instruction{font-size:13px}\n  .board .field .unit .unit-foot .debuffs{font-size:10px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  @container arena (max-height:104px){\n    .board:not(.multi) .field .unit .casts{\n      position:absolute;top:2px;right:1%;max-width:calc(var(--figure) - 8px);\n      --tile:15px;height:21px;padding:2px\n    }\n    .board:not(.multi) .field .right .unit .casts{right:auto;left:1%}\n    .board:not(.multi) .field .unit .unit-foot .hp{height:18px}\n    .board:not(.multi) .field .unit .unit-foot .statusbar{line-height:14px;font-size:11px}\n    .board:not(.multi) .field .unit:has(.casts:not(.empty-casts)) .unit-foot .badges{top:24px;justify-content:end}\n    .board:not(.multi) .field .right .unit:has(.casts:not(.empty-casts)) .unit-foot .badges{justify-content:start}\n    .board:not(.multi) .field .unit .cast-caption{top:100%;bottom:auto}\n    .board.multi:not(.resolving) .field .unit{\n      grid-template-columns:minmax(0,1fr) minmax(86px,62%);\n      grid-template-rows:18px 21px minmax(0,1fr) 19px\n    }\n    .board.multi:not(.resolving) .field .unit .unit-top{display:contents}\n    .board.multi:not(.resolving) .unit-name{grid-area:1/1/2/-1}\n    .board.multi:not(.resolving) .field .unit .meters{grid-area:2/2;flex-direction:row;gap:1px}\n    .board.multi:not(.resolving) .field .unit .model{grid-area:2/1/4/2}\n    .board.multi:not(.resolving) .field .unit .casts{grid-area:3/2;align-self:center;margin:0;height:19px;--tile:14px}\n    .board.multi:not(.resolving) .field .unit .unit-foot{\n      grid-area:4/1/5/-1;display:flex;flex-direction:row;gap:3px\n    }\n    .board.multi:not(.resolving) .field .unit .unit-foot .hp{flex:1;min-width:0}\n    .board.multi:not(.resolving) .field .unit .statusbar{width:auto;flex:none;max-width:42%}\n    .board.multi:not(.resolving) .field .unit .unit-foot .statusbar:has(strong) i{display:none}\n    .board.multi:not(.resolving) .field .unit .unit-foot .badges{right:auto;left:0;bottom:100%}\n    .board.multi:not(.resolving) .field .unit .unit-foot .debuffs{justify-content:start;bottom:100%}\n    .board.multi:not(.resolving) .field .unit:has(.debuffs) .unit-foot .badges{bottom:calc(100% + 16px)}\n    .board.multi:not(.resolving) .field .unit .meters:has(.split){grid-area:2/1/3/-1}\n    .board.multi:not(.resolving) .field .unit:has(.split) .model{grid-row:3/4}\n  }\n}\n\n/* Give the three opening picks equal columns. Artwork can shrink with the\n   browser toolbar, but the cost, card text and round controls keep their size. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .choosing:has(.selection:not(.rewards)>.offer:not(.many)){\n    padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom)\n  }\n  .choosing:has(.selection:not(.rewards)>.offer:not(.many)) .hud{\n    padding:2px 10px;min-height:36px;flex:none\n  }\n  .choosing .selection:not(.rewards):has(>.offer:not(.many)){\n    --pick-gap:clamp(8px,1.6vw,17px);\n    flex:1;min-height:0;max-height:none;width:min(94%,880px);padding-block:4px;\n    gap:4px;justify-content:start;overflow:auto\n  }\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title h2{font-size:17px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title button{min-height:32px;padding:4px 11px;font-size:14px}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar{font-size:12px;padding:2px 7px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls{min-height:34px;flex:none}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls button{min-height:34px;padding-block:4px;font-size:14px}\n  .choosing .selection .offer:not(.many,.round-offer){\n    flex:1;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;\n    gap:var(--pick-gap);padding:6px 5px 8px;align-items:stretch\n  }\n  .selection .offer:not(.many,.round-offer) .card{\n    display:grid;place-items:stretch;justify-content:stretch;aspect-ratio:auto;width:100%;padding:3px;min-height:0\n  }\n  .selection .offer:not(.many,.round-offer) .card-ink{\n    position:relative;inset:auto;padding:0 6px;display:grid;align-items:center;min-width:0;\n    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;\n    gap:3px;min-height:0\n  }\n  .selection .offer:not(.many,.round-offer) .card-ink>strong{\n    font-size:clamp(14px,2vw,17px);height:auto;min-height:26px;padding-left:19px;white-space:normal\n  }\n  .selection .offer:not(.many,.round-offer) .cost{\n    top:-7px;left:-7px;width:28px;font-size:18px;border-width:2px;box-shadow:inset 0 0 0 1px #bcf3f3\n  }\n  .selection .offer:not(.many,.round-offer) .star-price{font-size:12px;left:-3px;top:22px}\n  .selection .offer:not(.many,.round-offer) .illustration{grid-area:2/1/3/-1;min-height:0;height:100%;border-width:1px}\n  .selection .offer:not(.many,.round-offer) .card-type{grid-area:1/2;transform:none;margin:0;font-size:11px;letter-spacing:0;padding:1px 5px}\n  .selection .offer:not(.many,.round-offer) .desc{\n    grid-area:3/1/4/-1;min-height:2.6em;font-size:clamp(12px,1.8vw,15px);line-height:1.25;\n    padding:0 0 3px;overflow:visible;overflow-wrap:anywhere;text-wrap:wrap\n  }\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:305px){\n  .choosing .selection:not(.rewards):has(>.offer:not(.many)){\n    display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;\n    align-items:center;gap:2px 7px;width:96%;padding-block:1px\n  }\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title{display:contents}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title h2{font-size:14px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title button{grid-area:1/3;padding-inline:6px;font-size:12px}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar{grid-area:1/2;font-size:11px;gap:3px;overflow:hidden}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-seat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-grid{min-width:0}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar.notice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .selection .offer:not(.many,.round-offer){grid-area:2/1/3/-1;align-self:stretch}\n  .selection .offer:not(.many,.round-offer) .desc{font-size:12px;line-height:1.16}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls{grid-area:3/1/4/-1}\n}\n\n/* Keep the outcome, score and main actions together, with space to scroll\n   for long names and matches that include extra tiebreak information. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .home>header{left:max(2%,env(safe-area-inset-left));right:max(2%,env(safe-area-inset-right))}\n  .home footer{right:max(3.6%,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}\n  .screen.results{\n    align-items:flex-start;padding:max(5px,env(safe-area-inset-top)) max(8px,var(--safe-x)) max(6px,env(safe-area-inset-bottom))\n  }\n  .results .summary{\n    display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;\n    max-width:820px;padding:clamp(8px,3dvh,16px) 14px;gap:6px 10px\n  }\n  .summary>*{grid-column:1/-1}\n  .summary>.ico{width:30px;height:30px;grid-area:1/1}\n  .summary h1{grid-area:1/2;font-size:29px;line-height:1.15;letter-spacing:.06em;margin:0}\n  .summary .victors{grid-area:1/3;text-align:left;margin:0;font-size:13px}\n  .summary .victors b{font-size:14px}\n  .summary p:has(.gold-balance){grid-area:1/4;text-align:right;font-size:14px}\n  .summary .gold-balance{padding:4px 8px}\n  .summary .table{margin:0;padding:4px 12px;font-size:15px}\n  .summary .tr{padding:2px 0}\n  .summary .tr .pawn{width:clamp(24px,7.8dvh,36px)}\n  .summary .result-links{gap:3px 18px}\n  .summary .result-links button{font-size:14px;min-height:34px}\n  .summary .result-actions,.bout-summary .result-actions{gap:10px;margin:0}\n  .summary .result-actions button,.bout-summary .result-actions button{font-size:15px;min-height:38px;padding:6px 15px}\n  .summary .scoreboard,.bout-summary .scoreboard{margin:0}\n  :is(.summary,.bout-summary) .scoreboard>div{flex-flow:row wrap;justify-content:center;gap:1px 8px;padding:4px 6px;font-size:13px}\n  :is(.summary,.bout-summary) .scoreboard strong{font-size:19px}\n  .results .deciding-round{margin:0;font-size:13px}\n  .screen.intermission{gap:4px;padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom)}\n  .intermission .hud{padding-block:3px}\n  .intermission .bout-summary{\n    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;\n    gap:6px 14px;width:96%;max-width:810px;padding:9px 12px 12px;font-size:13px\n  }\n  .bout-summary h1{grid-area:1/1;margin:0;font-size:22px;line-height:1.2}\n  .bout-summary .bout-goal{grid-area:1/2}\n  .bout-summary .scoreboard{grid-area:2/1/3/-1}\n  .bout-summary .bout-record{grid-area:3/1/5/2;margin:0;padding:4px 9px}\n  .bout-summary .bout-record+p{grid-area:5/1}\n  .bout-summary .ready-list{grid-area:3/2;margin:0;gap:3px 10px;font-size:13px}\n  .bout-summary .ready-count{grid-area:4/2}\n  .bout-summary .result-actions{grid-area:5/2}\n  .bout-summary .result-actions button{min-width:0;flex:1;padding-inline:3px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:335px){\n  .results .summary{padding:5px 10px 8px;gap:3px 6px}\n  .summary h1{font-size:23px}\n  .summary :is(.victors,p:has(.gold-balance)){font-size:12px}\n  .summary .tr{padding:1px 0}\n  .summary .tr .pawn{width:21px}\n  .summary .result-links button{min-height:30px}\n  .summary .result-actions button{min-height:34px;font-size:14px}\n  .intermission .bout-summary{gap:3px 9px;padding:5px 9px 8px}\n  .bout-summary .result-actions button{min-height:34px;font-size:14px}\n}\n@media (orientation:landscape) and (min-width:710px) and (max-width:1100px) and (max-height:295px){\n  .summary .table{padding-block:1px}\n  .summary .tr{padding:0;line-height:1.3}\n  .summary .result-links{grid-column:1/4;justify-content:start;gap:3px 10px}\n  .summary .result-links button{font-size:13px}\n  .summary .result-actions{grid-column:4;gap:6px;justify-content:end}\n  .summary .result-actions button{font-size:13px;padding:5px 9px}\n}\n";document.head.append(s)}
+{const s=document.createElement("style");s.textContent="*{box-sizing:border-box}\n:root{color-scheme:dark;--ink:#10182b;--paper:#fff4d7;--light:#ffe7af;--gold:#ffc36b;--pale:#ffe09a;--panel:#19273c;--edge:#ffffff24;--muted:#b4bfd2;--font:\"Microsoft YaHei UI\",\"PingFang SC\",\"Noto Sans CJK SC\",sans-serif;--serif:\"STKaiti\",\"KaiTi\",\"Kaiti SC\",\"SimSun\",serif;--mono:Georgia,serif}\nbody{margin:0;background:var(--ink);font:15px/1.55 var(--font);color:var(--paper);overflow:hidden;-webkit-font-smoothing:antialiased}\nh1,h2,h3,h4,p,nav{margin:0}\nstrong,b{font-weight:700}\nh2,h3{font-weight:bold}\nh2{font-size:23px;letter-spacing:1px}\nh3{font-size:18px}\nh4{font-size:14px;font-weight:500;color:#d1dced}\nbutton,input{font:inherit;color:inherit}\nbutton{background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;transition:color .15s,background-color .15s,box-shadow .15s,transform .15s,border-color .15s;line-height:1.35;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}\nbutton:focus-visible,input:focus-visible{outline:3px solid #ffe797;outline-offset:3px}\nbutton:hover:enabled{color:#fff5c9}\nbutton:active:enabled{transform:translateY(2px)}\nbutton:disabled{opacity:.48;cursor:default}\n.ico{flex-shrink:0;align-self:center;vertical-align:middle}\nbutton small{display:block}\nsmall{font-size:12px;color:var(--muted)}\n*{scrollbar-width:thin;scrollbar-color:#5f728a transparent}\n#app{isolation:isolate}\n.screen,.loading{width:100%;height:100vh;height:100dvh;position:relative;overflow:auto}\n.loading{display:grid;place-items:center;color:var(--gold)}\n.screen>header,.tools,.tool,.profile,.subnav,.home footer,.topline>div,.hud>div,.live-stats,.live-stats b,.section-title,.seat-strip,.lineup,.dialog>header,.option,.seat-head,.invitation,.share>div,.seat-action,.bio,.result-actions,.result-links{display:flex;align-items:center}\n.screen>header,.home footer,.section-title,.lineup,.dialog>header,.option,.seat-head,.invitation{justify-content:space-between}\n.pawn,.art{display:inline-block;flex-shrink:0;aspect-ratio:1;background-image:url(\"./art/pawns.webp?v=38cdf0dea2cf0b49\");background-position:var(--x) var(--y);background-size:300% 200%;background-repeat:no-repeat;vertical-align:middle;pointer-events:none}\n.pawn.hero-piece{background-image:url(\"./art/heroes.webp?v=80dad7470dd297eb\")}\n.art{background-image:url(\"./art/ink.webp?v=a2a34fa06218b8ba\");background-size:600% 600%}\n.unknown{background:none;display:grid;place-items:center}\n.tools{gap:10px}\n.tool{width:40px;height:40px;border:1px solid var(--edge);background:#132037b0;color:#fcebcf;border-radius:10px;flex-shrink:0}\n.tool:hover:enabled,.secondary:hover:enabled{background-color:#344661;border-color:#d6b474}\n.text-btn{color:#eed19b;font-size:14px;min-height:30px}\n.primary,.secondary{border-radius:8px;min-height:42px;padding:9px 20px;font-size:16px;font-weight:600;letter-spacing:.04em}\n.primary,.menu-btn.gold{background:linear-gradient(175deg,#ffda88,#ffb654 65%,#fa9a46);color:#35211b;text-shadow:0 1px #fff3bf5c;border:1px solid #ffdf9a;box-shadow:inset 0 0 0 2px #db88391c,0 3px #a45431,0 6px 12px #04081966}\n.primary{min-height:49px}\n.primary:hover:enabled,.menu-btn.gold:hover:enabled{color:#24170e;background:linear-gradient(175deg,#ffeab0,#ffc262 70%,#ffaf51);box-shadow:0 3px #ba6537,0 0 24px #ffc46930}\n.secondary{border:1px solid #58667d;background:#263650;color:#f4ead5}\n.wide{width:100%;margin-top:18px}\n.danger-text{color:#ff968b}\n.home{overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:#141d34 url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center center/cover no-repeat}\n.home>header,.home footer{position:absolute;left:3.6%;right:3.6%;z-index:2}\n.home>header{top:max(24px,4%,env(safe-area-inset-top))}\n.home footer{bottom:max(20px,3%,env(safe-area-inset-bottom));color:#bdc6d8;font-size:13px}\n.home footer small{font:12px Georgia;letter-spacing:2px;color:#d7d7d7}\n.home .tool,.home .profile{border-color:#fff0d644;border-radius:50%;background:#10192d9e;box-shadow:0 2px 0 #0d132a55}\n.home .tool{width:43px;height:43px}\n.home .profile{padding:4px 14px 4px 5px;border-radius:24px;gap:12px}\n.home .profile .pawn{width:34px}\n.home .profile .unknown .ico{display:block;width:80%;height:auto}\n.home .profile .ico{color:#f1cc8d}\n.home .profile:hover{border-color:var(--gold)}\n.home .profile span{max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.titlemenu{text-align:center;padding:24px 0 0;width:clamp(460px,42vw,730px);margin-left:clamp(0px,5vw,125px);position:relative;z-index:1;align-self:flex-start}\n.titlemenu h1{width:min(94%,79vh);margin:auto;filter:drop-shadow(0 3px #803e28) drop-shadow(0 5px 5px #070d1c)}\n.titlemenu h1 svg{display:block;width:100%;height:auto}\n.latin{display:flex;align-items:center;justify-content:center;gap:15px;color:#ffc36b;margin:clamp(8px,1.8vh,24px) auto 0}\n.latin .ico{fill:#ff9b44;filter:drop-shadow(0 0 8px #f5944e80)}\n.latin i,.round-title i{position:relative;background:linear-gradient(90deg,transparent,#ffcf83);width:12%;height:1px}\n.latin i:last-child,.round-title i:last-of-type{transform:scaleX(-1)}\n.latin i:after,.round-title i:after{content:\"\";background:currentColor;position:absolute;right:0;top:0;width:6px;height:6px;transform:translateY(-50%) rotate(45deg)}\n.mainnav{width:clamp(274px,22vw,350px);margin:auto;display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}\n.saved-match{display:grid;grid-template-columns:1fr auto;gap:10px}\n.saved-match .menu-btn{letter-spacing:.06em}\n.saved-match .menu-btn .ico:last-child{display:none}\n.saved-match .menu-btn .ico:first-child{position:static;width:20px}\n.saved-match .menu-btn:hover:enabled{transform:none}\n.abandon{padding:0 12px;font-size:14px;color:#ffd1bd;border:1px solid #c68a74aa;background:#241c2be6;border-radius:9px}\n.abandon:hover:enabled{background:#572d32;border-color:#ffad8a}\n.menu-btn{height:clamp(52px,7.2vh,74px);font-weight:700;font-size:clamp(18px,1.5vw,24px);letter-spacing:.17em;position:relative;border:1px solid #8290a9;background:linear-gradient(115deg,#32425f,#263552 55%,#212d47);border-radius:9px;box-shadow:0 4px 0 #0b1325,0 6px 15px #070e2238,inset 0 0 0 3px #172239;transition:transform .2s ease,border-color .2s}\n.menu-btn:before{content:\"\";position:absolute;inset:4px;border:1px solid #f0e1bf21;border-radius:5px;pointer-events:none}\n.menu-btn.gold:before{border-color:#914b2b63}\n.menu-btn .ico{position:absolute;left:9%;color:#efc489}\n.menu-btn .ico:last-child{right:9%;left:auto;transition:transform .15s;opacity:.62}\n.menu-btn.gold .ico{color:#533224}\n.menu-btn:hover:enabled{transform:translateX(5px);border-color:#ffc974}\n.menu-btn:hover .ico:last-child{transform:translateX(4px);opacity:1}\n.subnav{justify-content:center;gap:clamp(16px,1.6vw,26px);margin-top:clamp(25px,4.5vh,64px);font-size:clamp(14px,1.1vw,17px);color:#f0dfc3}\n.subnav i{height:15px;width:1px;background:#a8a3a85c}\n.subnav button:hover,.home footer button:hover{color:var(--gold)}\n.subnav .ico{color:#dda869}\n.motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}\n.motes i{position:absolute;bottom:-6vh;width:4px;height:5px;border-radius:0 80%;background:#ffba50;opacity:0;animation:drift 14s linear infinite}\n@keyframes drift{0%{opacity:0;transform:rotate(0)}20%{opacity:.65}75%{opacity:0}100%{transform:translate(-19vw,-82vh) rotate(350deg)}}\n.interior{background:linear-gradient(115deg,#0d1528f5,#152037bc 64%,#152137d9),url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center/cover fixed;isolation:isolate;padding-bottom:24px}\n.topline{width:min(1190px,94%);margin:auto;height:clamp(68px,10vh,100px)}\n.topline>div,.hud>div{gap:14px}\n.prematch{padding-bottom:0;scroll-padding-bottom:110px}\n.prematch .topline,.workbench{width:min(1110px,94%)}\n.prematch .topline{height:clamp(58px,8dvh,84px)}\n.workbench{margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}\n.panel,.dialog{border:1px solid #68778a80;box-shadow:0 10px 30px #0309154f,inset 0 1px #f7eedd09;background:linear-gradient(120deg,#1c2b43f7,#172438f7);border-radius:16px}\n.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,2.6vw,32px);padding:clamp(14px,2.2vh,26px) clamp(18px,2.2vw,32px);align-items:start}\n.picker{min-width:0;container:picker / inline-size}\n.setup .rule-form{grid-area:1/2/3/3;border-left:1px solid var(--edge);padding-left:clamp(18px,2.6vw,32px);min-width:0;align-self:stretch}\n.setup .lineup-rules{grid-column:1;min-width:0}\n.setup .rule-form:has(.keep-options)>h4,.setup .rule-form:has(.keep-options) .pace-picker{margin-top:12px}\n.setup .lineup-rules h4{color:var(--paper);font-weight:700;margin-bottom:7px}\n.setup .lineup-rules .formats{margin:0 0 13px}\n.setup .pace-picker{margin-top:clamp(12px,2.4vh,22px)}\n.setup .rule-text{min-height:0;line-height:1.55;margin-top:5px;padding:0}\n.setup .bonus-label{font-size:13px;color:var(--pale);line-height:1.5}\n.setup .rule-form>h4{margin:clamp(12px,2.4vh,22px) 0 7px}\n.setup .pack-access{justify-content:flex-start;gap:22px}\n.setup .pack-access button{font-size:13px;color:#c5d4e7}\n.setup .ability{padding:9px 14px}\n.setup .ability p{margin-top:3px;line-height:1.55}\n.setup .formats{margin:13px 0}\n.setup .formats button,.setup .pills button{border-color:#53658061;background:#293a53;min-height:36px;padding:6px 4px}\n.setup :is(.formats,.pills) button:hover{background:#354860;border-color:#b6c7db99}\n.setup :is(.formats,.pills) button.active{background:#503d30;border-color:#efb967;color:#ffda8e;box-shadow:none}\n.setup .formats .active small{color:var(--pale)}\n.setup .school-grid button{border-width:1px;border-color:#51627a;padding:7px 2px;gap:3px}\n.setup .school-grid button.active,.setup .school-grid button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}\n.setup .school-grid:not(.only-one) .pawn{height:clamp(54px,calc(16vh - 56px),116px);width:auto}\n.setup .school-grid:not(.only-one) span:not(.pawn){white-space:normal;overflow-wrap:anywhere;line-height:1.3}\n.workbench>.lineup{position:sticky;bottom:0;z-index:2;gap:18px;padding:10px clamp(16px,2.2vw,30px) max(13px,env(safe-area-inset-bottom));\n  background:#15233a;box-shadow:0 -6px 22px #050c184f;border-color:#536884}\n.workbench .seating{display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:14px}\n.workbench .seating h4{margin:0;white-space:nowrap}\n.workbench .seat-strip{flex:1;max-width:720px}\n.workbench .seat-strip button{background:#1b3049;padding:5px 9px}\n.workbench .seat-strip button.rival{background:#292e40}\n.workbench .seat-strip button>span:not(.pawn){min-width:0}\n.workbench .seat-strip button b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.workbench .seat-strip .pawn{width:36px}\n.workbench .seat-strip .pawn svg{width:100%;height:auto}\n.workbench .seat-strip{min-width:0}\n.workbench .seat-strip:has([data-i=\"3\"]) button{padding-inline:6px;gap:4px}\n.workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:13px}\n.workbench .seat-strip:has([data-i=\"3\"]) .pawn{width:30px}\n.workbench .seat-strip button small{margin:1px 0 0}\n.workbench .seat-strip:not(:has([data-i=\"2\"])){max-width:366px}\n.section-title h3,.selection h2{display:flex;gap:10px;align-items:center;letter-spacing:1px}\n.section-title h3:before{content:\"\";width:4px;height:18px;background:var(--gold);border-radius:3px}\n.picker .school-heading{justify-content:flex-start;gap:12px;min-height:30px}\n.school-heading .text-btn{margin-left:auto;gap:5px;white-space:nowrap}\n@container picker (max-width:375px){\n .picker .school-heading{gap:8px}\n .school-heading h3{font-size:16px;letter-spacing:0;gap:6px}\n .school-heading .text-btn{font-size:13px;gap:4px}\n}\n@container picker (max-width:315px){\n .school-heading .text-btn .ico{display:none}\n .school-heading .text-btn{font-size:12px}\n .picker .school-heading{gap:5px}\n}\n.school-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px auto}\n/* Four equal choices above three centered ones, including the random pick. */\n.school-grid.seven-roles{grid-template-columns:repeat(8,minmax(0,1fr))}\n.school-grid.seven-roles button{grid-column:span 2;min-width:0}\n.school-grid.seven-roles button:nth-child(5){grid-column:2/span 2}\n.school-grid .unknown .i-dice{width:70%;height:auto;transform:rotate(-12deg);color:var(--pale);filter:drop-shadow(0 3px 4px #09132466)}\n@container picker (max-width:394px){\n  .setup .school-grid.seven-roles button{font-size:clamp(12px,3.9cqw,13px)}\n}\n.school-grid button{position:relative;flex-direction:column;gap:4px;background:radial-gradient(ellipse at center 80%,color-mix(in srgb,var(--accent) 23%,#152132),#101b30);padding:10px 0;border-radius:12px;border:2px solid #4a5a70;font-weight:700}\n.school-grid .pawn{height:clamp(79px,11vh,128px);max-width:98%}\n.school-grid .active,.school-grid button:hover{border-color:var(--accent);color:var(--paper);background:linear-gradient(#162438,color-mix(in srgb,var(--accent) 35%,#17223a))}\n.school-grid button:hover .pawn{transform:translateY(-4px)}\n.school-grid .ico.i-check{position:absolute;right:6px;top:6px;color:var(--accent)}\n.ability{padding:13px 18px;background:#101c2e;border-left:3px solid var(--accent);border-radius:0 8px 8px 0}\n.ability h3{color:var(--accent);display:flex;align-items:center;gap:12px}\n.ability small{font:14px var(--font)}\n.ability p,.desc-text,.rule-text,.seat-form p,.room-seat p,.guide p,.info p,.dialog-scroll>p{font-size:14px;line-height:1.7;color:#c8d2e4;margin-top:5px}\n.formats,.pills{display:flex;align-items:stretch;gap:6px}\n.formats{margin:18px 0}\n.formats button,.pills button{flex:1;min-width:0;border:1px solid #435370;background-color:#25344c;color:#dce4f0;padding:10px 3px;border-radius:7px;font-size:14px;white-space:nowrap}\n.formats button{flex-direction:column;gap:3px}\n.formats button b{font:700 17px var(--mono)}\n.formats small{font-size:11px}\n.formats button:hover,.pills button:hover{border-color:#e4c28e;background-color:#354966}\n.formats .active,.pills .active{color:#ffda8e;background:#483832;border-color:#eaae5f;box-shadow:inset 0 0 0 1px #eaae5f36}\n.active small{color:#efcca0}\n.rule-form h4,.seat-form h4{margin:16px 0 8px;font-weight:bold;color:var(--paper)}\n.rule-text{min-height:42px;font-size:13px;line-height:1.65;color:var(--muted);padding:2px 0}\n.lineup{padding:18px clamp(16px,3vw,38px);gap:24px}\n.seating{flex:1;min-width:0}\n.seating h4{font-size:12px;color:var(--muted);margin-bottom:9px}\n.seat-strip{gap:9px}\n.seat-strip button{flex:1;max-width:168px;min-width:0;gap:7px;justify-content:flex-start;text-align:left;background:#142034;border:1px solid #445670;border-radius:9px;padding:7px}\n.seat-strip button:hover{border-color:var(--gold)}\n.seat-strip .pawn{width:clamp(32px,3vw,42px)}\n.seat-strip button b{font-size:14px}\n.seat-strip button small{font-size:11px;margin-top:3px}\n.seat-strip .i-edit{margin-left:auto;color:#899aaf}\n.seat-strip em,.versus{color:var(--gold);font:bold italic 15px Georgia}\n.lineup>.primary{min-width:190px}\n\n/* Rooms and panels */\n.invitation{padding:20px 30px;gap:20px}\n.invitation h4,.share small{font-size:13px;color:#c1cde0}\n.code{letter-spacing:.15em;color:var(--gold);font:bold 32px monospace}\n.share{width:min(570px,70%)}\n.share>div{gap:10px;margin-top:5px}\n.share input{font:15px monospace;color:var(--paper)}\n.share .secondary{white-space:nowrap;font-size:14px}\n.invitation.share-enabled{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,5vw,68px);padding:16px clamp(18px,3vw,30px)}\n.share-enabled>div:first-child{grid-row:1/3}\n.room-forward{min-width:0;border-bottom:1px solid var(--edge);padding-bottom:10px}\n.forward-start,.forward-ready,.share-enabled .share{display:flex;align-items:center;gap:9px}\n.forward-start{justify-content:space-between}\n.room-forward h4,.forward-ready label{color:var(--pale);font-size:14px;font-weight:600;white-space:nowrap}\n.room-forward small,.room-forward p{display:block;margin-top:4px;line-height:1.45;font-size:13px;overflow-wrap:anywhere}\n.share-enabled .secondary{min-height:39px;padding:7px 12px;white-space:nowrap;font-size:14px}\n.room-forward .forward-action{border-color:#d8a561;color:var(--pale);background-color:#47382e}\n.room-forward .forward-action:hover:enabled{background-color:#624831}\n.share-enabled .share{width:auto;min-width:0}\n.share-enabled .share>div{flex:1;min-width:0;gap:9px;margin-top:0}\n.share-enabled input{height:39px;padding:5px 10px;font:14px monospace;color:var(--paper)}\n.share-enabled #address{margin:0;max-width:clamp(104px,14vw,165px);min-height:32px}\n@media(max-width:800px){\n  .invitation.share-enabled{display:flex;align-items:stretch;padding:12px 14px;gap:9px}\n  .share-enabled>div:first-child{display:flex;align-items:center;justify-content:space-between}\n  .share-enabled input{font-size:13px}\n}\n@media(max-width:580px){\n  .forward-start,.forward-ready,.share-enabled .share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}\n  .forward-ready{grid-template-columns:minmax(0,1fr) auto auto}\n  .forward-ready input,.share-enabled .share>div{grid-area:2/1/3/-1}\n  .forward-start>div{grid-column:1/-1}\n  .forward-start button{grid-column:1/-1}\n  .share-enabled .secondary{font-size:13px;padding-inline:9px;gap:5px}\n  .share-enabled #address{max-width:165px}\n  .room-forward small,.room-forward p{font-size:12px}\n}\n@media(max-height:780px) and (min-width:801px){\n  .invitation.share-enabled{padding-block:10px;row-gap:6px}\n  .room-forward{padding-bottom:6px}\n}\n.room-slots{padding:25px;display:flex;gap:18px;justify-content:center}\n.room-seat{flex:auto;width:25%;min-width:0;text-align:center;border:1px solid #455774;background:radial-gradient(ellipse at center 35%,#354f6a,#15243a 70%);border-radius:12px;overflow:hidden;padding:16px}\n.room-seat.rival{background:radial-gradient(ellipse at center 35%,#704648,#1f2436 70%);border-color:#6d5151}\n.seat-head{font-size:12px;color:#e2d6c4}\n.room-seat>.pawn,.empty-pawn{width:min(100%,160px);aspect-ratio:1;margin:16px auto 8px}\n.room-seat>.pawn.unknown{margin-inline:auto}\n.room-seat>.unknown .ico{width:54%;height:auto;transform:rotate(-12deg);color:var(--pale);filter:drop-shadow(0 4px 5px #09132466)}\n.empty-pawn{display:grid;place-items:center;color:#91a2b7}\n.room-seat h3,.seat-head{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seat-action{min-height:42px;margin-top:14px;gap:7px;justify-content:center}\n.seat-action .secondary{padding:5px 12px;min-height:37px;font-size:14px}\n.seat-action .tool{width:35px;height:35px}\n.overlay,#toasts,#fx{position:fixed;inset:0;z-index:15}\n.overlay{background:#050a16b5;display:grid;place-items:center;padding:14px}\n.dialog{width:min(430px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:linear-gradient(140deg,#253550,#111d33 80%);border-color:#7c8293;box-shadow:0 12px 66px #030613bd;animation:fadeup .18s ease-out}\n.dialog>header{padding:16px 23px;border-bottom:1px solid var(--edge)}\n.dialog header h2{font-size:20px}\n.dialog .tool{width:34px;height:34px}\n.dialog.medium{width:min(620px,100%)}\n.dialog.big{width:min(1000px,100%)}\n.dialog-scroll{overscroll-behavior:contain;overflow:auto;padding:22px 24px 25px;min-height:0}\n.dialog.seat-dialog{width:min(500px,100%)}\n.seat-form .school-grid{gap:7px;margin-block:10px}\n.seat-form .school-grid .pawn{height:auto;width:min(80%,84px)}\n.seat-form .school-grid button{font-size:13px}\n@media(max-width:350px){\n  .seat-dialog .dialog-scroll:has(.seven-roles){padding-inline:10px}\n  .seat-form .school-grid.seven-roles button{font-size:12px}\n}\n.field-label{display:block;color:#d4dcea;font-size:14px;margin-bottom:15px}\ninput{border:1px solid #526581;background:#101b31;border-radius:8px;min-width:0;width:100%;height:45px;padding:5px 14px}\n.field-label input{margin-top:6px;color:var(--paper);font-size:17px}\n#roomcode{text-transform:uppercase;letter-spacing:3px}\n.option,.advanced .rule-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0}\n.option+.option,.advanced .rule-row+.rule-row{border-top:1px solid var(--edge)}\n.option button{border-radius:30px;padding:8px 15px;background:#34445f;color:#ccd3de;font-size:13px}\n.option .on{background:#eec078;color:#162033}\n.option .on:hover:enabled{color:black}\n.rules-dialog .dialog-scroll{padding-block:9px 14px}\n.rules-dialog>footer{display:flex;flex:none;align-items:center;justify-content:flex-end;gap:14px;border-top:1px solid var(--edge);padding:12px 22px}\n.rules-dialog>footer .primary{min-width:142px;min-height:41px;padding:8px 16px;font-size:15px}\n.rules-dialog>footer .text-btn{margin-right:auto}\n.rules-dialog .section-title{margin:8px 0}\n.advanced .rule-row{padding:9px 0}\n.advanced .rule-row>b{flex:0 0 7em}\n.advanced .pills{flex:1;min-width:0}\n.advanced .rule-row b small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}\n.advanced .pills button{padding:7px 4px}\n.rule-help{margin-top:10px}\n.rule-help summary{font-size:14px;color:var(--pale);cursor:pointer;padding:5px 0}\n@media(max-width:540px),(max-height:500px){\n  .rules-dialog>header{padding:8px 14px}\n  .rules-dialog>footer{padding:9px 14px;gap:10px}\n  .rules-dialog>footer .primary{min-width:120px}\n  .advanced .rule-row>b{flex-basis:5em}\n  .advanced .rule-row{padding:7px 0}\n}\n.info p{margin:10px 0;line-height:1.85}\n.guide-dialog{height:min(86dvh,706px)}\n.guide-dialog .dialog-scroll{padding-top:0;scroll-padding-top:72px}\n.guide-find{display:flex;align-items:center;position:sticky;top:0;z-index:1;background:#1c2c46;padding:13px 0}\n.guide-find .ico{position:absolute;left:12px;color:var(--muted);pointer-events:none}\n.guide-find input{min-width:0;width:100%;min-height:40px;padding:6px 8px 6px 37px;border-radius:8px;background:#101c30;border:1px solid #617696;color:var(--paper);font-size:16px}\n.guide-find input::placeholder{font-size:14px}\n.guide-start{padding-bottom:7px}\n.guide p{margin:7px 0 10px;overflow-wrap:anywhere}\n.guide details{border-top:1px solid var(--edge)}\n.guide summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px;cursor:pointer;font-size:15px;font-weight:600;color:#e3ebf7}\n.guide summary::-webkit-details-marker{display:none}\n.guide summary:after{content:'';width:7px;height:7px;border:solid #b3ceed;border-width:0 2px 2px 0;margin:0 6px 3px;transform:rotate(45deg)}\n.guide summary:hover,.guide details[open] summary{color:var(--pale)}\n.guide details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}\n.guide summary:focus-visible{outline:2px solid var(--gold)}\n.guide [hidden]{display:none}\n.guide b,.logs b,.info b{color:#ffe0a3}\n.guide p b{margin-right:10px}\n.guide .guide-empty{text-align:center;margin:24px 0;color:var(--muted)}\n.record,.logs p{display:flex;align-items:center;gap:16px;width:100%;padding:13px 0;border-bottom:1px solid var(--edge);font-size:14px}\n.record small{margin-left:auto}\n.record strong{color:var(--gold)}\n.logs p{align-items:baseline}\n.logs p b{white-space:nowrap}\n.recap section{margin-bottom:16px}\n.recap h4{border-bottom:1px solid var(--edge);color:#efbb69;padding:6px 0}\n.recap p{font-size:14px;padding-top:8px}\n.recap small{font-size:13px}\n.live-stats{justify-content:space-evenly;border-block:1px solid var(--edge);margin:15px auto;padding:12px 0}\n.live-stats b{gap:6px}\n.bio{gap:20px}\n.bio .pawn{width:92px;flex-shrink:0}\n.codex-tabs{margin-bottom:16px}\n.gallery{margin:10px auto 0;width:100%;min-width:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:16px 10px}\n.relic-library{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n.relic-library .relic[hidden]{display:none}\n.relic-library .relic{align-items:flex-start;gap:12px}\n.relic-library .relic .art{width:48px;flex:none}\n.relic small{display:block;color:#a1c7e5;margin-top:3px;font-size:13px;line-height:1.5}\n.relic-searchbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#15243a;z-index:2;padding:10px 0}\n.relic-searchbar input,.relic-searchbar select{min-width:0;background:#0d1a2c;border:1px solid #536683;border-radius:8px;color:#fff9df;font:inherit;padding:9px 10px}\n.relic-searchbar input{flex:1}\n.relic-searchbar select{max-width:40%}\n.relic-searchbar span{color:var(--gold);font-weight:700;white-space:nowrap}\n@media(max-width:540px){.relic-searchbar{font-size:13px;gap:5px}.relic-searchbar select{max-width:31%;padding:9px 2px}}\n.relic{background:#132034;border:1px solid #6c7583;display:flex;gap:20px;align-items:center;border-radius:12px;padding:16px;text-align:left}\n.relic .art{width:64px;border:2px solid #dfbb7b;border-radius:50%}\n.relic h3{color:var(--gold)}\n.relic p{font-size:14px;margin-top:6px;color:#d5ddef;line-height:1.6}\n.empty{color:var(--muted);padding:16px;text-align:center}\n#toasts,#fx{z-index:30;pointer-events:none;display:flex;flex-direction:column;align-items:center;top:12%;gap:6px}\n#fx{display:block;top:0;z-index:13;overflow:hidden}\n#toasts>div,#disconnect{background:#101827ef;color:#ffe9bc;box-shadow:0 6px 18px #0012;border-radius:12px;border:1px solid #c7a872;padding:10px 20px;font-size:14px;animation:fadeup .2s ease-out}\n#disconnect{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:200;white-space:nowrap}\n#address{max-width:180px;background-color:#132137;color:var(--paper);border:1px solid var(--edge);border-radius:5px;margin-left:8px;font-size:13px;padding:2px 4px}\n@media(max-width:530px){#address{max-width:110px;font-size:12px;margin-left:5px}}\n@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}\n@media(max-height:780px) and (min-width:801px){\n  .topline{height:63px}\n  .workbench{gap:10px}\n  .setup{padding:14px 24px}\n  .school-grid .pawn{height:80px}\n  .school-grid{margin:12px 0}\n  .rule-form h4{margin:12px 0 5px}\n  .formats{margin:12px 0}\n  .formats button,.pills button{padding-block:8px}\n  .lineup{padding-block:12px}\n  .rule-text{min-height:36px}\n  .mainnav{gap:12px}\n  .subnav{margin-top:25px}\n}\n@media(max-width:990px){\n  .titlemenu{margin-left:0}\n  .seat-strip .i-edit{display:none}\n  .seat-strip button{justify-content:center}\n  .setup{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:16px;gap:16px}\n  .workbench .seating h4{display:none}\n  .school-grid .pawn{height:auto;width:80%}\n  .room-seat{padding:10px}\n  .room-slots{gap:10px;padding:16px}\n  .lineup>.primary{min-width:150px}\n  .gallery{grid-template-columns:repeat(4,minmax(0,1fr))}\n}\n@media(max-width:800px){\n  .home{background-position:60% center}\n  .titlemenu{width:54%;min-width:330px}\n  .mainnav{width:246px}\n  .topline{height:65px}\n  .topline .tools{gap:5px}\n  .topline .tool,.home .tool{width:36px;height:36px}\n  .topline h2{font-size:20px}\n  .workbench,.prematch .topline{max-width:600px}\n  .workbench{gap:10px}\n  .setup{display:flex;flex-direction:column;gap:14px;padding:14px}\n  .setup>div{width:100%}\n  .setup .rule-form{padding:12px 0 0;border:0;border-top:1px solid var(--edge)}\n  .setup .rule-form>h4{margin:12px 0 6px}\n  .setup .school-grid:not(.only-one) .pawn{height:clamp(39px,11vw,60px)}\n  .school-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}\n  .school-grid button{padding:5px 0;font-size:12px}\n  .school-grid .i-check{width:13px;height:13px;top:0;right:0;background:#192433;border-radius:50%}\n  .ability{padding:8px 12px}\n  .ability h3{font-size:16px}\n  .ability p{font-size:13px}\n  .lineup{flex-direction:column;padding:14px;gap:15px}\n  .seating,.lineup>.primary,.lineup>div{width:100%}\n  .workbench>.lineup{padding:8px 10px max(10px,env(safe-area-inset-bottom));gap:10px;flex-direction:row;border-radius:12px}\n  .workbench .lineup>.primary{width:auto;min-width:116px;min-height:44px;padding:7px 12px;font-size:15px;white-space:nowrap}\n  .workbench .seat-strip{gap:4px}\n  .workbench .seat-strip button{padding:5px 3px;gap:3px;min-height:44px;text-align:center}\n  .workbench .seat-strip button b{font-size:12px}\n  .seat-strip em{font-size:10px}\n  .workbench .seat-strip .pawn{width:28px}\n  .seat-strip small{white-space:nowrap;font-size:10px}\n  .formats{margin:10px 0}\n  .formats button,.pills button{padding:8px 2px;font-size:13px}\n  .formats small{font-size:10px}\n  .rule-form h4{margin:10px 0 6px}\n  .rule-text{min-height:unset}\n  .room-slots{display:grid;grid-template-columns:1fr 1fr;padding:10px}\n  .room-seat{width:auto}\n  .room-seat>.pawn,.empty-pawn{width:86px;margin:8px 0 0}\n  .empty-pawn{margin-left:auto;margin-right:auto}\n  .seat-action{margin-top:5px}\n  .invitation{flex-direction:column;gap:8px;align-items:stretch;padding:16px}\n  .share,.share input{width:100%}\n  .share input{font-size:12px}\n  .code{font-size:26px}\n  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}\n  .relic-library{grid-template-columns:1fr}\n  .codex-tabs .pills{display:grid;grid-template-columns:repeat(4,1fr)}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .home{--cover-height:51vh;justify-content:flex-end;align-items:center;background-position:91% top;background-size:auto var(--cover-height);background-color:#131d33}\n  .home:has(.saved-match){--cover-height:clamp(57vw,100vh - 475px,51vh)}\n  .home:before{content:\"\";position:absolute;inset:0;background:linear-gradient(transparent calc(var(--cover-height)*.4),#15203622 calc(var(--cover-height)*.58),#141e33 var(--cover-height),#0e172b 99%);pointer-events:none}\n  .titlemenu{margin:auto 0 0;align-self:center;padding-top:0;padding-bottom:max(75px,9vh);width:100%;min-width:0}\n  .titlemenu h1{width:min(89%,420px)}\n  .home>header{top:max(14px,env(safe-area-inset-top))}\n  .home .profile{padding:3px 10px 3px 4px;gap:6px;font-size:13px}\n  .home .profile .pawn{width:27px}\n  .tools{gap:6px}\n  .home .tool,.home .profile{background:#0f1d33d4}\n  .latin{margin-top:9px}\n  .mainnav{gap:14px;width:min(72vw,310px)}\n  .menu-btn{height:clamp(41px,6.5vh,61px);font-size:17px}\n  .subnav{margin-top:26px}\n  .home footer{bottom:20px}\n  .fullscreen{display:none}\n}\n@media(max-width:570px){\n  .gallery{grid-template-columns:1fr 1fr;gap:12px 6px}\n  .dialog-scroll{padding:14px}\n  .dialog>header{padding:11px 15px}\n  .dialog h2{font-size:17px}\n  .overlay{padding:9px}\n  .advanced .rule-row{font-size:13px;gap:10px}\n  .advanced .pills{gap:4px}\n  .advanced .pills button{font-size:12px}\n  .relic{gap:12px;padding:12px}\n  .record{gap:6px;font-size:12px}\n}\n@media(max-height:610px) and (orientation:landscape){\n  .home .titlemenu{width:50%;padding:0 0 0 6vw;min-width:300px}\n  .titlemenu h1{width:min(90%,65vh)}\n  .home>header{top:10px;left:2%;right:2%}\n  .home .profile{max-width:40px;padding:0;gap:0;height:40px}\n  .home .profile .ico,.home .profile span:not(.pawn){display:none}\n  .home footer{bottom:8px;font-size:11px}\n  .latin{margin-top:4px}\n  .latin .ico{height:16px}\n  .mainnav{gap:9px;width:220px}\n  .menu-btn{height:10vh;font-size:15px}\n  .menu-btn .ico{width:20px}\n  .subnav{font-size:12px;margin-top:16px}\n}\n.reduce *, .reduce *:before,.reduce *:after{animation:none!important;transition:none!important}\n@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n\n/* The active library can change without reloading the page. */\n.titlemenu .latin{margin-bottom:clamp(12px,2.4vh,28px)}\n.pack-toggle{color:#ffe4b5;background:#111a31b5;border:1px solid #eed4a444;border-radius:30px;font-size:13px;padding:7px 15px;margin-bottom:clamp(12px,2.7vh,30px);gap:8px}\n.pack-toggle:hover{border-color:#f3c178}\n.pack-toggle span{max-width:148px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;color:#fff5dc}\n.pack-now,.pack-actions,.file-row,.select-pack,.pack-access{display:flex;align-items:center;gap:14px;flex-wrap:wrap}\n.pack-now{border:1px solid #877454;background:#172335;padding:12px 16px;border-radius:10px;color:var(--gold)}\n.pack-now small{display:block}\n.pack-form p{font-size:14px;color:#ccdaea;line-height:1.7;margin:12px 0}\n.file-row label{display:flex;align-items:center;gap:5px;cursor:pointer}\n.file-row label:hover{border-color:var(--gold)}\n.file-row .secondary,.select-pack .secondary{font-size:14px;padding:8px 13px}\n.pack-form textarea{width:100%;resize:vertical;margin-top:12px;color:var(--paper);font:14px/1.55 var(--font);padding:12px;min-height:115px;border:1px solid #526580;border-radius:8px;background:#0e192d}\n.pack-form textarea:focus{outline:2px solid var(--gold)}\n#check-pack{white-space:pre-line;font-size:13px;max-height:128px;overflow:auto;margin:7px 0 12px}\n#check-pack.bad{color:#ffaaa0}\n#check-pack.good{color:#a6e9ae}\n.pack-actions>*{flex:1;min-height:42px}\n.select-pack{border-top:1px solid var(--edge);margin:22px 0 12px;padding-top:16px;gap:10px}\n.pack-access{justify-content:space-between;margin-top:7px}\n.school-grid.only-one{grid-template-columns:1fr}\n.school-grid.many-roles{max-height:36vh;overflow-y:auto}\n.school-grid button span:not(.pawn){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.school-grid.only-one button{padding-block:20px}\n.school-grid.only-one button .pawn{height:clamp(120px,19vh,200px)}\n.school-grid.only-one .i-check{display:none}\n.codex-tabs .pills{flex-wrap:wrap}\n.codex-tabs .pills button{min-width:72px}\n.codex-tabs{max-height:27vh;overflow:auto}\n.pawn.custom-image,.pawn.emblem{background:none;position:relative}\n.custom-image img,.card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}\n.pawn.emblem{container-type:inline-size;color:#ffdfad;display:inline-grid;place-items:center;background:radial-gradient(circle,#33445f 0 38%,#141e31 39% 48%,var(--seal) 49% 51%,#172338 52% 56%,transparent 57%);filter:drop-shadow(0 3px 4px #0a0f2466);font:bold 22px var(--serif)}\n.pawn.emblem .ico{width:44%;height:44%;color:var(--seal);stroke-width:1.55}\n.unit .pawn.emblem{font-size:clamp(26px,4.3vw,76px)}\n.school-grid .pawn.emblem{font-size:34px}\n.seat-strip .pawn.emblem,.tr .emblem,.profile .emblem{font-size:14px}\n.rival .pawn.emblem,.room-seat.rival .pawn.emblem{--seal:#ff9076!important;color:#ffb7a6}\n.friend .pawn.emblem,.room-seat.friend .pawn.emblem{--seal:#8bd7ff!important;color:#caeeff}\n@media(max-width:900px){\n  .school-grid.only-one button{flex-direction:row;gap:12px;padding-block:10px}\n  .school-grid.only-one button .pawn{height:73px}\n  .pack-access{margin-top:2px}\n  .codex-tabs .pills button{min-width:0}\n}\n@media(max-width:520px){\n  .school-grid.many-roles{grid-template-columns:repeat(4,minmax(0,1fr))}\n  .file-row{gap:10px}\n  .file-row .text-btn,.file-row label,.select-pack .secondary{font-size:13px}\n  .pack-toggle{font-size:12px;padding:6px 12px}\n  .pack-actions .primary,.pack-actions .secondary{padding:8px 6px;font-size:14px}\n}\n@media(max-height:620px){\n  .titlemenu .latin{margin-bottom:7px}\n  .pack-toggle{font-size:12px;padding:4px 12px;margin-bottom:10px}\n  .home .subnav{margin-top:14px}\n}\n@media(max-width:370px),(max-height:610px) and (orientation:landscape){\n  .abandon{font-size:13px;padding:0 8px}\n  .saved-match{gap:7px}\n  .saved-match .menu-btn{font-size:15px;gap:4px}\n}\n@media(max-height:355px) and (orientation:landscape){\n  .home footer{left:55%}\n}\n@media(orientation:portrait) and (max-height:710px){\n  .home .titlemenu{padding-bottom:54px}\n  .home .mainnav{gap:10px}\n  .titlemenu .latin{margin-bottom:9px}\n  .home .subnav{margin-top:16px}\n}\n\n.starter-summary{font-size:13px;line-height:1.5;color:var(--muted);margin-top:6px}\n.starter-summary b{color:#d3deeb;font-weight:500}\n.starter-summary strong{font-weight:600;color:var(--gold)}\n.ability .starter-summary{border-top:1px solid #7586a03b;margin-top:6px;padding-top:5px;font-size:13px}\n.keep-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;margin-top:4px}\n.deck-option{min-height:34px;color:#cfdef1;font-size:13px;gap:6px}\n.deck-option i{display:grid;place-items:center;width:17px;height:17px;border:1px solid #7b90aa;border-radius:4px;background:#152238}\n.deck-option[aria-checked=false] .ico{visibility:hidden}\n.deck-option[aria-checked=true]{color:#ffdf9a}\n.deck-option[aria-checked=true] i{background:#ffce7e;color:#413325;border-color:#ffd994}\n.pace-picker{margin-top:14px}\n.pace-picker h4,.rule-form .pace-picker h4{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-weight:bold;color:var(--paper)}\n.pace-picker small{font-size:12px;font-weight:500;color:var(--gold)}\n.pace-picker p{color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px;font-variant-numeric:tabular-nums}\n.pace-picker p b{color:var(--gold);font-weight:500}\n.pace-picker .pills button{padding-block:8px}\n@media(max-height:780px),(max-width:470px){\n .pace-picker{margin-top:10px}\n .pace-picker .pills button{font-size:13px;padding-block:7px}\n .pace-picker p{font-size:12px}\n}\n.setup .school-grid{margin:10px auto}\n@media(min-width:801px){\n .workbench .setup{row-gap:14px;grid-template-rows:auto 1fr}\n}\n@media(min-width:801px) and (max-height:800px){\n .setup .school-grid:not(.only-one) .pawn{height:clamp(48px,calc(18vh - 80px),64px)}\n .setup .school-grid:not(.only-one){gap:8px}\n .setup .school-grid button{padding:5px 2px;font-size:14px}\n .setup .ability .starter-summary{padding-top:4px;margin-top:4px}\n .workbench .setup{row-gap:10px}\n}\n@media(max-width:800px){\n .setup .pace-picker{margin-top:12px}\n}\n@media(max-width:1100px){\n .workbench .seating:has([data-i=\"2\"]) h4{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) .i-edit{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) .pawn{width:25px}\n}\n@media(max-width:920px){\n .workbench .seat-strip:has([data-i=\"2\"]) .pawn{display:none}\n .workbench .seat-strip:has([data-i=\"3\"]) button{padding-inline:2px}\n .workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:12px}\n}\n@media(max-width:530px){\n .prematch{scroll-padding-bottom:132px}\n .setup .school-grid button{padding:5px 0}\n .setup .ability{padding:8px 10px}\n .workbench>.lineup:has([data-i=\"2\"]){flex-direction:column;gap:7px}\n .workbench>.lineup:has([data-i=\"2\"])>.primary{width:100%}\n .workbench .seat-strip button{position:relative}\n .workbench .seat-strip button>span:not(.pawn){max-width:100%}\n .workbench .seat-strip button b{white-space:normal;overflow-wrap:anywhere}\n .workbench .seat-strip:has([data-i=\"2\"]) button b{font-size:11px}\n .workbench .seat-strip .pawn{width:25px}\n}\n@media(max-width:450px){\n .workbench .seat-strip .pawn{display:none}\n .workbench .seat-strip button b{font-size:11px}\n .workbench .seating{gap:0}\n .workbench .seat-strip{gap:3px}\n .workbench .lineup>.primary{min-width:104px;padding-inline:8px}\n}\n@media(max-width:360px){\n .setup{padding-inline:10px}\n .setup .formats{gap:4px}\n .setup .formats button{padding-inline:0}\n .setup .formats b{font-size:15px}\n .setup .road-switch .text-btn{font-size:12px}\n .workbench .lineup>.primary{min-width:90px;font-size:14px;gap:3px}\n .workbench .lineup>.primary .ico{width:14px}\n .workbench .seat-strip:has([data-i=\"3\"]) button b{font-size:11px}\n}\n@media(min-width:801px) and (max-height:730px){\n .workbench .setup{padding-block:11px;row-gap:8px}\n .setup .rule-form>h4,.setup .pace-picker{margin-top:13px}\n .setup .school-grid:not(.only-one){margin-block:8px}\n .workbench>.lineup{padding-block:8px 11px}\n}\n@media(max-width:980px){\n .setup .rule-form .pills button{font-size:12px}\n .setup .rule-form .pills button[data-field=\"build\"]{white-space:normal}\n .setup .rule-form .pills button[data-value=\"quick\"]{flex:1.27}\n}\n@media(max-width:470px){\n .setup .rule-form .pills:has([data-field=\"build\"]),.dialog .rule-form .pills:has([data-field=\"build\"]){display:grid;grid-template-columns:1fr 1fr}\n .ability .starter-summary{font-size:12px}\n .ability h3{gap:6px;flex-wrap:wrap}\n .ability h3 small{font-size:12px}\n}\n/* Public draft choices and deck inspection */\n.table-decks{gap:0;white-space:nowrap;font-size:14px;min-height:34px;color:#b8e1ff}\n.table-decks .ico{margin-right:5px}\n.table-decks:hover:enabled{color:#fff}\n.info .deck-person{width:100%;padding-block:9px;margin:0 0 10px;font-size:14px}\n.dialog.deck-dialog{width:min(880px,100%)}\n.deck-dialog .dialog-scroll{padding-top:0}\n.deck-seats,.reveal-grid{display:grid;grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:8px;min-width:0}\n.deck-seats{position:sticky;top:0;padding:16px 0 12px;background:#1b2a41;z-index:2}\n.deck-seat{padding:7px 10px;min-width:0;justify-content:flex-start;text-align:left;background:#111d30;border-radius:10px;border:1px solid #596c875c}\n.deck-seat:hover{border-color:#92cbed}\n.deck-seat[aria-pressed=true]{background:#313d52;border-color:#edba72;color:var(--pale);box-shadow:inset 0 -2px #edba72}\n.deck-seat .pawn{width:40px}\n.deck-seat>span:last-child{display:grid;min-width:0;gap:3px}\n.deck-seat b,.deck-seat small,.reveal-seat small,.reveal-seat b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.deck-seat small,.deck-caption small{color:var(--muted);font-size:12px}\n.deck-caption{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;padding:5px 0 16px}\n.deck-caption strong{color:var(--pale);overflow-wrap:anywhere}\n.deck-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));align-items:start;gap:18px}\n.deck-column{min-width:0;--kind:#b7c4d5}\n.deck-column:has(h3 .i-sword){--kind:#ffad91}\n.deck-column:has(h3 .i-shield){--kind:#84d9ff}\n.deck-column:has(h3 .i-flame){--kind:#e3b5ff}\n.deck-column h3{display:flex;align-items:center;gap:7px;color:var(--kind);font:600 14px var(--font);margin:0 0 8px}\n.deck-column h3 b{font-size:13px;font-variant-numeric:tabular-nums}\n.deck-row{display:flex;align-items:center;justify-content:flex-start;text-align:left;width:100%;padding:6px 9px;gap:7px;border:1px solid #53698742;border-radius:8px;background:#101d31a8;font-size:14px}\n.deck-row+.deck-row{margin-top:5px}\nbutton.deck-row:hover{border-color:var(--kind);background:#2c3d57}\n.deck-row .art{width:32px;border-radius:6px}\n.deck-row i{display:grid;place-items:center;color:#baf4ff;background:#214866;border:1px solid #407da0;border-radius:50%;font:700 13px var(--font);width:22px;height:22px;flex-shrink:0}\n.deck-row b{font-weight:600;overflow-wrap:anywhere}\n.deck-row .deck-up{color:#8eeac2}\n.deck-row small{color:#ffdc86}\n.deck-row strong{margin-left:auto;color:var(--kind);font-size:14px}\ndiv.deck-row{flex-wrap:wrap}\n.deck-row p{width:100%;font-size:12px;color:var(--muted)}\n.choosing .selection:has(.reveal-bar){justify-content:safe center;overflow:auto;gap:clamp(8px,2vh,18px);padding-block:clamp(8px,2vh,24px)}\n.reveal-bar{display:flex;align-items:center;gap:15px;padding:10px 15px;border:1px solid #435e78;background:#0d1b30bb;border-radius:12px;color:#c4d1e5;font-size:13px;flex:none}\n.reveal-bar strong{color:var(--pale);display:flex;align-items:center;gap:6px;white-space:nowrap}\n.reveal-bar.active{border-color:#e9b770;background:#423136b8}\n.reveal-grid{flex:1}\n.reveal-seat{padding:0 7px;border-left:1px solid #51647d;min-width:0;display:flex;flex-wrap:wrap;gap:3px 8px}\n.reveal-seat small{flex:1 0 100%;font-size:12px;color:#becbdf}\n.reveal-seat button,.reveal-seat>span{display:flex;align-items:center;gap:4px;font-size:13px;min-height:24px;max-width:100%;min-width:0}\n.reveal-seat button{color:#91dcff}\n.reveal-seat button:hover b{text-decoration:underline}\n.reveal-seat i{border:1px solid #547290;color:#ddeaff;border-radius:5px;padding:0 4px;font:600 11px/17px var(--font)}\n@media(max-width:1150px){\n .hud .table-decks span{display:none}\n .hud .table-decks{font-size:13px}\n .hud:has(.table-decks)>div:last-child{gap:7px}\n}\n@media(max-width:950px){\n .hud:has(.table-decks) .round-title{position:relative;left:auto;transform:none;min-width:0;flex:1;justify-content:center}\n .hud:has(.table-decks) .round-title i,.hud:has(.table-decks) .mode small{display:none}\n .hud .table-decks .ico{display:none}\n .reveal-bar{gap:8px;padding:7px 9px}\n .reveal-grid{gap:5px}\n}\n@media(max-width:760px){\n .hud:has(.table-decks) .mode,.hud:has(.table-decks) .tool[data-act=\"guide\"]{display:none}\n .hud:has(.table-decks)>div:last-child{gap:4px}\n .hud .table-decks{font-size:12px;min-width:29px}\n .reveal-bar:not(.notice){align-items:stretch;flex-direction:column;gap:4px}\n .reveal-seat{padding-left:6px}\n .deck-seats,.reveal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n .deck-seats{gap:5px;padding:9px 0}\n .deck-seat{padding:5px;gap:5px;font-size:13px}\n .deck-seat .pawn{width:31px}\n .deck-seat small,.deck-caption small{font-size:11px}\n .deck-caption{padding:2px 0 12px}\n .deck-groups{gap:14px}\n}\n@media(max-width:530px){\n .reveal-bar{font-size:11px;gap:4px 10px;flex-wrap:wrap}\n .reveal-seat{gap:1px 6px}\n .reveal-seat button,.reveal-seat>span{justify-content:flex-start;font-size:12px;min-height:21px}\n .reveal-seat small{font-size:11px}\n .choosing .selection:has(.reveal-bar){gap:8px}\n .reveal-seat b{font-weight:500}\n .deck-dialog .dialog-scroll{padding-inline:12px}\n .deck-row{padding:5px 8px}\n .deck-dialog .deck-seat .pawn{width:26px}\n}\n@media(max-height:520px){\n .choosing .selection:has(.reveal-bar){gap:5px;padding-block:4px}\n .reveal-bar{padding:3px 7px;font-size:11px}\n .reveal-seat{gap:3px}\n .reveal-seat button,.reveal-seat small,.reveal-seat>span{font-size:11px;min-height:18px}\n .deck-dialog .deck-seats{position:static}\n}\n@media(max-width:600px) and (orientation:portrait){\n .selection:has(.reveal-bar) .offer:not(.many){--card:min(38vw,max(107px,16.7dvh));padding-block:8px;gap:10px}\n .selection:has(.reveal-bar) .draft-controls{min-height:40px}\n}\n@media(max-height:520px) and (orientation:landscape){\n .choosing .selection:has(.reveal-bar){max-height:calc(100dvh - 51px)}\n .selection .reveal-bar:not(.notice){flex-direction:row;align-items:center;gap:7px}\n .selection .reveal-grid{grid-template-columns:repeat(var(--seats),minmax(0,1fr));gap:2px}\n .selection .reveal-seat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 3px;gap:0 3px}\n .selection .reveal-seat small,.selection .reveal-seat>:nth-child(2):last-child{grid-column:1/-1}\n .selection .reveal-seat button,.selection .reveal-seat>span{justify-content:flex-start;gap:2px}\n .selection .reveal-seat i{font-size:10px;padding-inline:2px}\n .selection:has(.reveal-bar) .draft-title .secondary{padding-block:4px}\n .selection:has(.reveal-bar) .draft-controls{min-height:34px}\n .selection:has(.reveal-bar) .offer:not(.many){padding-block:8px;--card:min(25vh,20vw)}\n}\n/* End public decks */\n\n/* The board sits on a single illustrated stage. No render loop is needed. */\n.board{--head:clamp(54px,8vh,78px);--top:51%;--stage:clamp(135px,min(26vh,18vw),300px);--card:clamp(130px,min(18vh,12vw),192px);overflow:hidden;background:#0e172a;isolation:isolate;display:grid;grid-template-rows:var(--head) calc(var(--top) - var(--head)) 1fr;user-select:none}\n.scenery{position:absolute;z-index:-1;inset:0 0 auto;height:100%;background:linear-gradient(#08122485,#18273912 23%,transparent 46%,#0e172a12 52%,#0e172a 69%),url(\"./art/pass.webp?v=39951c4aef443483\") center top/100% 100% no-repeat}\n.hud{padding:0 2.6%;min-height:56px;background:#121d31ed;color:#fff1cf;border-bottom:1px solid #d4b6825c;position:relative}\n.hud .tool{height:34px;width:34px;background:none;border-color:#8394ae70}\n.mode{font-size:15px;color:var(--light)}\n.mode small{font-size:14px;font-weight:500;color:#c8d4e8}\n.round-title{position:absolute;left:50%;transform:translateX(-50%);font-size:20px;font-weight:bold;color:#ffdc98;white-space:nowrap;justify-content:center}\n.round-title i{width:55px}\n.timer{display:flex;align-items:center;justify-content:center;gap:5px;color:#fdf1c8;position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);border-radius:0 0 10px 10px;padding:3px 14px 5px;background:#141e31eb;font:14px var(--font);z-index:3}\n.timer.low{color:#ff8a77}\n.field,.side,.unit-top,.unit-foot,.unit .meters,.unit .badges,.unit .statusbar,.prompt,.belt,.playzone,.hand,.resources,.actions,.instruction,.draft-title,.draft-title>div,.draft-controls,.offer,.boons,.results{display:flex;align-items:center;justify-content:center}\n.field{align-items:flex-end;width:min(1500px,93%);margin:0 auto;position:relative;min-height:0;z-index:3}\n.versus{color:#fff3cf;opacity:.78;text-shadow:0 3px #273947;font-size:clamp(22px,2.6vw,42px);letter-spacing:-.1em;position:absolute;left:50%;transform:translate(-50%,-52%) rotate(-9deg);bottom:21%;pointer-events:none}\n.side{height:100%;align-items:flex-end;flex:var(--units);min-width:0;gap:min(2vw,40px)}\n.side.right{flex-direction:row-reverse}\n.side.left,.side.right{justify-content:space-evenly}\n.side.right .pawn{transform:scaleX(-1)}\n.field:has(.side[style*=\"--units:3\"]) .versus,.field:has(.side[style*=\"--units:2\"]):has(.side[style*=\"--units:1\"]) .versus{display:none}\n.unit{width:clamp(176px,21vw,335px);max-width:95%;min-width:0;flex-shrink:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--paper);outline:none;border-radius:20px;transition:opacity .14s;touch-action:manipulation}\n.unit:active:enabled{transform:none}\n.unit-top,.unit-foot{width:100%;gap:5px;flex-direction:column;white-space:nowrap;pointer-events:none}\n.unit-name{padding:2px 12px;font-size:clamp(13px,1.1vw,17px);letter-spacing:.035em;font-weight:700;color:white;text-shadow:0 2px 3px #0b1224,1px 1px 3px #0c1935;max-width:100%;overflow:hidden;text-overflow:ellipsis}\n.unit-top{gap:4px;min-height:0}\n.unit .meters{gap:5px;min-height:26px;font-size:14px}\n.meters b,.statusbar strong,.badges b{display:inline-flex;align-items:center;gap:3px}\n.meters b{padding:4px 10px;background:#142135de;border:1.5px solid #96adbd;border-radius:8px;box-shadow:0 2px 0 #091623a8;line-height:1.1}\n.meters b.harm{background:#862e31;border-color:#ff9984}\n.meters b.harm em{color:#beff92;font-weight:600;font-size:12px;font-style:normal}\n.meters b.shield{background:#14537a;border-color:#75ccff;color:#cbecff}\n.meters b.quiet{font-size:12px;font-weight:500;color:#edf5ff}\n.unit .model{position:relative;height:min(var(--stage),calc(100% - 68px));max-width:100%;display:flex;align-items:flex-end;justify-content:center;margin-bottom:-3px;pointer-events:none}\n.unit .model .pawn{height:100%;max-width:100%;width:auto;align-self:flex-end;position:relative;z-index:1;transition:filter .2s;filter:drop-shadow(2px 5px 1px #11192d59)}\n.model i{position:absolute;width:94%;height:11%;bottom:0;background:#060e2080;border-radius:50%;filter:blur(1px)}\n.unit:hover .pawn,.unit.eligible .pawn{filter:drop-shadow(0 0 6px #ffe3a4)}\n.unit-foot{position:absolute;top:calc(100% + 5px);z-index:1;width:min(94%,252px)}\n.hp{border:2px solid #0a1220;background:#141823;border-radius:6px;height:22px;width:100%;position:relative;overflow:hidden;box-shadow:0 1px #fff3}\n.hp span{display:block;height:100%;background:linear-gradient(#ff7469,#bf4245);border-top:2px solid #ff9f8b}\n.friend .hp span{background:linear-gradient(#60c4c4,#277e98);border-top-color:#a5ebdb}\n.hp b{position:absolute;inset:0;text-shadow:0 1px 2px black;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-variant-numeric:tabular-nums}\n.statusbar{width:100%;gap:11px;line-height:17px;color:#ffdda0;font-size:12px}\n.statusbar i{font-style:normal;color:#e7e9f5}\n.statusbar strong{font-weight:500}\n.badges{gap:3px;min-height:17px}\n.badges b{color:#f4ead8;border-radius:5px;background:#444d66;font-size:11px;line-height:16px;padding:1px 5px}\n.unit.dead{opacity:.56;filter:grayscale(.94)}\n.unit.dead .model{transform:rotate(-13deg) scale(.77);transform-origin:50% 100%}\n.unit.dim{opacity:.56}\n.unit.eligible .model i,.unit.acting .model i{background:#ffd47740;border:2px solid var(--gold);filter:none}\n.unit.eligible .unit-name,.unit.acting .unit-name{color:#ffe49b}\n.unit.hover-target.eligible .model .pawn,.unit.eligible:hover .model .pawn{filter:drop-shadow(0 0 16px #ffd667) brightness(1.2)}\n.unit:focus-visible{outline:2px dashed #ffdb94}\n.dashboard{min-height:0;display:flex;justify-content:flex-end;flex-direction:column;padding:0 2% 8px;position:relative;z-index:2}\n.prompt{position:relative;min-height:36px;gap:5px;margin-bottom:clamp(6px,1.25vh,14px);font-size:14px;color:var(--light)}\n.instruction{gap:6px;min-height:24px;text-align:center}\n.instruction b{color:var(--gold)}\n.instruction .tired{color:#ff947c}\n.forecast .i-sword{color:#ff8d7b}\n.forecast .i-shield{color:#91cffe}\n.previous,.owned{position:absolute;color:var(--muted);font-size:12px}\n.previous{right:0}\n.attack-receipt{flex-direction:column;align-items:flex-end;gap:1px;max-width:18%;text-align:right;font-size:13px;line-height:1.2}\n.attack-receipt span,.attack-receipt b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.attack-receipt b{color:#ffca89}\n.attack-receipt:hover{text-decoration:underline}\n.resources .attack-receipt{display:none}\n.owned{left:0;display:flex;gap:6px}\n.tiny-relic .art{border-radius:50%;border:2px solid #bb935e;width:30px}\n.playzone{flex:0 0 auto;gap:10px;min-height:0;position:relative}\n.hand{gap:clamp(6px,1vw,20px);flex:1;height:calc(var(--card)*1.46);min-width:0;align-items:center}\n.card{--accent:#eec379;position:relative;display:block;width:min(100%,var(--card,170px));aspect-ratio:1 / 1.46;min-width:0;flex-shrink:0;container-type:inline-size;padding:0;border:2px solid #0e0f1d;border-radius:10px 10px 13px 13px;box-shadow:0 3px 0 #090d17,0 7px 10px #060c1c64;background:var(--accent);font-weight:400;color:#271d1e;isolation:isolate;transition:transform .14s ease,filter .16s ease,box-shadow .16s ease;outline-offset:3px}\n.card-ink{position:absolute;inset:2.6%;border-radius:6px 6px 10px 10px;border:1.5px solid #372d31cd;background:linear-gradient(150deg,#fff2ce,#ebd1a6);padding:0 3%;display:flex;flex-direction:column;align-items:center;pointer-events:none;text-align:center}\n.card-ink>strong{width:100%;display:flex;align-items:center;justify-content:center;height:18%;padding-left:6%;font-size:11.2cqw;line-height:1.05;font-weight:900;color:#292332;white-space:nowrap;letter-spacing:.01em}\n.card-ink .cost{font-family:Georgia,serif;display:grid;place-items:center;position:absolute;left:-8.5%;top:-5%;border-radius:50%;width:26%;aspect-ratio:1;background:radial-gradient(circle at 50% 25%,#70d9e7,#236786 74%);color:#fff9d8;border:1.6cqw solid #222032;box-shadow:inset 0 0 0 1.3cqw #bcf3f3,0 2px #17163345;font-size:16cqw;line-height:1;text-shadow:0 1px 2px #1c3348;z-index:1}\n.illustration{width:100%;height:43%;overflow:hidden;background:#21212a;border:1.5cqw solid #332833;border-radius:4px;position:relative;display:flex;align-items:center;justify-content:center}\n.illustration .art{height:105%;width:auto;aspect-ratio:1;position:relative;z-index:1;box-shadow:0 0 17px 12px #0002}\n.illustration:before{content:\"\";position:absolute;inset:0;background:color-mix(in srgb,var(--accent),#191225 35%)}\n.illustration .gem-replay{position:absolute;z-index:2;top:5%;right:3%;padding:1.6cqw 3cqw;border-radius:2.7cqw;border:1px solid #ffe4a0;background:linear-gradient(#ffea9c,#ecad47);color:#3a2011;font-size:clamp(10px,8.4cqw,16px);line-height:1.1;font-weight:900;white-space:nowrap;box-shadow:0 1px 4px #210e0bcc}\n.card-type{font-size:7.2cqw;letter-spacing:.16em;color:#fff1cf;background:#392e35;padding:.4cqw 8cqw;border-radius:2cqw;line-height:1.3;transform:translateY(-45%);margin-bottom:-4%;z-index:2}\n.card .desc{font-size:clamp(11px,8.4cqw,15px);line-height:1.38;white-space:normal;display:flex;flex:1;flex-direction:column;justify-content:center;color:#251c20;font-weight:500;padding:0 1.5% 2%;text-wrap:pretty}\n.card .desc b{font-weight:900;color:#7e301c;display:contents}\n.card .desc{display:block;align-content:center}\n.card-label{color:#b2bfce;font-size:11px;position:absolute;top:calc(100% + 11px);font-family:var(--mono)}\n.hand .card{touch-action:pan-x;cursor:grab;transform-origin:50% bottom}\n.hand .card.unavailable{filter:saturate(.5) brightness(.68);cursor:default}\n@media(hover:hover){.hand .card:hover{z-index:8;transform:translateY(-3px) scale(1.05);box-shadow:0 0 0 2px #ffe0a2,0 14px 24px #0a112986}}\n.hand .card.chosen{z-index:9;transform:translateY(-7px) scale(1.03);box-shadow:0 0 0 3px #ffce69,0 8px 35px #fcbd4070}\n.hand .card.dragging{opacity:.23}\n.ghost{width:140px;position:absolute;left:0;top:0;transition:none;opacity:.96;pointer-events:none;z-index:200;box-shadow:0 8px 25px #0019}\n.ghost .card-label{display:none}\n.ghost[data-aim] .card-ink .card-type{max-width:97%;font-size:9cqw}\n.ghost .aim-values{display:flex;align-content:center;justify-content:center;flex-wrap:wrap;gap:2px 7px;font-size:9cqw;line-height:1.15;flex:1;width:100%;min-height:0;padding-bottom:6px}\n.ghost .aim-values span{white-space:nowrap}\n.ghost .aim-values span:only-child{font-size:11cqw}\n.ghost .aim-values b{font-size:1.14em;color:#732d16}\n.ghost .aim-values b.up{color:#116737}\n.ghost .aim-values b.down{color:#b12223}\n.ghost[data-aim=\"many\"] .illustration{display:none}\n.ghost[data-aim=\"many\"] .card-type{transform:none;margin:3px 0}\n.ghost[data-aim=\"many\"] .aim-values{font-size:8.3cqw}\n.unit .hp .aim-loss{background:#f5af45;border:0}\n.unit .hp .aim-loss.restored{background:#57ddb4}\n.unit .hp:has(.aim-loss){border-color:#ffcf78}\n.resources,.actions{flex-direction:column;align-self:center;gap:12px;width:clamp(112px,12vw,200px);flex-shrink:0}\n.energy-btn{flex-direction:column;gap:6px}\n.energy-btn small{font-size:13px;color:#d7e6f2;letter-spacing:.16em}\n.energy{width:clamp(67px,9vh,98px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(ellipse at 40% 3%,#4db5cc,#245775 62%,#172f54);border:3px solid #efc777;color:#fff4c6;box-shadow:0 4px #5f4135,inset 0 0 0 4px #132649,inset 0 0 0 5px #7abed1;font:bold clamp(28px,4.5vh,46px) Georgia;text-shadow:0 2px 3px #152e49}\n.energy .ico{fill:#ffdb80;width:31%;height:auto}\n.pile-btn,.undo{color:#cfdbf0;font-size:13px;min-height:27px;white-space:nowrap}\n.reserve-btn{color:#8ce9df;border:1px solid #5eadae88;border-radius:9px;background:#143344;min-height:30px;padding:3px 13px;font-size:13px;white-space:nowrap}\n.reserve-btn.active,.reserve-btn:hover{background:#1a665f;color:#fff5ce;border-color:#8ce9df}\n.actions.reservable{gap:7px}\n.hand .card.hold-option{box-shadow:0 0 0 2px #81e1da,0 0 16px #61e8da44;cursor:pointer}\n.hand .card.held{box-shadow:0 0 0 3px #79f7da}\n.hand .card.held:after{content:\"留\";position:absolute;z-index:4;top:17%;right:6%;background:#0e615c;color:#eaffef;border:1px solid #8ee8d3;border-radius:5px;font-size:clamp(11px,9cqw,16px);padding:1% 4%;font-weight:800}\n@media(max-width:800px){\n  .actions.reservable .reserve-btn{padding:3px 7px;font-size:12px}\n  .actions.reservable .end{width:87px;flex:0 1 32%}\n  .actions.reservable .undo,.actions.reservable .pile-btn{width:auto}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .actions.reservable{gap:3px}\n  .actions.reservable .reserve-btn{min-height:22px;font-size:11px;padding:1px 6px}\n  .actions.reservable .end{flex:none}\n}\n.end{width:100%;max-width:168px;padding:10px 6px;white-space:nowrap}\n.belt{justify-content:space-between;gap:20px;font-size:12px;color:#98abc4;padding:18px 0 0}\n.belt>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.belt .text-btn{font-size:12px;color:#c7d4ed;white-space:nowrap}\n.float{font:900 36px Georgia;position:absolute;color:#ff8c7d;text-shadow:0 2px 3px #230c0c,0 0 6px #230c0c;animation:lost 1.1s ease-out both}\n.float.heal{color:#98e896}\n.float.guard{color:#a2deff}\n@keyframes lost{0%{opacity:0;transform:translateY(15px) scale(.5)}15%{opacity:1;transform:scale(1.2)}65%{opacity:1}100%{opacity:0;transform:translateY(-65px)}}\n\n@media(min-width:801px){\n  .hand{gap:0}\n  .hand .card+.card{margin-left:min(1vw,(100% - var(--n) * var(--card)) / max(1,var(--n) - 1))}\n}\n/* Selection and debrief */\n.choosing{display:flex;flex-direction:column;padding:0}\n.choosing .hud{padding-top:10px;padding-bottom:10px}\n.selection{width:min(1100px,93%);margin:auto;display:flex;flex-direction:column;justify-content:center;gap:24px;max-height:calc(100dvh - 58px);padding:26px 0}\n.draft-title{justify-content:space-between;gap:10px}\n.draft-title>div{gap:16px}\n.draft-title .pawn{width:74px}\n.draft-title p,.blessings>p{color:var(--muted);font-size:14px;margin-top:4px}\n.draft-title button{white-space:nowrap}\n.draft-controls{gap:16px;min-height:50px}\n.draft-controls .primary{min-width:176px}\n.offer{--card:clamp(160px,19vw,222px);gap:clamp(15px,3vw,45px);padding:12px 10px 18px}\n.offer.many{--card:163px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px;justify-items:center;align-items:start;overflow:auto}\n.offer .card:hover:enabled{transform:translateY(-5px);box-shadow:0 0 0 2px var(--gold),0 10px 10px #060c1c64}\n.card.picked{box-shadow:0 0 0 3px #ffe696}\n.card.picked:after{content:\"✓\";position:absolute;right:-4%;top:-3%;width:22%;aspect-ratio:1;background:var(--gold);color:#141f32;font-size:14cqw;border-radius:50%;font-weight:900;line-height:1.5}\n.blessings{text-align:center}\n.blessings h2{display:block;color:var(--gold);font-size:28px}\n.boons{gap:22px}\n.boons .relic{width:27%;flex-direction:column;text-align:center;align-self:stretch;padding:36px 22px;background:linear-gradient(#27374c,#142035)}\n.boons .relic:hover{border-color:var(--gold);transform:translateY(-5px)}\n.boons .art{width:min(96px,100%)}\n.results{padding:20px}\n.summary{padding:28px 32px;text-align:center;max-width:700px;width:100%;margin:auto}\n.summary>.ico{color:var(--gold)}\n.summary h1{font:600 50px var(--serif);letter-spacing:.15em;color:var(--gold);margin:8px}\n.summary h1.no-win{color:#d1dbe7}\n.summary p{font-size:14px;color:var(--muted)}\n.table{margin:22px 0;text-align:left;background:#10192bc4;border-radius:12px;padding:10px 18px;font-size:14px}\n.tr{display:grid;grid-template-columns:2.4fr repeat(4,1fr);align-items:center;text-align:center;padding:6px 0;font-variant-numeric:tabular-nums}\n.tr+.tr{border-top:1px solid var(--edge)}\n.tr:first-child{color:#bfcae0;font-size:13px}\n.tr .pawn{width:42px;margin-right:10px}\n.tr span:first-child{display:flex;align-items:center;text-align:left;min-width:0}\n.tr span b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}\n.tr.won{color:var(--pale)}\n.result-links,.result-actions{gap:16px;justify-content:center;flex-wrap:wrap}\n.result-actions{margin-top:20px}\n@media(min-width:801px) and (max-height:760px){\n  .board{--card:clamp(113px,min(17.9vh,11vw),135px)}\n  .belt{padding-top:14px}\n  .dashboard{padding-bottom:2px}\n  .unit-foot{gap:2px}\n  .prompt{min-height:22px;font-size:13px}\n}\n@media(min-width:801px) and (max-height:620px){\n  .belt{display:none}\n  .dashboard{padding-bottom:20px}\n  .board{--card:105px;--top:48%}\n  .prompt{font-size:12px;min-height:22px;margin-bottom:4px}\n  .unit-foot{gap:2px}\n}\n@media(max-width:970px){\n  .previous{display:none}\n  .board{--card:120px}\n  .resources,.actions{width:98px}\n  .unit .meters{gap:3px}\n  .meters b{padding:4px 6px}\n}\n@media(max-width:800px){\n  .board{--top:48%;--head:55px;--card:clamp(117px,17vh,145px);--stage:min(23vh,28vw)}\n  .board.four{--stage:min(22vh,20vw)}\n  .scenery{background-size:100% 94%,100% 94%;background-repeat:no-repeat}\n  .hud{padding:0 12px;min-height:52px}\n  .hud>div{gap:7px}\n  .hud .tool{width:31px;height:31px}\n  .hud .ico{width:17px}\n  .hud .text-btn span,.mode small,.round-title i{display:none}\n  .round-title{font-size:17px}\n  .timer{top:calc(100% + 13px);padding:3px 9px}\n  .field{width:97%}\n  .unit-name{font-size:12px;padding:1px 2px}\n  .unit{max-width:90%}\n  .multi .unit{max-width:98%}\n  .unit-foot{gap:2px;width:98%}\n  .unit .meters{font-size:13px}\n  .unit .badges b{font-size:10px}\n  .multi .unit .meters{flex-wrap:wrap;gap:3px;min-height:23px}\n  .multi .meters b{padding:3px 4px;font-size:11px}\n  .multi .meters .ico{width:13px;height:13px}\n  .multi .meters b em{font-size:10px}\n  .multi .statusbar{gap:4px;font-size:10px}\n  .multi .badges{flex-wrap:wrap}\n  .multi .unit-name{max-width:95%;font-size:11px}\n  .multi .statusbar .i-sword{display:none}\n  .multi .statusbar strong:nth-child(3){display:none}\n  .multi .versus{display:none}\n  .owned{display:none}\n  .dashboard{padding:0}\n  .playzone{padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0}\n  .resources,.actions{flex-direction:row;width:auto;justify-content:flex-start;padding:4px 12px;gap:12px}\n  .energy-btn{flex-direction:row}\n  .energy-btn small{display:none}\n  .energy{width:48px;font-size:24px;border-width:2px}\n  .actions{justify-content:flex-end}\n  .actions .end{font-size:14px;min-height:41px;width:100px}\n  .pile-btn,.undo{font-size:12px;gap:4px}\n  .hand{grid-row:2;grid-column:1/3;overflow-x:auto;overflow-y:hidden;justify-content:safe center;gap:10px;padding:12px 16px 14px;box-sizing:content-box;scrollbar-width:thin;overscroll-behavior-x:contain}\n  .hand .card.chosen,.hand .card:hover{transform:translateY(-5px)}\n  .card-label{display:none}\n  .belt{padding:3px 10px;gap:10px}\n  .belt>span,.belt .text-btn{font-size:11px}\n  .prompt{padding:0 10px;font-size:12px;min-height:22px;margin:0 0 4px}\n  .instruction{flex-wrap:wrap}\n  .selection{gap:12px;padding:16px 0 18px}\n  .draft-title .pawn{width:54px}\n  .draft-title h2{font-size:18px}\n  .draft-title p{font-size:12px}\n  .draft-title .secondary{font-size:13px;padding:6px 10px}\n  .offer.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}\n  .offer{--card:27vw;gap:11px}\n  .boons{gap:10px}\n  .boons .relic{width:32%;padding:22px 14px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board{--top:43%;--head:52px;--stage:min(23vh,40vw);--card:clamp(117px,17.5vh,155px)}\n  .board.multi{--stage:min(22vh,29vw)}\n  .board.four{--stage:21.5vw}\n  .scenery{background-size:100% 84%,auto 84%;background-position:center top}\n  .hud .mode{font-size:12px}\n  .mode>.ico{display:none}\n  .multi .unit .meters{height:44px;align-content:flex-end}\n  .unit-foot{top:calc(100% + 3px)}\n  .unit .badges{gap:2px}\n  .unit .badges b{font-size:9px;padding:0 2px}\n  .hp{height:19px}\n  .hp b{font-size:11px}\n  .resources,.actions{padding:4px 8px;gap:7px}\n  .actions{grid-column:1/3;justify-content:space-between}\n  .resources{grid-column:1/3;grid-row:1;justify-content:space-between;padding-inline:12px}\n  .resources .attack-receipt{display:flex;position:static;align-items:center;min-width:0;max-width:44%;font-size:11px}\n  .actions .end{flex:0 0 43%;max-width:200px}\n  .energy-btn small{display:block}\n  .actions .pile-btn,.actions .undo{width:25%}\n  .hand{padding-bottom:10px}\n  .belt{padding-bottom:env(safe-area-inset-bottom)}\n  .belt>span{font-size:10px}\n  .prompt{position:relative;width:100%;margin-bottom:3px;min-height:20px}\n  .prompt,.forecast{font-size:11px}\n  .selection{max-height:calc(100dvh - 54px);overflow:auto;justify-content:safe center}\n  .offer:not(.many){display:grid;grid-template-columns:1fr 1fr;--card:min(39vw,27vh);justify-items:center;overflow:auto;gap:12px;min-height:0}\n  .offer:not(.many) .card:last-child{grid-column:1/3}\n  .offer.many{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .boons{flex-direction:column}\n  .boons .relic{flex-direction:row;width:100%;padding:14px;text-align:left}\n  .boons .art{width:60px}\n  .draft-title .pawn{display:none}\n  .draft-title h2{font-size:15px}\n  .draft-controls{gap:10px}\n  .draft-controls button{padding:8px 14px;font-size:14px}\n  .results{padding:12px}\n  .summary{padding:22px 12px}\n  .table{padding:8px;font-size:12px}\n  .tr{grid-template-columns:minmax(0,2.8fr) repeat(4,1fr)}\n  .tr .pawn{width:30px;margin-right:5px}\n  .tr>span{min-width:0;font-size:12px}\n  .result-actions{gap:8px}\n  .result-actions button{font-size:13px;padding:7px 10px;min-height:38px}\n}\n@media(max-height:735px) and (max-width:600px) and (orientation:portrait){\n  .board{--top:40%;--card:clamp(106px,17vh,124px)}\n  .scenery{background-size:100% 78%,auto 78%}\n  .belt{display:none}\n  .actions{padding-bottom:8px}\n  .energy{width:38px;font-size:20px}\n  .board.multi .unit-top{gap:1px}\n  .hand{padding-top:8px}\n  .unit .badges{min-height:13px}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board{--head:40px;--top:45%;--stage:24vh;--card:clamp(90px,24.5vh,112px)}\n  .hud{min-height:38px}\n  .hud>div{gap:9px}\n  .round-title{font-size:15px}\n  .hud .tool{width:28px;height:28px}\n  .timer{position:static;transform:none;padding:0}\n  .scenery{background-size:100% 88%,100% 88%}\n  .unit-top{gap:0}\n  .unit{gap:1px}\n  .unit-name{font-size:11px;line-height:14px}\n  .unit .meters,.multi .unit .meters{min-height:20px;gap:3px}\n  .unit .meters b{padding:2px 4px;font-size:10px}\n  .unit .meters .ico{height:12px;width:12px}\n  .unit .model{height:min(24vh,calc(100% - 36px))}\n  .unit-foot{gap:0;top:100%}\n  .hp{height:16px;max-width:150px}\n  .hp b{font-size:10px}\n  .statusbar{font-size:10px}\n  .unit .badges{position:absolute;top:15px;left:0}\n  .unit .badges b{font-size:9px;line-height:12px}\n  .dashboard{padding:0 4px}\n  .playzone{display:flex}\n  .hand{padding:8px;box-sizing:content-box;justify-content:safe center;gap:6px;overflow-x:auto;overflow-y:hidden}\n  .hand .card+.card{margin:0}\n  .hand .card:hover,.hand .card.chosen{transform:translateY(-3px)}\n  .card-label,.previous,.owned,.belt{display:none}\n  .prompt{font-size:11px;line-height:1.05;min-height:17px;margin-bottom:0}\n  .instruction{min-height:16px}\n  .energy{width:48px;font-size:21px}\n  .energy-btn small{display:none}\n  .resources,.actions{flex-direction:column;width:87px;gap:7px;padding:4px 1px}\n  .actions .end{font-size:13px;width:85px;min-height:35px;padding:5px}\n  .undo,.pile-btn{min-height:19px;font-size:11px}\n  .card .desc{font-size:9.5px}\n  .selection{gap:6px;padding:8px 0}\n  .draft-title .pawn{display:none}\n  .draft-title p{display:none}\n  .offer{--card:min(26vh,20vw)}\n  .draft-controls button{font-size:13px;min-height:34px}\n  .selection .boons{overflow:auto;min-height:0}\n  .boons .relic{padding:8px 10px;gap:3px}\n  .boons .art{width:44px}\n  .boons .relic p{font-size:12px}\n}\n\n/* Keep intrinsic hand/scroll width out of the single-column board layout. */\n.board{grid-template-columns:minmax(0,1fr)}\n.field,.dashboard,.playzone,.prompt,.belt,.hand{min-width:0}\n@media(max-width:800px) and (orientation:portrait){\n  .playzone{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .hand{width:100%;box-sizing:border-box;height:calc(var(--card)*1.46 + 30px)}\n  .unit .model{width:min(100%,var(--stage));height:auto;aspect-ratio:1}\n  .unit .model .pawn{width:100%;height:auto;aspect-ratio:1}\n  .field .side{gap:2px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board{--top:clamp(235px,calc(100dvh - 425px),46%);--card:clamp(112px,16.4vh,150px)}\n  .scenery{height:calc(var(--top)*1.97);background-size:100% 100%,auto 100%}\n  .board.four .field{width:99%}\n  .field .side{margin:0 2px}\n  .field .unit-foot{width:95%}\n  .unit .badges{line-height:11px}\n  .unit .badges b{line-height:12px}\n  .multi .unit-name{font-size:10.5px}\n  .instruction{line-height:1.4;min-height:17px}\n  .prompt{min-height:18px}\n  .energy{width:39px}\n  .playzone .energy-btn,.playzone .actions{font-size:12px}\n  .playzone .hand{padding:8px 12px;height:calc(var(--card)*1.46 + 21px)}\n}\n@media(max-width:600px) and (max-height:740px) and (orientation:portrait){\n  .board{--top:40%;--card:clamp(100px,16.4vh,119px)}\n  .energy{width:34px;font-size:19px}\n  .playzone .actions{padding-top:0;padding-bottom:6px}\n  .actions .end{min-height:36px}\n  .hand .card .desc{font-size:10px}\n}\n@media(max-width:600px) and (max-height:610px) and (orientation:portrait){\n  .board{--top:38%;--card:99px;overflow-y:auto;min-height:550px}\n  .board .unit-top .meters{min-height:20px;height:auto}\n  .unit .badges{display:none}\n  .instruction{font-size:10px}\n  .board .unit .model{width:min(100%,98px)}\n  .hud .tool{width:28px}\n  .hud>div{gap:3px}\n}\n\n.card-type.live{background:#155269;color:#f7ffff;font-size:8cqw;font-weight:700;letter-spacing:.02em;line-height:1.2;white-space:nowrap;padding:.6cqw 6cqw}\n.unit .mark,.unit.marked .unit-name{color:#ffe18d}\n.mark .ico{vertical-align:-2px;margin-right:2px}\n.unit.marked .model i{background:#ffb93d40;border:2px dashed #ffc56e}\n.unit .badges b.planned{background:#793f43;color:#fff0ce}\n.card-ink .desc.long{font-size:min(8.1cqw,14.5px);line-height:1.27}\n@media(max-width:600px){.unit .mark .ico{display:none}.unit.marked .unit-name{padding:1px 2px}.multi .unit .badges{max-height:30px;overflow:hidden}}\n\n.hand .card.discarding{box-shadow:0 0 0 2px #ff936f,0 0 18px #ff816566;cursor:pointer}\n.card-ink>strong.small-name{font-size:8cqw;white-space:normal;line-height:1.02;padding-left:18%}\n.paint{position:relative;display:grid;place-items:center;width:100%;height:100%;color:#ffdb9a;background:radial-gradient(ellipse at 52% 60%,#61363a,#291e31)}\n.paint .ico{height:78%;width:70%;stroke-width:1.6;filter:drop-shadow(2px 3px #090e2677)}\n.paint-shield{color:#b0efff;background:radial-gradient(ellipse at 45% 60%,#36789b,#1a2741)}\n.paint-deck,.paint-bolt{color:#afe8c4;background:#26574d}\n.paint-lock{color:#dcc4fb;background:#392e50}\n.paint-heart{color:#ffa393;background:#52253b}\n.paint-swords{color:#ffdb9a;background:#833d38}\n\n.card-index{display:grid;grid-template-columns:minmax(140px,1fr) auto;align-items:center;gap:8px 14px;margin-top:12px;min-height:0;grid-template-rows:auto minmax(0,1fr)}\n.card-index #card-search{padding:7px 12px;border-radius:8px;min-height:35px;font-size:14px;max-width:380px;width:100%}\n#card-results{display:contents}\n.index-nav{display:flex;gap:12px;align-items:center;margin-left:auto}\n.index-nav .text-btn{min-width:24px}\n.index-nav small,.index-nav span{font-size:13px}\n.index-nav button:disabled{opacity:.25}\n.card-index .gallery,.card-index .offer,.index-empty{grid-column:1/-1;justify-self:stretch;min-width:0;width:100%;margin-inline:0}\n.energy-btn .compact-kit{display:none}\n@media(max-width:850px) and (orientation:portrait){\n  .energy-btn .compact-kit{display:inline-block;color:#ffe0a5;white-space:nowrap;font-size:12px;letter-spacing:0}\n  .energy-btn:has(.compact-kit) .energy-name{display:none}\n}\n.deckbuilder{margin:0;min-height:0}\n.deckbuilder .offer{margin:0;min-height:0;align-self:stretch;align-content:start}\n.index-tile{width:100%;max-width:163px;display:flex;flex-direction:column;align-items:center;gap:8px}\n.index-tile>div{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:12px;color:var(--muted);min-height:30px}\n.index-tile .in-deck{box-shadow:0 0 0 3px #ffd888}\n.index-tile .card.in-deck:disabled{opacity:.93}\n.index-tile .remove-card{color:#f7d4b5;border:1px solid #bda08244;background:#303545;border-radius:6px;padding:4px 8px}\n.index-tile .remove-card:hover{background:#58373b;border-color:#efba8e}\n.selection:has(.deckbuilder){gap:12px}\n@media(max-width:560px){\n .card-index{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr);gap:5px}\n .index-nav{margin:0;justify-content:space-between}\n .index-nav button,.index-nav small{font-size:13px}\n .index-tile>div{gap:4px}\n .index-tile .remove-card{padding:5px 10px}\n .selection:has(.deckbuilder){gap:7px}\n}\n@media(max-height:540px) and (orientation:landscape){\n .selection:has(.deckbuilder){padding-block:3px;gap:3px}\n .selection:has(.deckbuilder) .draft-title h2{font-size:15px}\n .selection:has(.deckbuilder) .draft-controls{min-height:38px}\n .index-tile{max-width:120px}\n}\n\n/* Supplied card collection, inspection sheet and mid-turn decisions. */\n.card-ink .star-price{position:absolute;z-index:2;top:17%;left:-8%;padding:1% 4%;border-radius:6px;background:#593f20;border:1.4cqw solid #ffd974;box-shadow:0 2px #271d1e56;color:#ffec86;line-height:1.1;font-weight:800;font-size:11.5cqw}\n.card-ink .cost.altered{color:#c0ff8c}\n.card-ink.upgraded>strong{color:#386537}\n.card-ink .desc.long{font-size:min(7.5cqw,13.5px);line-height:1.18}\n.card-ink .desc.very-long{font-size:min(7.1cqw,12.5px);line-height:1.15}\n.card-ink:has(.very-long) .illustration{height:37%}\n.card-ink .desc{overflow:hidden}\n.card-ink .card-type{white-space:nowrap;padding-inline:min(4cqw,9px);max-width:105%;overflow:hidden;text-overflow:ellipsis}\n.galleries .card,.gallery button.card,.choices button.card{cursor:pointer}\n.gallery button.card:hover,.choices button.card:hover{box-shadow:0 0 0 2px var(--gold),0 5px 16px #0808148c}\n.source-tabs .pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:start}\n.source-tabs .pills button{flex:0 0 auto;min-width:0;padding:7px 11px}\ndialog.card-detail{border:1px solid #8b8b97;border-radius:17px;color:var(--paper);width:min(650px,96vw);margin:auto;padding:0;max-height:93dvh;position:fixed;inset:0;overflow:hidden}\ndialog.card-detail:not([open]){display:none}\ndialog.card-detail::backdrop{background:#050a16d9}\n.card-detail header{display:flex;align-items:center;justify-content:space-between}\n.card-detail header small{font-size:15px;font-weight:400;color:var(--muted)}\n.card-detail p{font-size:14px;line-height:1.6;margin-bottom:12px}\n.card-detail .dialog-scroll>small{display:block;color:var(--muted);margin-top:10px}\n.card-detail .card-meta{margin-top:0;color:var(--gold)}\n.compare{display:flex;justify-content:space-around;gap:18px}\n.compare:not(:has(p)){margin-bottom:18px}\n.compare>div{flex:1;max-width:270px;display:flex;flex-direction:column;align-items:center;gap:12px}\n.compare .card{width:min(100%,192px);cursor:default}\n.compare h3,.card-detail p b{color:var(--gold)}\n.compare h3{text-align:center}\n.compare h3 small{display:block;margin-top:4px;color:#9fdcfc;font-size:13px;font-weight:500}\n.compare p{margin:0 0 13px;text-align:center;color:var(--paper)}\n.card-detail .change-note{padding:10px 14px;background:#473b3b;border-radius:8px}\n.relations{display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n.relations button{padding:5px 11px;min-height:36px}\n.card-detail .variants p{margin:0 0 6px}\n.kit-panel{border-block:1px solid var(--edge)}\n.role-meter,.badges b.resource-badge{color:#ffe1a9;background:#2f2938;border:1px solid #bf9a5b77;border-radius:6px}\n.role-meter{font-size:12px;padding:4px 9px;max-width:18vw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.unit .badges{flex-wrap:wrap;align-content:flex-start}\n.model .pet{position:absolute;font-style:normal;bottom:4%;right:0;z-index:3;border:2px solid #30284f;background:#ab90d6;color:#200e34;padding:3px 8px 4px;border-radius:16px;font-size:12px;white-space:nowrap;font-weight:bold}\n.choice-stage{position:absolute;inset:56px 0 0;z-index:10;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#090e1ead;padding:12px;min-height:0}\n.choice-stage .panel{display:flex;flex-direction:column;padding:18px;width:min(1080px,100%);max-height:100%;overflow:hidden;min-height:0;align-self:center}\n.choice-stage header,.choice-stage header>div:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px}\n.choice-stage header{margin-bottom:12px}\n.choice-stage h2{font-size:20px;line-height:1.2}\n.choice-stage small{color:var(--muted)}\n.choice-stage .primary,.choice-stage .secondary{min-height:38px;font-size:14px;padding:7px 14px;white-space:nowrap}\n.choices{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:24px 14px;overflow:auto;min-height:0;padding:10px 8px 28px;--card:clamp(135px,21vh,175px)}\n@media(max-width:850px){\n .source-tabs .pills button{font-size:12px;padding:6px 9px}\n .card-detail .compare{gap:9px}\n .card-detail .compare h3,.card-detail header h2{font-size:16px}\n .card-detail header small,.card-detail p{font-size:13px}\n .choice-stage{inset:46px 0 0;padding:6px}\n .choice-stage .panel{padding:10px}\n .choice-stage h2{font-size:16px}\n .choice-stage header{margin-bottom:6px}\n .choice-stage .secondary,.choice-stage .primary{min-height:32px;font-size:12px;padding:6px 10px}\n .choices{--card:min(39vw,150px);gap:14px 12px;padding:9px}\n .choices .card-label{display:none}\n .model .pet{font-size:10px;padding:1px 4px}\n .role-meter{font-size:10px;padding:3px 4px}\n}\n@media(max-width:680px),(max-height:520px){\n .owned .role-meter{display:none}\n .unit .badges b.resource-badge{font-size:9px;line-height:1.05;padding:1px 2px}\n .card-detail .dialog-scroll{padding:12px}\n}\n\n.deck-library h3{font-size:16px;color:var(--gold);margin:16px 0 5px}\n.deck-library h3:first-child{margin-top:0}\n.deck-library p,.deck-library small{font-size:14px;color:#c9d6e5;line-height:1.6;overflow-wrap:anywhere}\n.deck-library small{font-size:13px;display:block;color:var(--muted)}\n.deck-line,.deck-entry>div,.deck-entry span{display:flex;gap:10px;align-items:center}\n.deck-line{margin:12px 0}\n.deck-line input{flex:1}\n.deck-library .primary,.deck-library .secondary{font-size:14px;min-height:40px;min-width:64px;padding:7px 14px}\n.deck-entry{border-top:1px solid var(--edge);padding-top:12px;margin-top:12px}\n.deck-entry>div{justify-content:space-between;margin-bottom:5px;flex-wrap:wrap}\n.deck-entry span{margin-left:auto}\n.deck-entry b{overflow-wrap:anywhere}\n.deck-entry .text-btn{font-size:13px;min-height:36px}\n@media(max-width:600px){\n .selection:has(.deckbuilder) .draft-controls{gap:6px}\n .selection:has(.deckbuilder) .draft-controls button{min-width:0;padding-inline:10px;white-space:nowrap;font-size:13px}\n .selection:has(.deckbuilder) .draft-controls .ico{display:none}\n .deck-line{gap:6px}\n .deck-line input{font-size:14px;padding:5px 7px}\n .deck-line button.secondary,.deck-line button.primary{padding:7px}\n}\n\n/* Committed intentions and the result of ending the turn now. */\n.exchange{\n  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;\n  width:clamp(236px,23vw,324px);max-height:98%;z-index:1;padding:8px 14px 12px;\n  color:#fff4db;background:linear-gradient(145deg,#17243be8,#101a2edd);\n  border:1px solid #c8d7ef70;border-radius:12px;box-shadow:0 5px 18px #0d1b2c24;\n  text-align:center;font-variant-numeric:tabular-nums\n}\n.exchange-grid{display:grid;grid-template-columns:1fr repeat(3,1.1fr);align-items:center;gap:7px 3px}\n.exchange-grid small{font-size:clamp(12px,.95vw,15px);color:#bccde4;padding-bottom:5px;border-bottom:1px solid #8c9cb650}\n.exchange-grid>span{font-size:clamp(12px,1.02vw,16px);color:#ffdc9b;font-weight:bold}\n.exchange-grid b{font-size:clamp(16px,1.27vw,22px);line-height:1.1}\n.exchange-grid .received{color:#ffdec0}\n.exchange-grid .guarded,.forecast b.blue{color:#90dcff}\n.exchange-grid .lost,.forecast .red,.forecast .loss,.statusbar .net-loss{color:#ff9b88;font-weight:800}\n.exchange-grid .saved,.forecast .safe{color:#94e8c8}\n.exchange-grid .pending{font-size:13px;color:#c3d0e2}\n.unit .meters{font-variant-numeric:tabular-nums;max-width:100%}\n.meters b{white-space:nowrap}\n.statusbar .echo-now{display:none}\n.hp .hp-loss{position:absolute;inset-block:0;display:block;background:repeating-linear-gradient(-55deg,#9a3135 0 4px,#e8755b 4px 7px);border-left:1px solid #ffe19b}\n.hp b{font-weight:800;text-shadow:0 1px 2px #020710,0 0 4px #000b}\n.badges .toxin{color:#d9ffb3;background:#344d38}\n.forecast{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px clamp(9px,1.5vw,22px);color:#dde7f8;font-variant-numeric:tabular-nums}\n.forecast>span,.forecast>strong{white-space:nowrap}\n.forecast>b,.forecast>span>b{font-size:1.18em;margin-left:2px}\n.forecast strong{font-size:1.08em}\n.forecast .after{font-weight:700;color:#fff1ce}\n.prompt .after.unchanged,.board:has(.prompt .forecast) .mine .net-loss{display:none}\n/* On smaller screens the prompt is the only complete forecast. */\n@media(min-width:741px) and (min-height:421px){\n  .field:has(.exchange)+.dashboard .forecast-base{display:none}\n}\n.info .forecast{display:flex;justify-content:flex-start;gap:6px 14px}\n.info .intent-note{font-weight:700;color:#ffe3ac}\n@media(min-width:981px){\n  .prompt>.instruction{max-width:62%;font-size:clamp(14px,1.08vw,18px)}\n  .previous{max-width:18%;text-align:right;line-height:1.2}\n}\n@media(max-height:640px){\n  .exchange{padding:8px 10px}\n  .exchange-grid{gap:5px}\n}\n@media(max-width:980px){\n  .board .meters b{font-size:12px;padding:3px 6px}\n  .board.multi .meters b{font-size:11px;padding:3px 4px}\n  .board.multi .meters .ico{display:none}\n  .exchange{width:min(24vw,202px);padding:10px}\n  .exchange-grid{gap:6px 2px}\n  .exchange-grid small,.exchange-grid span{font-size:11px}\n  .exchange-grid b{font-size:15px}\n}\n@media(max-width:740px),(max-height:420px){\n  .exchange{display:none}\n  .statusbar .echo-now{display:inline-flex;color:#ffdc9b;font-weight:700}\n  .statusbar:has(.echo-now) i{min-width:0;overflow:hidden;text-overflow:ellipsis}\n  .board .meters b,.board.multi .meters b{font-size:11px;padding:3px 4px}\n  .board .meters .ico{display:none}\n  .forecast{gap:3px 10px}\n  .board .unit-top{gap:3px}\n  .board .unit .meters{gap:3px;min-height:21px}\n  .board .hp b{font-size:10px}\n  .board.multi .meters{flex-direction:column;flex-wrap:nowrap;height:43px;justify-content:flex-end}\n  .board.multi .meters b{font-size:10px;line-height:1;padding:3px 4px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 73px))}\n}\n@media(max-width:440px){\n  .board .meters b{font-size:10px}\n  .board.four .unit-foot{width:99%}\n  .board.four .hp b{font-size:9px}\n  .board .forecast{font-size:11px;gap:3px 8px}\n  .board .forecast .after{display:none}\n  .board .statusbar{gap:5px;font-size:11px}\n}\n@media(max-height:440px) and (orientation:landscape){\n  .board.multi .meters{height:20px;flex-direction:row;justify-content:center}\n  .board.multi .unit .model{height:min(22vh,calc(100% - 45px))}\n  .board .meters b{font-size:10px}\n  .board .unit-top{gap:1px}\n}\n\n/* The round number opens the timeline. Nothing blocks the next input. */\n.round-link{font:inherit;color:inherit;padding:2px 4px;letter-spacing:inherit}\n.round-link:hover{color:white;text-decoration:underline;text-underline-offset:4px}\n.exchange.delayed{width:clamp(244px,23vw,322px);padding-top:9px}\n.time-label{display:flex;align-items:center;justify-content:space-between;font-size:clamp(12px,1vw,15px);color:#ffdc94;font-weight:700;margin-bottom:6px}\n.round-detail>div{border:1px solid #7da7ce55;background:#16263b;padding:12px 16px;border-radius:10px;margin:0 0 10px}\n.round-detail>div:first-child:not(:only-child){background:#131e32}\n.round-detail>div:last-child{background:#302839;border-color:#d19a5652}\n.round-detail h3{font-size:16px;color:#ffdc94;margin:0 0 8px}\n.round-detail p{font-size:14px;line-height:1.6;color:#e5eaf1}\n.round-detail .forecast{justify-content:start;gap:4px 12px}\n@media(max-width:980px){\n  .exchange.delayed{width:min(28vw,228px);padding:8px}\n  .time-label{font-size:11px}\n}\n@media(max-width:740px),(max-height:420px){\n  .board.echo .forecast{max-width:100%;align-items:center;justify-content:center}\n  .board.echo .unit .meters b{font-size:10px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board.echo .forecast{display:flex;gap:3px 8px;max-width:340px}\n  .board.echo{--top:clamp(208px,calc(100dvh - 452px),42%)}\n  .board.echo .scenery{height:calc(var(--top)*1.96)}\n  .board.echo .unit .model{width:min(97%,var(--stage),calc(var(--top) - 30px))}\n}\n@media(max-width:600px) and (max-height:710px) and (orientation:portrait){\n  .board.echo{--top:37%;--stage:32vw}\n  .board.echo.four{--stage:21vw}\n  .board.echo .unit .model{width:min(94%,var(--stage),calc(37dvh - 110px))}\n  .board.echo .unit .meters b{padding-inline:3px}\n}\n@media(max-height:500px){\n  .exchange.delayed .time-label{margin-bottom:3px}\n}\n\n.exchange .mod-note{display:block;color:#d4c9ff;font-size:12px;margin-top:6px;line-height:1.25}\n.unit .badges .pet-block{color:#f1eaff;background:#644896}\n.exchange.delayed:has(.mod-note){padding-bottom:8px}\n@media(max-width:980px),(max-height:600px){\n  .exchange .mod-note{font-size:11px;line-height:1.2;margin-top:4px}\n}\n\n/* Current settlement and public card sequences. */\n.intent-button{\n  gap:5px;min-height:33px;padding:5px 10px;background:#314158;color:#ffdfa5;font-size:14px;\n  border:1px solid #947e5e;border-radius:7px;white-space:nowrap;font-weight:600\n}\n.intent-button:hover{background:#614c50;border-color:#ffda92}\n.exchange .strike-source,.exchange .guard-source{line-height:1.35;font-size:clamp(12px,.92vw,14px);overflow-wrap:anywhere}\n.exchange .strike-source{border-top:1px solid #8c9cb650;padding-top:7px;margin-top:8px;color:#ffccb2}\n.exchange .guard-source{color:#a3deff;margin-top:3px}\n.peek-current{pointer-events:auto;min-height:30px;font-size:clamp(11px,.94vw,14px);padding:4px 2px;gap:4px;color:#c4defd;font-weight:500}\n.peek-current:hover{text-decoration:underline;text-underline-offset:3px}\n@media(max-width:1040px){\n  .hud>div{gap:8px}\n  .round-title i{width:28px}\n  .intent-button{font-size:13px;padding:4px 8px}\n  .exchange .guard-source,.exchange .strike-source{font-size:11px}\n  .peek-current .ico{display:none}\n}\n@media(max-width:765px){\n  .board .hud .tool[data-act=\"guide\"]{display:none}\n  .intent-button{font-size:12px;min-height:29px;padding:3px 6px}\n  .intent-button .ico{display:none}\n  .board .hud .mode{font-size:12px}\n  .board .hud>div{gap:5px}\n}\n@media(max-width:420px){\n  .board .hud{padding:0 7px}\n  .board .hud .mode .ico{display:none}\n  .board .hud .tool,.board .hud .text-btn{width:26px}\n  .board .hud>div{gap:3px}\n  .board .round-title{font-size:15px}\n  .intent-button{font-size:11px}\n}\n@media(max-width:350px){.board .hud .text-btn[data-act=\"log\"]{display:none}}\n@media(max-height:635px),(max-width:980px){\n  .exchange .time-label{margin-bottom:4px}\n  .exchange .guard-source{display:none}\n  .exchange .strike-source{padding-top:4px;margin-top:5px}\n  .exchange:has(.mod-note) .strike-source{display:none}\n  .peek-current{min-height:25px}\n}\n@media(max-height:510px){\n  .exchange .strike-source{display:none}\n  .exchange .mod-note{display:none}\n  .exchange-grid{gap:3px}\n}\n\n/* Ordered plays, targets and arithmetic. Long card names always wrap. */\n.orders,.round-detail,.settled{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:text}\n.orders h3,.settled summary{color:#ffdc94;font-size:16px;line-height:1.45}\n.orders h3{margin:15px 0 7px}\n.orders .arrival{border:1px solid #5893b8;border-radius:10px;padding:11px 14px;background:#112a43}\n.orders .arrival h3{margin:0 0 5px}\n.orders .arrival p,.waiting-orders,.settled p,.log-seat{font-size:13px;line-height:1.6;color:#cbd8ea}\n.orders .arrival .forecast{justify-content:start;font-size:15px;gap:6px 12px;margin-bottom:4px;color:#ffefcb}\n.order-group,.settled{border:1px solid #4a607a;border-radius:10px;background:#101e33;margin:6px 0 12px;padding:10px 12px}\n.order-group>header,.order-title,.brief-play{display:flex;align-items:center;gap:5px 8px;flex-wrap:wrap}\n.order-group>header{justify-content:space-between;color:#c0d1e9;font-size:13px}\n.order-group h4,.settled h4,.log-seat h4{font-size:14px;color:#efe6cd;margin:0;line-height:1.55}\n.order-group>p{font-size:13px;margin-top:4px;color:#adbfda}\n.order-group .order-total,.order-total b{font-size:15px;color:#ffc1ab;font-weight:700}\n.order-card{width:100%;margin-top:7px;background:#20334e;border:1px solid #384c69;display:grid;grid-template-columns:22px 42px minmax(0,1fr);align-items:center;gap:9px;border-radius:8px;color:#d9e3f4;padding:8px;text-align:left;line-height:1.4;white-space:normal}\nbutton.order-card:hover,button.order-card:focus-visible{background:#2a415f;border-color:#ffda92}\n.order-card .art{width:42px;border-radius:6px;border:1px solid #c2a47199}\n.order-no,.brief-play i{display:inline-flex;justify-content:center;align-items:center;flex:none;font-style:normal;color:#ffd895;background:#152339;border:1px solid #687989;border-radius:50%;font-size:12px;width:22px;height:22px}\n.order-body{display:grid;gap:3px;font-size:13px;min-width:0}\n.order-title b,.packet-line b{color:#ffdfaa;font-size:15px}\n.order-title small{color:#9fdcfc;font-size:12px}\n.order-title>span{color:#edf3fe}\n.order-effect{display:flex;flex-wrap:wrap;gap:2px 10px;color:#c2cde1}\n.order-effect strong{color:#ffb89f}\n.order-effect span,.order-change{color:#a9dfeb}\n.order-hint{color:#c0cde0}\n.orders .arrival .shield-line,.round-detail .shield-line,.info .shield-line{font-size:13px;color:#bad9ee;line-height:1.5;margin:4px 0}\n.shield-line b,.info .shield-line b{color:#90ddff;font-weight:700}\n.packet-line{padding:5px 0;border-top:1px solid #a7bad429;line-height:1.55;font-size:14px}\n.packet-line small{display:block;color:#ffc1ac;font-size:13px}\n.round-detail>div{background:#13243b;border-color:#536b89}\n.settled summary{font-weight:700;cursor:pointer}\n.settled-seat,.log-seat{border-top:1px solid #8394b442;margin-top:8px;padding-top:8px}\n.brief-play{margin:6px 0;font-size:13px;line-height:1.4;color:#d1def1}\n.brief-play b{color:#fcddae}\n.brief-play small{margin-left:auto;font-size:12px;color:#a6d8f3}\n.recap .review-hits{display:block;font-size:13px;color:#ffc3af;padding:6px 0}\n@media(max-width:570px){\n  .order-card{grid-template-columns:18px 31px minmax(0,1fr);gap:6px;padding:7px 5px}\n  .order-card .art{width:31px}\n  .order-group{padding:9px}\n  .order-body{font-size:12px}\n  .order-title b{font-size:14px}\n  .order-no,.brief-play i{font-size:11px;width:18px;height:18px}\n  .order-title{gap:2px 6px}\n  .orders .arrival .forecast{font-size:13px}\n  .orders .arrival,.round-detail>div{padding:9px 10px}\n  .brief-play small{margin-left:25px}\n}\n\n/* Keep the scores inside the existing header height, including landscape phones. */\n.hud.scored .round-title{width:min(32vw,400px);gap:6px}\n.hud.scored .round-title i{display:none}\n.live-score{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;line-height:1.2;min-width:0;font-size:17px}\n.live-score small{display:inline;margin-left:10px;font-weight:500;color:#ebc991}\n.live-points,.live-points>span{display:flex;align-items:center;justify-content:center;gap:4px}\n.live-points{gap:12px;color:#b6c6de;font:700 16px/1.12 var(--font);font-variant-numeric:tabular-nums}\n.live-points:not(:has(>span:nth-child(3))){gap:7px}\n.live-points .seat-pin{font-size:11px}\n.live-points .seat-pin+.seat-pin{margin-left:-2px}\n.live-points b{font-size:17px;color:#fff1d8}\n.live-points .mine,.live-points .mine b,.scoreboard .mine strong{color:#85ede0}\n.intermission{display:flex;flex-direction:column;padding-bottom:0;gap:18px}\n.intermission .hud{flex:none}\n.intermission::after{content:\"\"}\n.bout-summary{margin:auto;width:min(620px,95%);padding:clamp(16px,3vw,34px);text-align:center;color:#d9e0ee}\n.bout-summary h1{font:600 clamp(27px,4vw,38px) var(--serif);color:var(--pale);margin:4px 0 20px}\n.bout-goal,.ready-count{font-size:13px;color:var(--muted)}\n.scoreboard{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:8px;margin:16px 0}\n.scoreboard>div{display:flex;align-items:center;justify-content:space-between;flex-direction:column;gap:3px;border:1px solid #465978;border-radius:10px;background:#101c30;padding:10px 6px;font-size:14px;overflow-wrap:anywhere}\n.scoreboard .mine{border-color:#418680;background:#132d3c}\n.scoreboard strong{font:700 30px/1.15 var(--mono);color:var(--pale)}\n.scoreboard small{font:13px var(--font);color:inherit}\n.bout-record{background:#101a2b;border-radius:10px;padding:8px 14px;margin-bottom:18px;font-size:14px}\n.knockout{display:grid;grid-template-columns:auto 1fr 1fr;gap:12px;align-items:baseline;text-align:left;padding:4px 0;overflow-wrap:anywhere}\n.knockout b{text-align:right;color:var(--pale)}\n.report-score{color:#8cddd8;overflow-wrap:anywhere}\n.ready-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:18px 0 5px;font-size:14px;color:#c4cede;overflow-wrap:anywhere}\n.ready-list .ready{color:#85ede0}\n.bout-summary .primary{min-width:140px}\n@media(max-width:1200px){\n  .hud.scored .round-title{position:relative;left:auto;transform:none;flex:1;min-width:0}\n  .hud.scored>div:not(.round-title){flex:none}\n  .hud.scored .road-bag span{display:none}\n}\n@media(max-width:730px){\n  .board .hud.scored .mode,.intermission .hud .mode{display:none}\n  .live-score{font-size:15px}\n  .live-points{gap:8px}\n  .live-points .seat-pin{font-size:10px}\n}\n@media(max-width:520px){\n  .live-score small,.intermission .hud .tool[data-act=\"guide\"]{display:none}\n  .live-points{gap:5px;font-size:14px}\n  .live-points>span{gap:2px}\n  .live-points b{font-size:15px}\n  .scoreboard:has(>div:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}\n  .scoreboard>div{font-size:13px}\n  .bout-summary .result-actions{gap:8px}\n  .bout-summary .result-actions button{min-width:0;flex:1;font-size:14px;padding:8px 4px}\n  .bout-record{padding:6px 10px}\n  .knockout{gap:6px;font-size:13px}\n}\n@media(max-height:500px){\n  .live-score{font-size:14px;gap:0}\n  .live-points b{font-size:15px}\n}\n@media(max-width:950px){\n  .board .hud.scored .vial-bar:not(.extra-slots) .vial-use .ico{display:none}\n  .board .hud.scored .vial-bar:not(.extra-slots) .vial-use{min-width:32px;padding-inline:3px;font-size:12px}\n}\n@media(min-width:541px) and (max-width:830px){\n  .board .hud.scored:has(.vial-bar)>div{gap:4px}\n  .board .hud.scored:has(.vial-bar) .intent-button .ico{display:none}\n  .board .hud.scored:has(.vial-bar) .live-score small{display:none}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud.scored .round-title{margin-inline:0}\n  .board .hud.scored .timer{font-size:12px}\n  .board .hud.scored:has(.vial-bar) .intent-button span{display:none}\n  .board .hud.scored:has(.vial-bar) .text-btn[data-act=\"log\"]{display:none}\n}\n@media(max-width:540px){\n  .board .hud.scored:has(.vial-bar) .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n  /* Leave the balance outside the area covered by round announcements. */\n  .board .hud.scored:has(.vial-bar) .round-title{width:auto;margin-left:96px;padding-left:0}\n  .board .hud.scored .round-change>*{min-width:0;overflow:hidden;text-overflow:ellipsis}\n}\n@media(max-width:430px){\n  .board .hud.scored:has(.vial-bar) .round-title{margin-left:72px}\n  .board.multi .hud.scored .live-score{gap:6px}\n  .board.multi .hud.scored .live-points{gap:5px}\n  .board.multi .hud.scored .timer .ico{display:none}\n  .board.multi .hud.scored:has(.timer) .ordinal{display:none}\n}\n@media(max-width:355px){\n  .board.multi .hud.scored .ordinal{display:none}\n  .board.multi .hud.scored .live-points{gap:3px}\n  .board.multi .hud.scored .live-points b{font-size:14px}\n}\n/* A fourth slot and the separate foul potion can add three more buttons.\n   Keep every slot visible and the score itself doubles as the log link. */\n@media(max-width:1600px){\n  .board .hud .extra-slots .vial-use .ico{display:none}\n  .board .hud .extra-slots>:is(.vial-use,.vial-empty){min-width:32px;padding-inline:3px;font-size:12px}\n}\n@media(max-width:1060px){\n  .board .hud:has(.extra-slots) .intent-button .ico,.board .hud:has(.extra-slots) .live-score small{display:none}\n  .board .hud:has(.extra-slots)>div{gap:4px}\n}\n@media(max-width:900px){\n  .board .hud:has(.extra-slots) .gold-balance small,.board .hud:has(.extra-slots) .text-btn[data-act=\"log\"] span{display:none}\n  .board .hud:has(.extra-slots) .tool[data-act=\"guide\"]{display:none}\n}\n@media(max-width:400px),(min-width:541px) and (max-width:720px){\n  .board .hud:has(.extra-slots) .intent-button span,.board .hud:has(.extra-slots) .timer .ico{display:none}\n  .board .hud.scored:has(.extra-slots) .text-btn[data-act=\"log\"]{display:none}\n  .board .hud:has(.extra-slots) .timer{font-size:12px}\n  .board .hud .extra-slots{gap:2px}\n  .board .hud .extra-slots>:is(.vial-use,.vial-empty){min-width:28px;padding-inline:1px}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud:has(.extra-slots) .gold-coin,.board .hud:has(.extra-slots) .ordinal{display:none}\n  .board .hud:has(.extra-slots) .live-points{gap:3px}\n  .board .hud:has(.extra-slots){padding-inline:4px;gap:3px}\n  .board .hud:has(.extra-slots)>div{gap:3px}\n}\n\n/* Targets share the seat number and colour shown beside each name. */\n.multi .side.right{flex-direction:row}\n.source-round{color:#c7d8f0}\n.unit{--tile:clamp(21px,3.1vh,30px);gap:4px}\n.unit .unit-face{position:absolute;inset:0 0 -34px;width:100%;border-radius:14px}\n.unit .unit-face:active{transform:none}\n.unit .model{height:min(var(--stage),calc(100% - 70px - var(--tile)))}\n.multi .unit-name,.routes,.route-mark,.casts,.cast-cards,.order-person{display:inline-flex;align-items:center}\n.multi .unit-name{gap:5px;line-height:1.35}\n.unit-name .standby{flex:none;background:#153f49;color:#a6ffe1;border:1px solid #70d5bc;border-radius:5px;padding:0 .27em;font-size:.9em;text-shadow:none}\n.multi .unit-name>span,.route-name,.order-person,.order-chain{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seat-pin{display:inline-grid;place-items:center;font:800 12px/1 var(--font);color:#142035;background:var(--pin);text-shadow:none;width:1.57em;height:1.57em;border:1px solid #fff7;box-shadow:0 0 0 1.5px #111d31ab;border-radius:50%;flex:none;letter-spacing:0}\n.pin-0{--pin:#67e5d3}.pin-1{--pin:#ffd174}.pin-2{--pin:#d7afff}.pin-3{--pin:#93caff}\n.multi .unit .meters{width:100%;height:29px;min-height:29px;flex-wrap:nowrap}\n.board.multi .unit .meters .shield{flex:none;padding:4px 7px}\n.board.multi .unit .meters .i-shield{display:inline-block;width:14px;height:14px}\n.meters .route-idle{color:#cfdaea;font-size:12px;background:#162336bd;border-color:#99b3cc99}\n.routes{gap:3px;min-width:0;max-width:100%;justify-content:center}\n.routes .route-mark{gap:4px;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;line-height:1.15;color:#ffedb6;background:#352b27f5;border:1px solid #efbf7e;border-radius:8px;padding:4px 7px;box-shadow:0 2px 1px #10182866;pointer-events:auto;cursor:pointer}\n.routes .route-mark.danger,.trace-layer b.danger{background:#8a2936;border-color:#ff9a88;color:#fff3df}\n.routes .route-mark.aid,.trace-layer b.aid{background:#114b61;border-color:#72dbef;color:#c5fcff}\n.route-mark .seat-pin{font-size:11px}\n.route-mark .go{font-weight:900}\n.route-mark strong{font-weight:800}\n.route-name{font-size:12px;max-width:5em}\n.meters .split .route-name,.meters .split .ico{display:none}\n.meters .split .route-mark{font-size:13px;padding:4px 5px;gap:2px}\n.meters .split:has(>:nth-child(3)) .route-mark{padding-inline:3px;font-size:12px}\n.meters .split:has(>:nth-child(3)) .seat-pin{font-size:10px}\n.unit-top{flex:none}\n.casts{--edge:#758da6;position:relative;height:calc(var(--tile) + 6px);flex:none;border-radius:7px;border:1px solid var(--edge);padding:2px 6px 2px 4px;gap:4px;background:#0f1c32e6;box-shadow:0 2px 3px #0b152543;max-width:100%;color:#ffdc90;z-index:2}\n.empty-casts{border:none;box-shadow:none;background:none;pointer-events:none}\n.casts:hover,.casts:focus-visible,.tracing .casts:has(.trace-step){border-color:#ffda82;background-color:#152135}\n.casts>.ico{flex:none}\n.cast-cards{min-width:0;gap:2px;height:100%;overflow:hidden;border-radius:3px}\n.cast{display:flex;align-items:center;justify-content:center;min-width:0;width:var(--tile);flex:0 1 auto;height:100%;overflow:hidden;border:1px solid #f6d59d8c;border-radius:3px;background:#415370}\n.cast .art{width:var(--tile)}\n.cast>*{pointer-events:none}\n.cast-caption{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 3px);padding:3px 8px;border:1px solid #eab777;color:#ffe4a8;background:#142033fa;box-shadow:0 2px 5px #10132188;border-radius:5px;font-size:13px;white-space:nowrap;pointer-events:none}\n.tracing .casts:has(.trace-step) .cast:not(.trace-step){opacity:.62}\n.field:has(.trace-layer) .versus{visibility:hidden}\n.tracing .casts:has(.trace-step) .cast-caption{display:block}\n.cast.trace-step{border-color:#fff5b8;filter:brightness(1.24);box-shadow:inset 0 0 0 2px #ffdf78}\n.echo-landed{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%}\n.echo-landed .route-mark{position:relative;z-index:1}\n.echo-from,.echo-live{flex:none;font-size:12px;line-height:1;font-weight:700}\n.echo-from{color:#fff5d8;text-shadow:0 1px 2px #071226,0 0 4px #071226}\n.echo-live{color:#92edf2}\n.ally-last{flex:none;max-width:54%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(10px,1.1vw,14px);font-weight:700;color:#fff2cf}\n.unit[data-echo-cast] .casts:not(.empty-casts){border-color:#6aa6b6}\n.trace-layer b.echo-source{color:#baf8ff;border-color:#85dce6;background:#0e3349;font-size:14px}\n@media(max-width:1100px),(max-height:510px){\n  .echo-landed{gap:2px}\n  .echo-from,.echo-live,.trace-layer b.echo-source{font-size:10px}\n  .unit[data-echo-cast] .casts>.ico{display:none}\n}\n@media(max-width:580px){\n  .echo-landed:has(.split) .echo-from{writing-mode:vertical-rl}\n  .echo-landed .route-mark .ico{display:none}\n  .trace-layer b.echo-source{font-size:10px;padding:2px 3px}\n}\n.aiming .casts,.aiming .route-mark{pointer-events:none}\n.trace-layer{position:absolute;inset:0;pointer-events:none;z-index:5}\n.trace-layer svg{display:block;overflow:visible}\n.trace-layer .edge{stroke:#141c2aae;stroke-width:6px}\n.trace-layer .ray{stroke-dasharray:9 5;animation:trace-ray .6s linear infinite}\n@keyframes trace-ray{to{stroke-dashoffset:-28}}\n.trace-layer b{position:absolute;transform:translate(-50%,-50%);font:bold 16px/1.2 var(--font);color:#fff2cc;background:#473020;border:1.5px solid #ffda80;border-radius:6px;padding:3px 7px;box-shadow:0 2px 5px #1119;white-space:nowrap}\n.trace-target .model .pawn{filter:drop-shadow(0 0 8px #ffba77) brightness(1.1)}\n.trace-help .model .pawn{filter:drop-shadow(0 0 8px #85edff)}\n@media(prefers-reduced-motion:reduce){.trace-layer .ray{animation:none}}\n.table-order{padding:0 12px}\n.table-order summary{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;align-items:center;gap:5px 10px;padding:11px 0;cursor:pointer;font-size:15px;color:#f4e9ce;list-style:none}\n.table-order summary::-webkit-details-marker{display:none}\n.table-order summary::after{content:'›';font:23px/1 var(--font);color:#f2ca84;grid-column:3;grid-row:1}\n.table-order[open] summary::after{transform:rotate(90deg)}\n.table-order .order-person{gap:8px}\n.table-order .order-chain{font-size:13px;font-weight:500;color:#c1d1e9;grid-row:2;grid-column:1/-1}\n.table-order .routes{flex-wrap:wrap;justify-content:end;max-width:360px}\n.table-order .route-mark{font-size:13px}\n.table-order .route-name{max-width:4em}\n.table-order[open]{padding-bottom:10px}\n.table-order[open] .order-chain{display:none}\n.table-order[open] header{padding-top:7px;border-top:1px solid #465d75}\n@media(max-width:1100px){\n  .board.multi .unit .route-mark{gap:2px;font-size:12px;padding:3px 5px}\n  .board.multi .split .route-mark{padding-inline:3px;font-size:11px}\n  .meters .route-name{max-width:3em}\n  .board.multi .unit .meters .shield{padding:3px 4px}\n  .meters .seat-pin{font-size:10px}\n}\n@media(max-width:920px){\n  .board.multi .meters .route-name{display:none}\n  .board.multi .meters:has(.split){height:43px;flex-direction:column;justify-content:flex-end;gap:3px}\n  .board.multi .meters .split .route-mark{gap:1px;padding:2px 3px}\n  .board.multi .meters .split:has(>:nth-child(3)) .go{font-size:10px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 86px - var(--tile)))}\n  .unit{--tile:20px}\n}\n@media(max-width:740px),(max-height:510px){\n  .unit{--tile:17px;gap:2px}\n  .board.multi .unit .meters{flex-direction:column;flex-wrap:nowrap;min-height:43px;height:43px;gap:2px;justify-content:flex-end}\n  .board.multi .unit .meters b{font-size:11px;line-height:1;padding:1px 4px;gap:2px}\n  .board.multi .unit .meters .shield{padding:2px 4px}\n  .board.multi .unit .meters .shield .ico{width:12px;height:12px}\n  .board.multi .meters .seat-pin{font-size:9px}\n  .board.multi .unit .model{height:min(var(--stage),calc(100% - 91px))}\n  .board.multi .unit-name{gap:3px}\n  .unit-name .seat-pin{font-size:10px}\n  .casts{border-radius:5px;padding:1px 3px;gap:2px;height:calc(var(--tile) + 4px)}\n  .casts>.ico{width:10px}\n  .cast-caption{white-space:normal;max-width:22vw;width:max-content;font-size:11px;line-height:1.25;padding:2px 4px}\n  .trace-layer b{font-size:12px;padding:2px 4px}\n  .table-order .routes{max-width:48vw}\n  .table-order .split .route-name,.table-order .split .ico{display:none}\n}\n@media(max-width:530px){\n  .board.multi .unit-name>.ico{display:none}\n  .board.multi .unit .meters .split .route-mark{font-size:10px;padding:2px}\n  .board.multi .unit .meters .split{gap:1px}\n  .board.multi .unit .meters .split{flex-wrap:wrap;align-items:center;justify-content:center}\n  .board.multi .unit .meters .split .route-mark{flex:none;font-size:10px;padding:2px;gap:1px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .seat-pin{font-size:8px}\n  .board.multi .unit:has(.split) .meters{height:auto;min-height:43px}\n  .unit-face{bottom:-22px}\n}\n@media(max-height:490px) and (orientation:landscape){\n  .board .unit{gap:1px;--tile:15px}\n  .board.multi .unit .meters{min-height:19px;height:19px;flex-direction:row;justify-content:center}\n  .board.multi .unit .model,.board .unit .model{height:min(21vh,calc(100% - 61px))}\n  .board.multi .unit:has(.split:has(>:nth-child(3))) .meters{flex-direction:column;height:38px}\n  .board.multi .unit:has(.split:has(>:nth-child(3))) .model{height:min(21vh,calc(100% - 80px))}\n  .board.multi .unit-foot .badges{top:-16px;left:auto;right:0;max-width:100%;max-height:15px;overflow:hidden}\n}\n\n/* Keep incoming damage modifiers anchored to their own HP bar, outside the\n   resource list which may be clipped or hidden when screen space runs out. */\n.unit-foot{container:unit-stats / inline-size}\n/* Match the pivot to the point where the shaft meets the sprite. */\n.pawn .lodged-arrow{position:absolute;pointer-events:none;z-index:2;left:53%;top:62%;width:max(28px,61%);color:#63d9ff;\n  transform-origin:left center;transform:translateY(-50%) rotate(-14deg)}\n.pawn .lodged-arrow.own{color:#ff7139}\n.pawn .lodged-arrow[data-slot=\"1\"]{left:51%;top:55%;transform:translateY(-50%) rotate(-29deg)}\n.lodged-arrow svg{display:block;width:100%;height:auto;margin-left:-16%;transform-origin:16% 50%;clip-path:inset(0 0 0 16%)}\n.model .arrow-pin{position:absolute;z-index:3;left:0;top:3%;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;pointer-events:auto;cursor:pointer;background:#162e44;color:#caf4ff;border:1px solid #75cce6;border-radius:7px;padding:2px 5px;font-size:clamp(11px,1vw,14px);font-weight:800;line-height:1.2;box-shadow:0 2px 3px #09112499}\n.side.right .model .arrow-pin{left:auto;right:0}\n.model .arrow-pin.own{color:#ffe39b;border-color:#fdc454;background:#332439}\n.model .arrow-pin small{color:inherit;font-size:11px}\n@media(max-width:800px),(max-height:590px){\n  .model .arrow-pin{padding:1px 4px;gap:2px}\n  .board.multi .arrow-pin{font-size:0;padding:0 3px;gap:1px}\n  .board.multi .arrow-pin:before{content:attr(data-left);font-size:12px}\n  .board.multi .arrow-pin small{font-size:10px}\n}\n.unit:has(.debuffs) .model .pet{bottom:max(32px,22%);right:-2px}\n.side.left .model:has(.lodged-arrow) .pet{left:0;right:auto}\n/* Very short stages have more room beside the pawn than above its feet. */\n@media(max-height:490px) and (orientation:landscape){\n  .board .unit .model .arrow-pin{top:0;left:calc(100% + 3px);right:auto}\n  .board .unit .model:has(.lodged-arrow) .pet{bottom:0;left:calc(100% + 6px);right:auto}\n  .board .unit:has(.lodged-arrow) .unit-foot .debuffs{width:max-content;flex-direction:column;align-items:flex-end;\n    right:calc(50% + min(12vh,12.25vw - 36px));bottom:calc(100% + 4px)}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .board .unit:has(.lodged-arrow) .unit-foot .debuffs{bottom:100%}\n  .board .unit:has(.lodged-arrow) .debuff{padding-block:1px}\n  .board.multi .unit .model .arrow-pin{top:0}\n  .board.multi .unit:has(.debuffs) .model:has(.lodged-arrow) .pet{bottom:16px}\n}\n@media(max-height:610px) and (orientation:portrait){\n  .board:not(.multi) .side.left .model .arrow-pin{left:-10px}\n  .board:not(.multi) .side.right .model .arrow-pin{right:-10px}\n  .board:not(.multi) .unit:has(.lodged-arrow) .debuffs{justify-content:space-between}\n  .board.multi .unit .model .arrow-pin{top:-2px}\n  .board.multi .model:has(.lodged-arrow) .pet{font-size:10px;padding:1px 2px;border-width:1px}\n  .board .unit:has(.lodged-arrow) .debuff{font-size:10px}\n}\n.debuffs{position:absolute;bottom:calc(100% + 3px);width:100%;display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;gap:3px;font-size:13px;line-height:1.3;font-variant-numeric:tabular-nums}\n.debuff{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:2px 7px;border-radius:6px;color:#fff8e9;box-shadow:inset 0 0 0 1px var(--edge),0 1px 3px #070e21ba}\n.debuff.vulnerable{--edge:#ff9983;background:#882e35}\n.debuff.weak{--edge:#ceabff;background:#563581}\n.debuff em{font-style:normal;color:#fff2c1;font-size:.92em}\n.debuff:not(.pending) em{padding-left:4px;border-left:1px solid var(--edge)}\n.debuff.pending{outline:1px dashed var(--edge);outline-offset:-1px;background:#172237;box-shadow:0 1px 2px #070e21aa;color:var(--edge)}\n@container unit-stats (max-width:175px){\n  .debuffs{font-size:11px;gap:2px}\n  .debuff{padding:2px 4px;gap:2px}\n}\n@container unit-stats (max-width:128px){\n  .debuffs{font-size:10px}\n  .debuff{padding:2px 3px}\n  .debuff:not(.pending):has(em){flex-direction:column;gap:0}\n  .debuff:not(.pending) em{padding:0;border:0}\n}\n@container unit-stats (max-width:99px){\n  .debuffs{gap:1px}\n  .debuff{padding:2px;word-spacing:-2px}\n  .debuff.pending{gap:0}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .unit-foot .debuffs{font-size:10px;bottom:calc(100% + 2px)}\n  .unit-foot .debuff{padding:1px 4px}\n  .board .unit .unit-foot:has(.debuffs) .badges{position:static;max-height:15px;overflow:hidden}\n}\n.board.multi .statusbar .target-delta{background:#58252a;color:#ffe0bb;border-radius:4px;box-shadow:inset 0 0 0 1px #bd7661;padding:0 6px;font-size:clamp(10px,1vw,13px);font-weight:800;font-variant-numeric:tabular-nums}\n\n/* Orbs sit beside their owner, outside the lines for attacks and health. */\n.orb-space{position:absolute;inset:0;z-index:2;container:orb-zone / size;pointer-events:none}\n.orb-rack{\n  --orb-size:clamp(12px,min(23cqw,calc(76cqh / var(--rows))),36px);\n  --offset:calc(-.83 * var(--orb-size));\n  display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),var(--orb-size));\n  gap:calc(.16 * var(--orb-size));padding:0;position:absolute;top:47%;translate:0 -50%;\n  left:var(--offset);pointer-events:auto;border-radius:12px\n}\n.right .orb-rack{left:auto;right:var(--offset)}\n.orb-rack.double{--offset:calc(-1.5 * var(--orb-size))}\n.aiming .orb-rack{pointer-events:none}\n.orb-slot,.orb-core{position:relative;display:grid;place-items:center;width:var(--orb-size);height:var(--orb-size);border-radius:50%}\n.orb-slot.vacant{border:1.5px dashed #d3e9f2cb;background:#18283787;box-shadow:inset 0 2px 4px #0d132c99;scale:.79}\n.orb-core{\n  --rim:#ffed9c;--glint:#fff7c1;--hue:#ffb620;--shade:#b14d03;color:#502100;\n  background:radial-gradient(circle at 32% 19%,var(--glint),var(--hue) 45%,var(--shade) 82%);\n  box-shadow:0 0 0 1.5px #0d1826,0 2px 4px #0c152fb0,inset 0 0 0 1.5px var(--rim)\n}\n.orb-core.frost{--rim:#b5f4ff;--glint:#f4ffff;--hue:#5bddff;--shade:#1761c2;color:#073e69}\n.orb-core.dark{--rim:#e3b9ff;--glint:#c485ff;--hue:#6022ac;--shade:#251944;color:#fcdaff}\n.orb-core.plasma{--rim:#ffe2c5;--glint:#fff2d8;--hue:#ff8054;--shade:#b21e61;color:#5c1023}\n.orb-core.glass{--rim:#baffe5;--glint:#e2fff9;--hue:#71efb0;--shade:#148775;color:#094740}\n.orb-core svg{display:block;width:70%;height:70%;translate:-4% -4%}\n.orb-core b{position:absolute;bottom:-8%;right:-10%;min-width:1.15em;text-align:center;padding:0 2px;\n  color:white;background:#122033;border:1px solid var(--rim);border-radius:6px;font-size:clamp(10px,calc(var(--orb-size) * .41),15px);\n  font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n.orb-slot:first-child[data-orb]::before{content:\"\";position:absolute;inset:-9%;border-radius:50%;background:#ffdf84;\n  box-shadow:0 0 0 1px #6e4d33,0 0 8px #ffcd5bca}\n.orb-slot:first-child[data-orb]::after{content:\"\";position:absolute;left:-28%;width:20%;height:32%;\n  clip-path:polygon(0 0,100% 50%,0 100%);background:#ffdf84}\n.right .orb-slot:first-child[data-orb]::after{right:-28%;left:auto;scale:-1 1}\n.orb-slot:hover .orb-core{filter:brightness(1.13)}\n.model:has(.arrow-pin) .orb-rack{top:55%;--orb-size:clamp(11px,min(21cqw,calc(59cqh / var(--rows))),32px)}\n.orb-details{padding:10px 12px;margin-block:10px;background:#0e1b2e;border:1px solid #425974;border-radius:10px}\n.orb-details h4{color:#ffdc91;font-weight:700}\n.orb-entry{--orb-size:28px;display:grid;grid-template-columns:36px minmax(48px, .6fr) 1fr 1.28fr;align-items:center;\n  padding:8px 0;border-top:1px solid var(--edge);gap:6px;font-size:14px;line-height:1.4;color:#e2ecfa}\n.orb-entry small{display:block;font-size:11px;color:#ffda89}\n.orb-heading,.info .orb-details p{font-size:12px;color:#b8cce4;line-height:1.45}\n.orb-heading{border:0;padding:7px 0 4px}\n.orb-heading span:first-child{grid-column:span 2}\n.info .orb-details p{margin:5px 0 0}\n@media(max-width:1050px){\n  .orb-rack,.orb-rack.double{--offset:0px}\n}\n@media(max-width:550px){\n  .orb-entry{font-size:12px;--orb-size:24px;grid-template-columns:28px 37px 1fr 1.25fr;gap:5px}\n  .orb-details{padding:8px}\n}\n@container orb-zone (max-height:125px){\n  .orb-core b{border:0;min-width:0;padding:0 1px;right:-18%;bottom:-12%;font-size:10px;line-height:1;border-radius:3px}\n  .orb-rack:has(:nth-child(5)) .orb-core b{display:none}\n  .orb-slot.vacant{border-width:1px}\n}\n@container orb-zone (max-height:77px){\n  .orb-rack,.model:has(.arrow-pin) .orb-rack{--orb-size:min(15px,calc(76cqh / var(--rows)))}\n  .orb-rack:has(:nth-child(4)) .orb-core b{display:none}\n}\n@container orb-zone (max-height:60px){\n  .orb-core b{display:none}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .unit:has(.debuffs) .orb-rack{top:39%;--orb-size:min(18px,calc(62cqh / var(--rows)))}\n  .unit:has(.debuffs) .orb-slot:has(.dark) b{right:-32%}\n}\n@media(hover:hover) and (min-width:1100px) and (min-height:620px){\n  .primary[data-space-hint]:not([data-assist])::after{\n    content:\"空格\";flex:none;padding:2px 4px;border:1px solid #6c380890;border-bottom-width:2px;\n    border-radius:4px;color:#633004;background:#fff6c970;font-size:11px;line-height:1.15;font-weight:600;\n    letter-spacing:0;white-space:nowrap;text-shadow:none\n  }\n}\n\n/* 旅途与行囊 */\n.auto-stop .road-scene{margin-top:22px}\n.auto-stop .road-targets{border-top:none;padding-top:0;margin-top:0}\n.auto-stop .road-targets .road-grid{margin-top:0}\n/* Compound stops have a single sticky checkout for the two independent choices. */\n.road-content.quick-stop{width:min(1176px,95%);padding:clamp(10px,2.6vh,26px) 0}\n.quick-stop .quick-pair{display:grid;grid-template-columns:1.57fr 1fr;gap:16px;align-items:start}\n.quick-stop[data-path=\"remove\"] .quick-pair{grid-template-columns:1fr 1.4fr}\n.quick-stop .road-scene{min-width:0;padding:clamp(12px,1.4vw,20px);margin-top:14px}\n.quick-stop .quick-pair h3{display:flex;align-items:center;gap:9px;font-size:18px;margin:0 0 12px}\n.quick-stop .quick-pair h3 small{margin-left:auto;color:#ffdc96;font-size:14px;font-weight:500}\n.quick-stop .quick-main .road-offer{--card:min(16vw,199px);gap:clamp(9px,1.2vw,16px);padding:8px 0 4px}\n.quick-stop .quick-main .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:8px}\n.quick-stop .road-target{padding:10px}\n.quick-stop .quick-options .road-grid{grid-template-columns:1fr;gap:8px;margin-top:10px}\n.quick-stop .quick-options .road-pick{align-items:center;padding:12px 28px 12px 12px;gap:10px}\n.quick-stop .quick-options .stock .road-pick{padding-block:8px}\n.quick-stop .stock .road-info small{display:inline;color:#aac9e0;font-size:12px;margin-right:6px}\n.quick-stop .stock .road-info>span,.quick-stop .stock .road-info em{margin-top:2px;font-size:13px}\n.quick-stop .stock .road-icon,.quick-stop .stock .art{width:36px}\n.quick-stop .quick-remove h3{margin:0 0 12px}\n@media(max-width:940px){\n .quick-stop .quick-pair,.quick-stop[data-path=\"remove\"] .quick-pair{grid-template-columns:1fr;gap:0}\n .quick-stop .quick-options .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr))}\n .quick-stop .quick-main .road-offer{--card:min(25vw,188px)}\n}\n@media(max-width:590px),(max-height:510px){\n .quick-stop .quick-pair h3{font-size:16px;margin-bottom:5px}\n .quick-stop .quick-pair h3 small{font-size:12px}\n .quick-stop .quick-pair .road-scene{padding:9px;margin-top:8px}\n .quick-stop .quick-options .road-pick{padding:8px 26px 8px 10px}\n .quick-stop .quick-options .road-grid{margin-top:5px;gap:6px}\n}\n.auto-stop .road-offer{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(12px,3vw,42px);--card:clamp(154px,19vw,216px)}\n.fresh-offer{display:flex;justify-content:center;align-items:center;gap:12px;color:#cbd9eb;margin-top:14px}\n.fresh-offer .secondary{gap:7px;font-size:14px}\n.gear-history>div{display:flex;align-items:center;gap:12px;padding:6px 0}\n.gear-history .art,.gear-history .ico{width:38px;aspect-ratio:1;flex:none;border-radius:8px}\n.gear-history b,.past-hand b,.power-line b,.past-bout{color:#ffdc9c}\n.gear-history h4,.past-bout,.gear-history+h4{margin:16px 0 8px}\n.gear-history p,.past-hand,.power-line{color:#cee0f0;line-height:1.6;font-size:14px}\n.past-hand{border:1px solid #48617b;background:#152239;border-radius:10px;margin-top:10px;padding:12px}\n.past-hand summary{cursor:pointer}\n.past-hand summary span{display:block;margin:4px 0;color:#aee8e0}\n@media(max-width:680px){\n .auto-stop .road-offer{--card:clamp(126px,35vw,165px);gap:10px;padding-inline:0}\n .fresh-offer{flex-wrap:wrap}\n}\n.road-bag,.road-bag b,.road-status,.road-status span,.road-head,.road-actions>div,.road-task,.bag-row{display:flex;align-items:center}\n.road-bag{color:var(--pale);font-size:13px;gap:5px;padding:4px 9px;border:1px solid #dbb46477;border-radius:8px;background:#402f27aa}\n.road-bag b,.used-potion{color:#85e6d8}\n.screen.road-screen{display:flex;flex-direction:column;padding:0;background:linear-gradient(#101a32b3,#101b32aa 40%,#0a1426ed),url(\"./art/sunset.webp?v=832cd1a33b8842fb\") center/cover fixed}\n.road-screen{scroll-padding-top:56px}\n.road-screen .hud{position:sticky;top:0;flex:none;z-index:3}\n.road-screen .hud,.road-actions{background:#121d31fa}\n.road-content,.road-actions>div{width:min(1080px,94%);margin:0 auto}\n.road-content{flex:1;padding:clamp(20px,4vh,48px) 0}\n.road-head,.road-actions>div{justify-content:space-between;gap:18px}\n.road-head h2,.road-wait h2{color:#fff0ce;text-shadow:0 2px 3px #0c1527;font-size:clamp(20px,2.1vw,29px)}\n.road-head p,.road-scene p,.road-wait p{color:#dbe4f3;font-size:15px}\n.road-head b{color:#ffb28e}\n.road-status{gap:6px 16px;flex-wrap:wrap;justify-content:center;color:#bccbe1;font-size:13px}\n.road-status strong,.road-status .text-btn{font-size:15px;color:#ffdc91}\n.road-status span{gap:5px}\n.road-status .road-hp{color:#ffbfaf;font-weight:700;font-size:15px}\n.road-content nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 18px}\n.road-path{gap:15px;border:1px solid #a7bdd159;border-radius:12px;min-height:82px;line-height:1.4;text-align:left;font-weight:700;font-size:18px;background:linear-gradient(120deg,#233751f5,#16263ee8);color:#f4e5c7;box-shadow:0 4px 9px #0610213b}\n.road-path .ico{color:#f6ca81}\n.road-path small{font-weight:400;font-size:13px;margin-top:3px}\n.road-path[aria-pressed=\"true\"]{border-color:#ffdaa0;color:#ffdf97;background:linear-gradient(120deg,#664329,#372d2b);box-shadow:inset 0 0 0 2px #e4ab5e48,0 0 18px #f9ae4721}\n.road-path[aria-pressed=\"true\"] small{color:#fae3bb}\n.road-path:hover,.road-option:has(button.road-pick:enabled:hover),.road-target:hover{border-color:#ffdc9e}\n.road-scene{background:linear-gradient(140deg,#18283fef,#101a2cf7);border:1px solid #c9b68c66;border-radius:16px;padding:clamp(18px,2.3vw,32px);box-shadow:0 12px 42px #040a1f4f}\n.road-scene h2,.road-scene h3,.travel-list h3,.road-report b{color:var(--pale)}\n.road-scene h2{display:flex;gap:14px;align-items:center;margin-bottom:5px}\n.road-scene h2:after{content:\"\";height:1px;background:linear-gradient(90deg,#d8b06066,transparent);flex:1}\n.road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:12px;margin-top:20px}\n.road-camp .road-scene{margin-top:clamp(12px,3vh,28px);background:radial-gradient(ellipse at top,#72462877,transparent 65%),linear-gradient(140deg,#1e293eee,#0f1a2df7)}\n.camp-heading{display:flex;align-items:center;gap:12px;color:#ffbd68}\n.camp-heading .ico{flex:none;filter:drop-shadow(0 0 9px #ffa43b66)}\n.camp-heading p{color:#ffe4bb}\n.camp-choices{grid-template-columns:repeat(2,minmax(0,1fr))}\n.camp-choices .road-option .road-pick{align-items:center}\n.camp-choices .road-option:first-child .road-icon{color:#92e4bd;background:#17373b}\n.camp-choices .road-option:last-child .road-icon{color:#ffd28d;background:#453229}\n.camp-choices .road-option.unavailable .road-icon{color:#a4b2c9;background:#111e32}\n.road-camp .road-targets{scroll-margin-top:128px}\n.road-camp .road-targets .road-grid{margin-top:0}\n@media(max-width:560px){\n .road-camp .camp-choices{grid-template-columns:1fr}\n .road-camp .road-targets{scroll-margin-top:225px;padding-top:13px;margin-top:13px}\n .camp-heading .ico{width:35px;height:35px}\n}\n@media(max-height:540px){\n .road-camp .road-scene{padding:10px 13px;margin-top:8px}\n .road-camp .camp-choices{margin-top:7px}\n .road-camp .camp-choices .road-pick{padding-block:8px}\n .road-camp .camp-heading .ico{width:28px;height:28px}\n .road-camp .road-targets{scroll-margin-top:12px;padding-top:9px;margin-top:10px}\n}\n.road-option{position:relative;background:#22344f;border:1px solid #4b607c;border-radius:10px;box-shadow:0 4px 8px #080d2030;display:flex;flex-direction:column;overflow:hidden}\n.road-option.selected{background:linear-gradient(120deg,#224249,#203448);border-color:#77e1cc;box-shadow:inset 0 0 0 1px #77e1cc61}\n.road-option.unavailable{background:#19263b;border-color:#3a4960}\n.road-option .road-pick{position:relative;flex:auto;width:100%;align-items:flex-start;justify-content:flex-start;text-align:left;padding:20px 30px 20px 16px;gap:14px;line-height:1.55}\n.road-pick:disabled{opacity:.75}\n.road-pick:focus-visible{outline-offset:-4px}\n.road-icon,.road-icon .art,.road-target .art,.bag-row .art{width:46px;aspect-ratio:1;border-radius:10px;display:grid;place-items:center;flex:none}\n.road-icon{background:#111e32;color:#ffcf85}\n.road-pick strong,.road-target strong{display:block;font-size:17px;color:#ffe4ad}\n.road-pick i{display:flex;position:absolute;right:10px;top:13px;color:#afbdd3}\n.selected .road-pick i,.road-target>.ico,.road-up{color:#85ead1}\n.road-info>span,.road-target small{display:block;margin-top:5px;font-size:14px;color:#d3dded}\n.road-info em{display:block;margin-top:6px;font-size:13px;color:#ffb3a5;font-style:normal}\n.road-info .timing-note{color:#ffe1a3;margin-left:6px;display:inline;font-size:13px}\n.road-price{color:#ffcd6c;font-size:14px}\n.road-links{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 10px}\n.road-card-link{font-size:13px;border-radius:6px;padding:6px 9px;color:#b5dcff;background:#111e32;gap:5px}\n.road-targets{padding-top:20px;border-top:1px solid var(--edge);margin-top:20px;scroll-margin-top:10px}\n.road-target{flex-direction:row;padding:14px;gap:12px;text-align:left;justify-content:flex-start}\n.road-target strong{display:inline}\n.gift-stop .road-target:disabled{opacity:1;cursor:not-allowed;background:#18283e;border-color:#3f546e}\n.gift-stop .road-target:disabled strong{color:#dce9ff}\n.gift-stop .road-target:disabled small{color:#bbcce0}\n.gift-stop .road-target:disabled .art{filter:saturate(.65)}\n.road-count{display:inline-block;margin-left:10px;font-size:12px;font-weight:400;color:#abdafa;white-space:nowrap}\n.road-target>span:not(.art){min-width:0;overflow-wrap:anywhere}\n.road-target>.ico{flex:none;margin-left:auto}\n.road-target .road-up{color:#93e6c7}\n.road-delta{display:inline-block;max-width:100%;margin-inline:2px;font-variant-numeric:tabular-nums}\n.road-delta b{color:#93e6c7}\n.road-grid.stock .road-pick{padding:12px 26px 12px 12px;gap:10px}\n.stock .road-info strong{display:inline;margin-right:8px;font-size:16px}\n.road-actions{border-top:1px solid #cbb17777;position:sticky;bottom:0;z-index:2;padding:14px 0 max(16px,env(safe-area-inset-bottom))}\n.road-actions p{flex:1;color:#dbebff;overflow-wrap:anywhere}\n.road-actions .primary{min-width:148px}\n.road-actions .text-btn{padding:8px 16px;color:#bdcbe1}\n.road-wait{margin:auto;text-align:center;color:#ffda8f;padding:22px}\n.road-wait p{margin:12px 0 20px}\n.road-report,.travel-list .road-task,.road-task{background:#15283e;border:1px solid #495d73;border-radius:8px;padding:10px 14px;margin-top:14px;color:#c4d9ef;line-height:1.7}\n.road-task,.road-scene .challenge-note{color:#ffdf9a;gap:8px;font-size:14px}\n.travel-list h3{margin:16px 0 6px}\n.travel-list h3:first-child{margin-top:0}\n.bag-row{padding:12px 0;gap:14px;border-bottom:1px solid var(--edge)}\n.bag-row>div{flex:1}\n.bag-row .secondary{flex:none}\n.travel-list p{color:#cedbee;margin:0}\n@media(max-width:1050px){\n .road-bag span{display:none}\n .road-bag{padding:3px 5px}\n .road-content nav{gap:8px}\n .road-path{font-size:16px;gap:9px}\n .road-head{flex-wrap:wrap;gap:8px}\n .road-status{justify-content:flex-start}\n .road-grid{grid-template-columns:repeat(auto-fit,minmax(min(236px,100%),1fr))}\n .road-option .road-pick{padding:14px 27px 14px 12px;gap:10px}\n .road-icon,.road-icon .art,.road-target .art{width:38px}\n}\n@media(max-width:720px),(max-height:550px){\n .road-content{padding:15px 0}\n .auto-stop .road-scene{margin-top:12px}\n .road-content nav{margin:12px 0;gap:6px}\n .road-path{min-height:62px;font-size:14px;gap:4px;flex-direction:column;text-align:center;padding:8px 0}\n .road-path small{display:none}\n .road-path .ico{width:23px;height:23px}\n .road-head p,.road-scene p,.road-actions p{font-size:13px}\n .road-scene{padding:14px}\n .road-grid{gap:8px;margin-top:12px}\n .road-scene h2{font-size:18px}\n .road-status{gap:2px 10px}\n .road-status,.road-status strong,.road-status .text-btn,.road-status .road-hp{font-size:12px}\n .road-status .text-btn{gap:3px}\n .road-info>span,.road-target small{font-size:13px;margin-top:3px}\n .road-pick strong,.road-target strong{font-size:15px}\n .road-actions{padding-top:9px;padding-bottom:max(12px,env(safe-area-inset-bottom))}\n .road-actions>div{gap:8px}\n .road-actions .text-btn{font-size:13px;padding:4px}\n .road-actions .primary{min-width:90px;padding:7px 12px;min-height:40px;font-size:14px}\n .road-screen .hud .mode,.road-screen .hud .tool[data-act=\"guide\"]{display:none}\n .road-screen .round-title{font-size:16px}\n .board .hud:has(.road-bag) .mode{display:none}\n}\n@media(max-width:440px){\n .road-actions>div{display:grid;grid-template-columns:1fr 1.4fr;gap:5px 15px}\n .road-actions p{grid-column:1/-1;text-align:center;font-size:12px;max-height:3em;overflow:auto}\n .road-bag{gap:0;padding:3px}\n .road-bag b .ico{display:none}\n}\n@media(max-height:500px){\n .road-actions .primary{min-height:32px}\n .road-actions{padding:6px 0 9px}\n}\n\n.road-head h2 small{font-size:14px;font-weight:500;margin-left:6px;color:#c9dae9}\n@media(min-width:1051px) and (max-height:860px){\n .road-content:has(.stock){padding:12px 0 14px}\n .road-content:has(.stock) .road-head h2{font-size:21px}\n .road-content:has(.stock) nav{margin:10px 0}\n .road-content:has(.stock) .road-path{min-height:60px}\n .road-content:has(.stock) .road-scene{padding:12px 18px 16px}\n .road-content:has(.stock) .road-scene h2{display:inline;font-size:18px;margin-right:14px}\n .road-content:has(.stock) .road-scene h2:after{display:none}\n .road-content:has(.stock) .road-scene>p{display:inline;font-size:14px}\n .road-grid.stock{margin-top:9px;gap:9px}\n .stock .road-pick{padding:9px 23px 9px 11px}\n .stock .road-icon,.stock .art{width:37px}\n .stock .road-info small{display:inline;margin-right:6px}\n .stock .road-info>span,.stock .road-info em{font-size:13px;margin-top:2px}\n .stock .road-card-link{padding:3px 7px;font-size:12px}\n .stock .road-links{padding:0 10px 8px}\n .road-actions{padding:9px 0 12px}\n .road-actions .primary{min-height:40px}\n}\n\n.road-switch,.book-links{display:flex;align-items:center;justify-content:space-between;gap:8px}\n.road-switch .text-btn{min-height:21px;gap:5px;font-size:13px}\n.road-book h3{color:#ffdf9e;margin-top:22px;padding-bottom:5px;border-bottom:1px solid var(--edge)}\n.road-book h4{color:#90d9e6;margin:15px 0 6px;font-weight:bold}\n.road-book summary{cursor:pointer;font-weight:bold;color:#f5e8cc;padding:9px 14px}\n.road-book details{background:#101d33;border-radius:7px;margin-top:5px}\n.road-book details[open] summary,.road-book summary:hover{color:var(--pale);background:#283850}\n.road-book details>div{color:#c9d7ee;padding:10px 14px;font-size:14px}\n.road-book details>div+div{border-top:1px solid var(--edge)}\n.road-book details b{color:#ffda8d}\n.book-links{flex-wrap:wrap;justify-content:flex-start;margin-top:6px}\n.book-links button{background:#243a57}\n\n.road-targets>.secondary{margin-top:12px}\n.road-option.selected .road-pick:disabled,.road-path[aria-pressed=\"true\"]:disabled{opacity:1}\n.crystal-game{display:grid;grid-template-columns:1fr minmax(46%,355px);gap:24px;align-items:center}\n.crystal-game h3{margin-bottom:8px}\n.crystal-game p{margin:7px 0}\n.crystal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}\n.crystal-cell{border:1px solid #8c95c8;background:radial-gradient(ellipse at center,#405777,#263958);color:#d6e7ff;min-height:65px;border-radius:9px;flex-direction:column;gap:4px;padding:5px}\n.crystal-cell small{font-size:11px;color:inherit}\n.crystal-cell:disabled{opacity:1;background:#172339;color:#c4d6ec;border-color:#526b89}\n.crystal-cell.match,.crystal-cell:hover:enabled{background:#543d29;color:#ffe0a4;border-color:var(--gold)}\n.crystal-cell.complete{background:#1c4c51;color:#9ff6d6;border-color:#84d9be}\n.crystal-cell.curse{background:#542836;color:#ffa9b2;border-color:#d58897}\n@media(max-width:750px){\n .crystal-game{grid-template-columns:minmax(0,1fr);gap:10px}\n .crystal-grid{gap:4px}\n .crystal-cell{min-height:58px;font-size:13px;padding:3px}\n .road-actions .primary:only-of-type{grid-column:1/-1}\n}\n\n.road-book details>.secondary{margin:5px 14px 14px;font-size:14px;min-height:34px;padding:7px 14px}\n.tier-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}\n.tier-actions button{font-size:13px;min-height:35px;padding:6px 12px}\n.tier-actions [aria-pressed=true]{border-color:#ebc678;color:#ffdb90}\n.road-task button{margin-left:auto;white-space:nowrap}\n\n/* Keep each quick-use target separate from the inventory and its discard controls. */\n.vial-bar,.vial-actions,.vial-empty,.vial-held{display:flex;align-items:center;gap:5px}\n.vial-bar{flex:none}\n.vial-use,.vial-held,.vial-empty{position:relative;justify-content:center;min-height:33px;min-width:34px;padding:3px 6px;gap:2px;border:1px solid #60a59f;border-radius:8px;background:#15363f;color:#adf3e2;font-size:13px;font-weight:700;white-space:nowrap}\n.vial-empty{color:#91a2b9;background:#152036;border:1px dashed #566c86}\n.vial-reserved{color:#ffda94;background:#392f26;border-color:#dba461}\n.travel-vials{color:#c0eee7;font-size:14px;font-weight:600;white-space:nowrap;min-height:36px;border-radius:8px}\n.vial-count{margin-right:2px;font-variant-numeric:tabular-nums}\n.vial-edit{font-size:13px;color:var(--gold);padding:0 4px}\n.travel-vials:hover .vial-edit{text-decoration:underline}\n.road-screen .hud .timer{position:static;transform:none;gap:3px;padding:0 3px}\n@media(min-width:541px){\n .screen.road-screen>.hud{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:6px}\n .screen.road-screen>.hud>div:first-child{max-width:none}\n .screen.road-screen>.hud>div:last-child{justify-content:flex-end}\n .screen.road-screen>.hud .round-title{position:static;transform:none;gap:6px}\n .road-screen .hud .round-title i{display:none}\n}\n@media(min-width:1201px){\n .travel-vials{margin-left:5px;padding-left:12px;border-left:1px solid var(--edge);border-radius:0 8px 8px 0}\n}\n.vial-block,.vial-dexterity{background:#173658;color:#a5dcff;border-color:#669ccf}\n.vial-strength,.vial-energy{background:#472f22;color:#ffda94;border-color:#dba461}\n.vial-FOUL_POTION{background:#592533;color:#ffc4bd;border-color:#de8279}\n.vial-use[data-assist]::after{content:\"✦\";position:absolute;right:-4px;top:-6px;font:700 14px/16px var(--font);color:#ffe495;background:#513712;border-radius:50%;width:16px}\n.bag-row>.vial-actions{flex:none;gap:12px}\n.vial-actions .text-btn{color:#ffab9e;min-height:36px}\n.hud:has(.vial-bar) .road-bag{min-width:40px}\n@media(max-width:1500px){\n .hud:has(.vial-bar) .road-bag span{display:none}\n .hud:has(.vial-bar) .road-bag{min-width:0;flex:none}\n .hud:has(.vial-bar) .mode small{display:none}\n}\n@media(min-width:1201px) and (max-width:1500px){\n .screen>.hud:has(.vial-bar)>div:first-child{gap:6px;max-width:none}\n .hud:has(.vial-bar) .round-title{position:relative;left:auto;transform:none;min-width:0;flex:1}\n .hud:has(.vial-bar) .round-title i{display:none}\n .hud:has(.vial-bar)>div:not(.round-title){flex:none}\n}\n@media(max-width:1200px){\n .hud:has(.vial-bar) .mode{display:none}\n}\n@media(max-width:760px){\n .vial-use .ico{display:none}\n .travel-vials{font-size:12px}\n .vial-bar{gap:3px}\n .vial-use,.vial-empty{min-width:32px;padding:2px 3px;font-size:12px}\n .vial-empty{min-width:23px}\n .bag-row>.vial-actions{flex-direction:column;gap:2px}\n .vial-actions .secondary{padding:6px 10px;min-height:34px;font-size:14px}\n}\n@media(max-width:1350px){\n .travel-vials.extra-slots .vial-held .ico,.travel-vials.extra-slots .vial-edit{display:none}\n}\n@media(max-width:980px){\n .travel-vials .vial-held .ico,.travel-vials .vial-edit{display:none}\n .travel-vials .vial-held,.travel-vials .vial-empty{padding:2px 3px;min-width:32px;font-size:12px}\n}\n@media(min-width:541px) and (max-width:710px){\n .screen.road-screen>.hud{padding-inline:5px}\n .screen.road-screen>.hud>div{gap:3px}\n .screen.road-screen>.hud .round-title{font-size:14px;gap:2px}\n .road-screen .timer{font-size:12px}\n .road-screen .timer .ico,.travel-vials.extra-slots .vial-count{display:none}\n}\n@media(max-width:540px){\n .road-screen{scroll-padding-top:70px}\n .screen.road-screen>.hud .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n .screen.road-screen>.hud .round-title{padding-left:72px;gap:4px}\n .screen.road-screen>.hud>div:not(.round-title){gap:4px}\n}\n@media(min-width:380px) and (max-width:540px){\n .travel-vials:not(.extra-slots) .vial-edit{display:inline}\n}\n@media(max-width:399px){\n .travel-vials.extra-slots .vial-count{display:none}\n .travel-vials.extra-slots .vial-held{padding-inline:1px;min-width:28px}\n}\n@media(min-width:541px) and (max-width:660px){\n .board .hud:has(.vial-bar)>div:not(.round-title){gap:3px}\n .hud:has(.vial-bar) .gold-balance small{display:none}\n}\n@media(max-width:430px){\n .screen>.hud:has(.vial-bar) .gold-balance{position:absolute;left:6px;bottom:3px;padding:3px 5px}\n .hud:has(.vial-bar) .gold-balance small{display:none}\n .screen>.hud:has(.vial-bar) .round-title{padding-left:64px;gap:3px}\n .hud:has(.vial-bar) .road-bag{padding-inline:3px}\n .screen>.hud:has(.vial-bar)>div:not(.round-title){gap:3px}\n}\n@media(max-width:355px){\n .screen>.hud:has(.vial-bar){padding-inline:4px}\n .screen>.hud:has(.vial-bar) .live-points>span>span{max-width:2em}\n}\n.road-find{display:flex;gap:18px;align-items:center;margin-top:14px;padding:12px 18px;border:1px solid #3b7c84;background:linear-gradient(112deg,#143940,#13243b 70%);border-radius:14px;color:#c7f3e7}\n.find-only{max-width:820px;display:flex;flex-direction:column;justify-content:center}\n.find-main,.held-vial,.find-actions>div{display:flex;gap:10px;align-items:center}\n.find-main{flex:1;min-width:0}\n.find-main .road-icon{flex-shrink:0}\n.find-main b{color:#fff1c9;font-size:18px}\n.find-main p{margin:3px 0 0;line-height:1.45;color:#e4f1ff;font-size:14px}\n.find-main small{color:#93e4d0;margin-right:8px}\n.held-vials{flex:1.35;min-width:0}\n.held-vial{justify-content:space-between;line-height:1.4;font-size:13px;color:#c6d9e9}\n.held-vial+.held-vial{border-top:1px solid #426373}\n.held-vial b{color:#fff}\n.held-vial .text-btn{color:#ffb99f;font-size:14px;white-space:nowrap;min-height:36px}\n.find-actions{flex:none;text-align:center}\n.find-actions small{display:block;color:#c2d7e5;margin-bottom:6px}\n.find-actions button{font-size:15px;min-width:78px;padding:8px 13px;min-height:38px}\n.found-chest{border-color:#916534;color:#ffe1a5;background:#372d25}\n.found-done,.found-chest{padding:8px 14px;gap:8px;font-size:15px}\n@media(max-width:820px){\n  .road-find{flex-wrap:wrap;gap:10px;padding:12px}\n  .road-find .find-main,.road-find .held-vials{flex:1 0 100%}\n  .find-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;width:100%}\n  .find-actions small{margin:0}\n  .find-actions>div{gap:6px}\n  .find-actions button{min-width:64px;padding:7px 11px}\n}\n\n/* Pace controls, the round handoff and in-battle card lookup. */\n.tempo>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px}\n.tempo>header small{font-size:13px;color:#c2d4e7;font-variant-numeric:tabular-nums}\n.tempo>div{display:flex;gap:5px;padding:4px;border:1px solid #465776;background:#101c30;border-radius:10px;margin:9px 0}\n.tempo>div button{flex:1;min-height:36px;color:#d7e7ff;border-radius:7px}\n.tempo>div button[aria-pressed=true]{color:#231d21;background:#ffd387;font-weight:bold}\n.tempo .option{padding:6px 0}\n.tempo .option b{display:flex;align-items:center;gap:5px;color:#ffdb95}\n.tempo p{font-size:13px;line-height:1.7;color:#c2d4e7;margin:4px 0 10px}\n.accelerated .dialog,.accelerated #toasts>div{animation-duration:60ms}\n.accelerated .trace-layer .ray{animation-duration:.2s}\n.accelerated .motes i{animation-duration:4.67s}\n.accelerated :is(button,.card,.unit,.pawn,.menu-btn .ico){transition-duration:50ms}\n.accelerated .resolving .scenery:after{animation-duration:.17s}\n.accelerated .resolve-content{animation-duration:.16s;animation-delay:40ms}\n.round-change{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;\n  padding:4px 10px;min-width:100%;background:#111d32;color:#f1f6ff;border-radius:9px;\n  pointer-events:none;line-height:1.42;font-size:13px;animation:round-in ease both}\n.round-change strong{color:#ffda91;font-size:15px}\n.hud .round-title:has(.round-change)>:not(.timer,.round-change){opacity:0}\n@keyframes round-in{0%{translate:0 -3px}10%,100%{translate:0 0}}\n@media(max-width:740px),(max-height:510px){\n  .round-title .round-change{padding:2px 4px;font-size:11px}\n  .round-change strong{font-size:12px}\n}\n\n/* Keep all three rewards comparable on a phone. Reuse the card buttons\n   so selection, long-press inspection, and confirmation stay the same. */\n@media(max-width:590px),(max-height:510px) and (orientation:landscape){\n  .auto-stop[data-path=\"draft\"]{padding:9px 0}\n  .auto-stop[data-path=\"draft\"] .road-head{position:relative;gap:4px}\n  .auto-stop[data-path=\"draft\"] .road-head h2{padding-right:78px}\n  .auto-stop[data-path=\"draft\"] .road-status>span:last-child{position:absolute;right:0;top:5px}\n  .auto-stop[data-path=\"draft\"] .road-scene{padding:7px;margin-top:9px}\n  .auto-stop .fresh-offer{margin-top:5px;gap:4px 10px}\n  .auto-stop .fresh-offer button{font-size:13px;padding:7px 10px;min-height:36px}\n  .auto-stop .fresh-offer small{font-size:12px}\n  .offer.round-offer{display:flex;flex-flow:column nowrap;justify-content:flex-start;gap:9px;padding:5px;width:100%}\n  .round-offer .card{width:100%;aspect-ratio:auto;padding:3px;border-radius:10px}\n  .round-offer .card:hover:enabled{transform:none}\n  .round-offer .card-ink{position:relative;inset:auto;display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;\n    grid-template-rows:auto 1fr;text-align:left;gap:3px 7px;align-items:center;padding:6px;border-radius:6px}\n  .round-offer .card-ink .illustration{grid-area:1/1/3/2;height:52px;border-width:2px}\n  .round-offer .card-ink .cost{z-index:3;left:-5px;top:-5px;width:24px;border-width:1px;box-shadow:inset 0 0 0 1px #bcf3f3;font-size:16px}\n  .round-offer .card-ink .star-price{left:0;top:auto;bottom:0;font-size:12px;border-width:1px;padding:2px 4px}\n  .round-offer .card-ink>strong{grid-area:1/2;justify-content:start;padding:0;height:auto;white-space:normal;font-size:15px;line-height:1.25}\n  .round-offer .card-ink .card-type{grid-area:1/3;margin:0;transform:none;border-radius:4px;font-size:11px;padding:2px 5px;letter-spacing:0}\n  .round-offer .card-label{display:block;grid-area:1/4;position:static;color:#664424;font:600 11px var(--font)}\n  .round-offer .card-ink .desc{grid-area:2/2/3/-1;align-self:start;padding:0;font-size:13px;line-height:1.38;overflow-wrap:anywhere}\n  .round-offer .card.picked{box-shadow:0 0 0 3px #ffdb76}\n  .round-offer .card.picked:after{left:39px;top:auto;bottom:3px;width:22px;font-size:15px;line-height:22px}\n  .round-offer .card.picked .card-ink{background:linear-gradient(150deg,#fff7d9,#ffda8b)}\n  .rewards.selection{padding:10px 0;gap:10px}\n}\n@media(max-width:590px) and (max-height:630px){\n  .auto-stop[data-path=\"draft\"] .road-head p{font-size:12px}\n  .auto-stop[data-path=\"draft\"] .road-scene{margin-top:6px;padding:4px}\n  .offer.round-offer{gap:6px}\n  .round-offer .card-ink{grid-template-columns:44px minmax(0,1fr) auto auto;padding:4px;gap:2px 6px}\n  .round-offer .card-ink .illustration{height:44px}\n  .round-offer .card-ink .desc{line-height:1.28}\n  .round-offer .card.picked:after{left:32px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .auto-stop[data-path=\"draft\"]{padding:5px 0}\n  .auto-stop[data-path=\"draft\"] .road-head{align-items:center;gap:0 8px}\n  .auto-stop[data-path=\"draft\"] .road-head h2{padding:0;font-size:16px}\n  .auto-stop[data-path=\"draft\"] .road-head p{display:none}\n  .auto-stop[data-path=\"draft\"] .road-status>span:last-child{position:static}\n  .auto-stop[data-path=\"draft\"] .road-scene{padding:3px 5px;margin-top:4px}\n  .auto-stop .fresh-offer{margin:1px 0}\n  .auto-stop .fresh-offer button{min-height:30px;padding-block:4px}\n  .offer.round-offer{flex-direction:row;align-items:stretch}\n  .round-offer .card{flex:1;width:auto;display:flex;align-items:stretch}\n  .round-offer .card-ink{width:100%;grid-template-columns:42px auto 1fr;grid-template-rows:auto auto 1fr;\n    gap:3px 6px;padding:4px 6px}\n  .round-offer .card-ink .illustration{height:42px}\n  .round-offer .card-ink>strong{grid-area:1/2/2/-1;font-size:14px}\n  .round-offer .card-ink .card-type{grid-area:2/2}\n  .round-offer .card-label{grid-area:2/3}\n  .round-offer .card-ink .desc{grid-area:3/1/4/-1;font-size:13px;line-height:1.3}\n  .round-offer .card-ink .star-price{bottom:auto;top:27px}\n  .round-offer .card.picked:after{left:30px;top:0;bottom:auto}\n}\n\n/* The balance stays visible even when the travel bag collapses to its icon. */\n.gold-balance{display:inline-flex;flex:none;align-items:center;vertical-align:middle;gap:6px;padding:6px 10px;\n  white-space:nowrap;border-radius:9px;border:1px solid #d5a14c94;background:linear-gradient(120deg,#4c3824,#292328);\n  color:#ffe491;line-height:1.1;font-variant-numeric:tabular-nums}\n.gold-balance small{font-size:13px;color:#ffda8e;font-weight:600}\n.gold-balance strong{font-size:18px;color:#ffea9f}\n.gold-balance em{padding-left:6px;border-left:1px solid #edc27d80;font:700 14px/1 var(--font);color:#fff3cc}\n.gold-coin{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid #ffe998;\n  background:linear-gradient(140deg,#fff4b1,#ffbe42 55%,#db781b);box-shadow:inset 0 0 0 2px #ad561a99,0 1px 0 #874612}\n.gold-coin:after{content:\"\";width:5px;height:5px;transform:rotate(45deg);background:#a85919;box-shadow:1px 1px #fff090}\n.hud .mode,.hud .tool,.hud .road-bag b{flex:none}\n.hud .road-bag{min-width:0;white-space:nowrap}\n.hud .road-bag span{overflow:hidden;text-overflow:ellipsis}\n@media(min-width:1201px){\n  .hud>div:first-child{max-width:calc(50% - 165px);gap:10px}\n  .hud.scored>div:first-child,.hud:has(.timer)>div:first-child{max-width:calc(50% - 208px)}\n}\n@media(max-width:1399px){\n  .hud .road-bag .bag-when{display:none}\n  .hud.scored:has(.road-bag) .mode small,.hud:has(.timer,.road-bag b) .mode small{display:none}\n}\n@media(max-width:1200px){\n  .hud .round-title{position:relative;left:auto;transform:none;flex:1;min-width:0}\n  .hud .round-title i,.hud .road-bag span{display:none}\n  .hud>div:not(.round-title){flex:none}\n}\n@media(max-width:850px){\n  .hud .mode{display:none}\n  .gold-balance{gap:4px;padding:5px 7px}\n  .gold-balance strong{font-size:16px}\n}\n@media(max-width:680px){\n  .live-score small{display:none}\n  .gold-coin{width:16px;height:16px}\n  .hud .road-bag{position:relative}\n  .hud .road-bag b{position:absolute;top:-6px;right:-4px;padding:1px 3px;background:#14343d;border-radius:6px;font-size:11px}\n  .hud .road-bag b .ico{display:none}\n}\n@media(min-width:541px) and (max-width:620px){\n  .board .hud{padding-inline:7px}\n  .board .hud .round-title{margin-inline:6px}\n  .hud .live-points{gap:5px;font-size:11px}\n  .hud .live-points>span{gap:2px}\n  .hud .timer .ico{display:none}\n}\n\n/* Keep the stage, name positions and health bars continuous with the turn. */\n.board.resolving{--rise:cubic-bezier(.22,.73,.18,1);font-variant-numeric:tabular-nums}\n.resolving .scenery:after{content:\"\";position:absolute;inset:0;background:linear-gradient(#10193355,transparent 45%,#0c1528 70%);animation:resolve-veil .52s both}\n.screen>.resolve-title{position:relative;gap:12px;justify-content:center;background:#101b31ee;color:#ffdc98;border-bottom:1px solid #d4b68261}\n.resolve-title .gold-balance{position:absolute;left:2.6%}\n.resolve-title .text-btn{position:absolute;right:calc(2.6% + 41px);height:34px;min-width:32px}\n.resolve-title .tool{position:absolute;right:2.6%;width:34px;height:34px}\n.resolve-title h2{font-size:clamp(16px,2.45vh,24px);letter-spacing:.085em}\n.resolve-title:before,.resolve-title:after{content:\"\";height:1px;width:min(13vw,160px);background:linear-gradient(90deg,transparent,#b49a6a)}\n.resolve-title:after{transform:scaleX(-1)}\n.resolving .unit{gap:7px}\n.resolving .unit-name{display:flex;align-items:center;gap:6px;min-height:1.7em}\n.resolving .unit .unit-face{z-index:2;bottom:-26px}\n.resolving .unit .unit-face:focus-visible{outline:2px solid #ffd689}\n.impact-tally{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:100%;line-height:1.15;pointer-events:none}\n.impact-tally>*{display:inline-flex;align-items:center;gap:3px;border:1px solid #9cddca;color:#c6ffe9;background:#114343;padding:5px 9px;border-radius:7px;font-size:clamp(14px,1.25vw,21px);font-weight:bold;\n  animation:resolve-tally calc(var(--impact)*1.15) calc(var(--impact)*.2) var(--rise) both}\n.impact-tally strong{animation-delay:calc(var(--impact)*.95)}\n.impact-tally span{background:#144369;border-color:#84cfff;color:#b4e7ff}\n.impact-tally .heal{background:#12483e;border-color:#92dcc2;color:#c1ffe8;animation-delay:calc(var(--impact)*1.95)}\n.struck .impact-tally strong{background:#802c35;border-color:#ff9184;color:#fff1d8}\n.resolving .hp span{animation:settle-hp calc(var(--impact)*1.9) calc(var(--impact)*.95) var(--rise) both}\n.resolving .hp .recovered{animation-name:settle-recover;animation-duration:calc(var(--impact)*2.4)}\n.resolving .struck .model{animation:settle-hit calc(var(--impact)*2) calc(var(--impact)*.95)}\n.resolving .fallen .model{filter:grayscale(.85);opacity:.58;transform:rotate(-10deg) scale(.85);transform-origin:50% 100%}\n.resolve-content{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;\n  gap:clamp(9px,2.4vh,26px);padding:clamp(30px,5.5vh,64px) 12px max(16px,env(safe-area-inset-bottom));animation:resolve-tally .5s .18s var(--rise) both}\n.impact-summary{max-width:min(100%,820px);flex:none;padding:9px 14px;gap:16px;color:#eee9d9;border:1px solid #b1986977;\n  border-radius:10px;background:linear-gradient(115deg,#1f324a,#1b293e);font-size:clamp(14px,1.8vh,18px);font-variant-numeric:tabular-nums}\n.impact-summary:hover,.attack-receipt:hover{border-color:#ffce7b;background-color:#30435e}\n.impact-summary>b{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#ffdc97;font-size:14px}\n.impact-summary-body{display:grid;min-width:0;gap:5px;text-align:left}\n.impact-summary-body small{color:#ffe2a5;font-size:.94em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-spacing:2px}\n@media(min-height:591px),(orientation:portrait){\n  .impact-summary-body small{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;white-space:normal;overflow-wrap:anywhere;word-spacing:normal}\n}\n.impact-routes{display:flex;align-items:center;flex-wrap:wrap;gap:3px 22px}\n.impact-routes>span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.impact-routes b{color:#9db8db;font-weight:500;margin-right:3px}\n.impact-routes strong{color:#ffaf98}\n.impact-routes>.dealt strong{color:#ffd688}\n.impact-routes em{font-size:.92em;color:#a5dfff;font-style:normal;white-space:nowrap;margin-left:.5em}\n.impact-routes .past-attacks{color:#cad8ec;white-space:nowrap}\n.loss-equation{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px .42em;color:#dbe6f9;font-variant-numeric:tabular-nums}\n.loss-equation>*{white-space:nowrap}\n.loss-equation .loss{color:#ffad9b}\n.loss-equation .safe{color:#98e7c8}\n.turn-history .loss-equation{margin:7px 0 5px}\n.turn-history article.reviewing{border-color:#debb78;background:linear-gradient(#5f4d2d44,transparent 90px)}\n.impact-routes>.received+.dealt{border-left:1px solid #70839f88;padding-left:12px}\n.resolve-moves{max-width:min(100%,820px);min-height:0;overflow:auto;display:grid;gap:8px;font-size:clamp(14px,1.15vw,19px);color:#eef2f7}\n.resolve-moves p{display:grid;grid-template-columns:minmax(3em,auto) 1fr;gap:18px}\n.resolve-moves p>span{word-break:keep-all;overflow-wrap:anywhere}\n.resolve-moves b{display:flex;align-items:center;gap:5px;color:#ffd797;max-width:9em}\n.resolve-moves b>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}\n.resolve-moves i:not(.seat-pin){font-style:normal;margin:0 .3em;color:#c6a266}\n.resolve-moves small{font-size:.94em;color:#afcee5;text-align:center}\n.resolve-actions{flex:none}\n.resolve-actions button{font-size:15px;min-height:44px;min-width:164px;padding:8px 16px}\n@keyframes resolve-veil{from{opacity:0}}\n@keyframes settle-hp{from{width:var(--from)}}\n@keyframes settle-recover{from{width:var(--from)}43%,53%{width:var(--low)}}\n@keyframes resolve-tally{from{opacity:0;transform:translateY(8px)}}\n@keyframes settle-hit{24%{filter:brightness(1.45);transform:translateY(-4px) scale(.97)}}\n@media(max-width:740px),(max-height:510px){\n  .resolving .unit{gap:3px}\n  .impact-tally{gap:3px}\n  .impact-tally>*{font-size:12px;padding:3px 5px}\n  .resolve-moves{gap:5px;font-size:13px}\n  .resolve-moves p{gap:10px;grid-template-columns:5em 1fr}\n  .resolve-moves i:not(.seat-pin){margin:0}\n  .resolve-actions button{padding:7px 11px;font-size:14px}\n  .impact-summary{font-size:13px;padding:7px 10px;gap:10px}\n  .impact-summary>b{font-size:12px}\n  .impact-routes{column-gap:12px}\n  .impact-summary-body{gap:3px}\n  .impact-summary-body .impact-routes{flex-wrap:nowrap}\n  .impact-summary-body .impact-routes>span{min-width:0}\n}\n@media(max-width:600px){\n  .resolve-title:before,.resolve-title:after,.resolve-title .text-btn span{display:none}\n  .resolve-title h2{font-size:clamp(14px,4vw,18px)}\n  .screen>.resolve-title{gap:5px}\n}\n@media(max-width:540px){\n  .board{--head:70px}\n  .screen>.hud,.screen>.resolve-title{display:grid;grid-template-columns:1fr auto;grid-template-rows:40px 27px;\n    gap:0;min-height:70px;padding:0 8px}\n  .screen>.hud>div:first-child,.screen>.hud>div:last-child{grid-row:1;gap:clamp(3px,1.4vw,8px)}\n  .screen>.hud>div:last-child{justify-self:end}\n  .screen>.hud .tool[data-act=\"guide\"]{display:none}\n  .screen>.hud .round-title,.resolve-title h2{grid-area:2/1/3/-1;width:100%;text-align:center;font-size:14px;letter-spacing:0}\n  .hud .live-score,.round-title .round-change{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}\n  .round-title .round-change{width:100%;font-size:11px;gap:5px}\n  .round-title .timer{position:static;transform:none;padding:0 0 0 4px;font-size:12px}\n  .hud .live-points{min-width:0;gap:8px}\n  .hud .live-points>span>span{max-width:3em}\n  .resolve-title>.i-swords{display:none}\n  .resolve-title .gold-balance{position:static;justify-self:start;grid-area:1/1}\n  .resolve-title .text-btn,.resolve-title .tool{grid-area:1/2;position:relative;right:auto;justify-self:end}\n  .resolve-title .text-btn{margin-right:46px}\n  .resolve-title .text-btn span{display:inline}\n  .screen>.hud .text-btn[data-act=\"log\"]{display:inline-flex}\n}\n@media(max-width:370px){\n  .gold-balance{gap:3px;padding:5px}\n  .gold-balance small{font-size:12px}\n  .screen>.hud>div:first-child,.screen>.hud>div:last-child{gap:3px}\n  .screen>.hud .tool,.screen>.hud .text-btn{width:26px}\n  .hud .live-score{font-size:13px;gap:6px}\n}\n/* In a compact header the clock shares the title line, including during a notice. */\n@media(max-width:540px),(max-height:590px) and (orientation:landscape){\n  .hud .round-title:has(.timer):has(.round-change){padding-right:54px}\n  .hud .round-title:has(.timer) .round-change{left:0;right:54px;min-width:0;width:auto;transform:translateY(-50%)}\n  .hud .round-title:has(.round-change) .timer{position:absolute;left:auto;right:0;top:50%;transform:translateY(-50%);padding:0 3px;font-size:12px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .board.resolving .unit .model{height:min(19vh,calc(100% - 58px))}\n  .resolve-content{padding-block:24px 13px;gap:9px}\n  .resolve-moves{gap:1px;font-size:12px}\n  .resolve-moves p{grid-template-columns:6em 1fr}\n  .resolve-actions button{min-height:36px;padding:4px 10px}\n  .impact-summary{padding-block:4px;font-size:12px}\n  .impact-summary-body{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px}\n  .impact-summary-body .impact-routes{min-width:0;flex-wrap:wrap}\n  .impact-summary-body small{display:flex;flex-wrap:wrap;gap:2px 10px;white-space:normal;word-spacing:normal}\n  .resolving.multi .resolve-moves{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}\n  .resolving.multi .resolve-moves small{grid-column:1/-1}\n  .resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:6px}\n  .resolving.multi .resolve-moves b>span{max-width:3em}\n}\n@media(max-height:420px) and (min-width:541px) and (orientation:landscape){\n  .resolving .resolve-content{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);\n    align-items:center;gap:6px 14px;padding:23px 12px 12px}\n  .resolve-content .impact-summary{grid-column:1/-1;justify-self:center}\n  .resolving .resolve-moves{min-width:0;max-height:100%;justify-self:center}\n  .resolve-content .resolve-actions button{min-width:112px;min-height:42px;font-size:13px;padding:4px 8px}\n}\n@media(max-height:355px) and (min-width:541px) and (orientation:landscape){\n  .resolving .resolve-content{column-gap:8px}\n  .resolving.multi .resolve-moves{gap:2px 6px}\n  .resolve-content .resolve-actions button{min-width:103px}\n  .impact-summary-body .impact-routes>.received+.dealt{border:0;padding:0}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .impact-summary{width:100%;justify-content:space-between}\n  .impact-summary-body .impact-routes{flex-wrap:wrap}\n  .impact-summary-body .impact-routes>.received+.dealt{border:0;padding:0}\n  .resolve-content{gap:clamp(9px,2.2vh,18px)}\n}\n\n@media(min-width:760px) and (min-height:591px){\n  .resolving.multi .resolve-moves{width:min(92%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}\n  .resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:10px}\n  .resolving.multi .resolve-moves small{grid-column:1/-1}\n}\n@media(max-width:540px) and (max-height:650px) and (orientation:portrait){\n  .resolving .resolve-content{padding-block:29px 15px;gap:7px}\n  .resolving .resolve-moves{gap:3px;font-size:12px;line-height:1.28}\n  .resolving .impact-summary{padding:5px 7px;gap:6px;font-size:12px}\n  .resolving .impact-routes{column-gap:8px}\n  .resolving .impact-summary-body{gap:2px}\n}\n@media(max-height:355px) and (min-width:541px) and (orientation:landscape){\n  .resolving.multi .resolve-moves{line-height:1.22;min-height:15px}\n  .resolving.multi .resolve-moves .seat-pin{font-size:10px}\n}\n\n/* Relay resolves at each actor's turn end. Keep the next defense visually\n   separate from the completed rows and the destination outside the scroll. */\n.resolving.relay .resolve-content{gap:clamp(8px,1.7vh,20px);padding-block:clamp(30px,4.5vh,54px) max(12px,env(safe-area-inset-bottom))}\n.relay-report{display:flex;flex-direction:column;width:min(100%,790px);min-height:0;overflow:hidden;\n  color:#e4efff;background:#15233a;border:1px solid #889fbc66;border-radius:12px;font-size:clamp(14px,1.1vw,18px);line-height:1.4;scrollbar-width:thin}\n.relay-events,.relay-next{overflow:auto;overscroll-behavior:contain}\n.relay-events{min-height:0}\n.relay-events thead{position:sticky;top:0;z-index:1;background:#15233a}\n.relay-heading,.relay-next{flex:none}\n.relay-next{max-height:33%}\n.turn-history .relay-next{max-height:none;margin-bottom:10px;border-radius:7px;font-size:14px}\n.relay-heading,.relay-heading>span,.relay-pending{display:flex;align-items:center;gap:8px}\n.relay-heading{justify-content:space-between;padding:3px 12px 3px 17px;background:#20334d;color:#d7e7fb;font-size:.95em}\n.relay-heading .i-cycle{color:#ffce80}\n.relay-heading .text-btn{padding:5px;color:#ffda93;font-size:inherit;min-height:30px}\n.relay-report table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}\n.relay-report th,.relay-report td{padding:7px 9px;border-bottom:1px solid #8199b63d}\n.relay-report tr>:first-child,.relay-report tr>:nth-child(2){text-align:left}\n.relay-report tr>:first-child{width:19%;padding-left:17px}\n.relay-report tr>:nth-child(3){width:24%}\n.relay-report tr>:nth-child(n+4){width:10%}\n.relay-report thead th{font-size:.9em;font-weight:500;color:#b2c8e3;padding-block:6px}\n.relay-report tr.self{background:#1b2c46}\n.relay-name{display:flex;justify-content:start;gap:8px;color:#ffdc98;font-size:inherit;font-weight:700;width:100%;padding:2px 0}\n.relay-name:hover span{text-decoration:underline}\n.relay-name i:not(.seat-pin){border:1px solid #b4c7dd7a;color:#cadcf2;border-radius:50%;font-size:.84em;line-height:1.52;width:1.66em;text-align:center;font-style:normal;flex:none}\n.relay-name small{flex:none;white-space:nowrap}\n.relay-name span,.relay-hit small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.relay-report small{color:#b4cae4;font-weight:400;font-size:.88em}\n.relay-chain{overflow-wrap:anywhere}\n.relay-chain i{font-style:normal;color:#cbac75;margin:0 3px}\n.relay-chain .relay-notes{display:block;color:#f4cd91;margin-top:2px}\n.relay-hit small{display:inline-block;max-width:calc(100% - 3em);vertical-align:middle;margin-right:.6em}\n.relay-hit strong,.relay-report tr td:nth-last-child(-n+2){font-size:1.1em;font-weight:700}\n.relay-block{color:#80d9ff}\n.relay-report .loss{color:#ff9f8f}\n.relay-report .safe{color:#92e6c4}\n.relay-pending{padding:9px 17px;gap:14px;flex-wrap:wrap;overflow-wrap:anywhere;background:#193451}\n.relay-pending b{color:#91dbff}\n.relay-pending strong{color:#ffcc8c}\n.relay-pending small{margin-left:auto;color:#cadff4}\n.relay-pending.outgoing{background:#2e3042}\n.relay-pending.outgoing b{color:#ffcf87}\n.relay-bonus{color:#ffdc9d;padding:6px 12px;font-size:.93em;text-align:center}\n@media(min-height:511px) and (min-width:741px){\n  .board.resolving.relay.multi{--top:46%}\n  .multi .relay-report{width:min(96%,910px)}\n  .multi .relay-report :is(th,td){padding-block:4px}\n  .multi .relay-heading,.multi .relay-bonus{padding-block:3px}\n  .multi .relay-pending{padding-block:6px}\n}\n@media(max-width:740px),(max-height:650px){\n  .relay-report{font-size:13px}\n  .relay-report th,.relay-report td{padding:5px}\n  .relay-name,.relay-pending{gap:6px}\n  .relay-report tr>:first-child{padding-left:9px}\n  .relay-heading,.relay-pending{padding-inline:9px}\n  .relay-heading{padding-block:0}\n  .relay-pending{padding-block:6px}\n  .relay-chain i{margin:0}\n}\n@media(max-width:540px){\n  .resolving.relay .resolve-content{padding-inline:8px;gap:9px}\n  .relay-report tr>:first-child{width:24%}\n  .relay-report tr>:nth-child(3){width:21%}\n  .relay-report tr>:nth-child(n+4){width:13%}\n  .relay-report th,.relay-report td{padding-inline:2px}\n  .relay-heading,.relay-heading>span,.relay-name{gap:4px}\n  .relay-name i{font-size:11px}\n  .relay-name:has(small){flex-wrap:wrap;row-gap:0}\n  .relay-name small{width:100%;text-align:left}\n  .relay-hit small{display:block;max-width:100%;margin:0}\n  .relay-pending{gap:3px 8px}\n  .relay-pending small{font-size:12px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  .resolving.relay .resolve-content{padding:23px 8px 7px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);gap:7px}\n  .relay-report{font-size:12px;max-height:100%;justify-self:center}\n  .relay-report th,.relay-report td,.relay-report thead th{padding-block:2px}\n  .relay-heading .text-btn{min-height:24px;padding:2px}\n  .relay-pending,.relay-bonus{padding-block:3px}\n  .relay-pending{gap:2px 8px}\n  .relay-hit small{max-width:calc(100% - 2.4em);margin-right:3px}\n  .relay-report tr>:nth-child(3){width:27%}\n  .relay-report tr>:first-child{width:18%}\n  .relay-report small{font-size:11px}\n  .relay .resolve-actions button{min-width:100px}\n  .relay-report:has(.relay-name small) tr>:first-child{width:23%}\n  .relay-name:has(small){flex-wrap:nowrap;gap:3px}\n  .relay-name small{width:auto}\n  .relay-name{padding-block:0}\n  .relay-name i{font-size:10px}\n  .relay-report :is(th,td),.relay-report thead th{padding-block:1px}\n}\n@media(max-height:355px) and (orientation:landscape){\n  .board.resolving.relay.multi{--top:42%}\n  .multi .relay-report{line-height:1.3}\n  .multi .relay-report :is(th,td){padding-block:0}\n}\n\n/* Playback uses the existing instruction line so that the hand stays still. */\n.trace-controls{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;padding:1px 5px;\n  border-radius:9px;background:#14243b;border:1px solid #ad9465;line-height:1.25;color:#ffdc94}\n.trace-controls span{min-width:0;margin:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}\n.trace-controls button{height:29px;min-width:31px;padding:0 5px;color:#d9efff;font-size:13px;flex:none;border-radius:6px}\n.trace-controls button:hover:enabled{background:#39557a}\n.prompt:has(.trace-controls)>:not(.trace-controls){display:none}\n.board:has(.trace-controls) .tracing .casts .cast-caption{display:none}\n.board:has(.trace-controls) .trace-step{outline:2px solid #ffda80;outline-offset:-2px}\n@media(max-width:800px),(max-height:590px){\n  .trace-controls{gap:2px;padding:1px 3px}\n  .trace-controls span{margin:0 3px}\n  .trace-controls button{height:25px;min-width:27px;padding:0 3px;font-size:12px}\n}\n@media(max-height:500px) and (orientation:landscape){\n  .trace-controls{position:absolute;bottom:0}\n  .trace-controls button{height:20px}\n}\n.hand-lookup{border:1px solid #8aa8c67a;border-radius:8px;background:#1c2b42;padding:4px 9px;color:#ffdfa7}\n.hand-lookup:has(.can-count){display:grid;grid-template-columns:auto auto;gap:1px 6px;line-height:1.16}\n.hand-lookup .ico{grid-row:1/3}\n.hand-lookup .can-count{color:#93e8d8;font-size:12px}\n.hand .card.unavailable[aria-description]{filter:saturate(.48) brightness(.79)}\n.hand .card[aria-description] .card-type.live{background:#642e27;color:#fff3dd}\n.hand .desc strong{color:#07517a;font-size:1.16em;font-weight:800}\n.hand-insight{margin:0 0 12px;padding:10px 12px;border-left:3px solid #69d4c6;border-radius:5px;background:#10263a;color:#dbeaf7;overflow-wrap:anywhere}\n.hand-insight h3{font-size:14px;color:#93e9ce}\n.card-detail .hand-insight p{margin:4px 0 0;font-size:14px}\n.prompt:has(.play-outlook) .instruction{visibility:hidden}\n.play-outlook{position:absolute;inset-inline:20%;display:flex;align-items:center;justify-content:center;\n  gap:clamp(8px,1.35vw,20px);color:#e9f2ff;font-variant-numeric:tabular-nums;line-height:1.4;\n  white-space:nowrap;pointer-events:none;overflow:hidden}\n.play-outlook b{color:#ffdb91;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}\n.play-outlook span{flex:none}\n.play-outlook span:last-child{color:#a4ebdf;font-weight:700}\n.unit .statusbar:has(.outlook-badge)>:not(.outlook-badge){display:none}\n.unit .statusbar .outlook-badge{color:#c6f6f4;padding:0 5px;font-weight:700;font-size:clamp(11px,1vw,14px);background:#163e4d;border-radius:5px;box-shadow:inset 0 0 0 1px #5eafb5}\n.unit.rival .statusbar .outlook-badge{color:#ffe4b8;background:#59302d;box-shadow:inset 0 0 0 1px #cb8562}\n.unit:has(.outlook-badge) .hp{border-color:#ffcf78}\n.unit.eligible:has(.unit-face:focus-visible){outline:2px solid #ffe0a7;background:#ffd98719}\n.unit.eligible .unit-face:focus-visible{outline:none}\n.actions .end.fatal-end{color:#fff6e6;border-color:#ffb4a1;background:linear-gradient(#b94b3d,#8a282f);gap:4px}\n.actions .end.fatal-end:before{content:\"!\";font:bold .86em/1.05 var(--font);width:1.1em;border:1px solid;border-radius:50%}\n.results .fall-link,.bout-record .fall-link{color:#ffd694}\n.results .deciding-round{margin-top:10px;color:#eedcba;line-height:1.5}\n@media(max-width:560px){\n  .results .result-links:has(.fall-link){gap:5px 10px}\n  .results .result-links:has(.fall-link) button{font-size:12px;min-height:32px}\n}\n.exchange b.preview-value{border-radius:4px;background:#f8bc5521;box-shadow:0 0 0 1px #e6bb6c88}\n.exchange .time-label .preview-value{color:#ffe19b}\n.trace-layer b{text-align:center}\n.trace-layer b small{display:block;margin-top:2px;color:#bdedff;font-size:.9em}\n.float.guard{font:800 clamp(13px,1.65vw,25px)/1.2 var(--font);white-space:nowrap}\n@media(max-width:980px){.play-outlook{inset-inline:23% 26%;font-size:12px}}\n@media(max-width:600px) and (orientation:portrait){.play-outlook{inset-inline:6px;gap:9px}}\n@media(max-height:590px) and (orientation:landscape){.play-outlook{inset-inline:1% 36%;font-size:11px}}\n.attack-receipt{border:1px solid #7999bd77;border-radius:8px;background:#1b2c44;color:#e1edff;\n  padding:4px 12px;min-width:120px;align-items:center;text-align:center;min-height:36px;font-variant-numeric:tabular-nums}\n.attack-receipt:hover{text-decoration:none}\n.attack-receipt span:after{content:\" ›\";color:#ffd79a}\n.turn-dialog>header{gap:16px;padding-block:12px}\n.turn-tabs{flex:1;display:flex;align-items:center;gap:7px}\n.turn-tabs button{padding:7px 12px;min-height:36px;font-size:14px;border-radius:8px;white-space:nowrap}\n.turn-tabs button[aria-pressed]{background:#132137;border:1px solid #516785;color:#c2daef}\n.turn-tabs button[aria-pressed=true]{color:#ffde9c;background:#413634;border-color:#dcb576}\n.turn-tabs .text-btn{margin-left:auto;padding-inline:3px}\n.turn-history{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n.turn-history header{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap}\n.turn-history h3{font-size:17px;color:#ffde9c}\n.turn-history .impact-routes{padding:8px 0 12px;gap:5px 12px;font-size:15px;overflow-wrap:anywhere}\n.turn-history .impact-routes>span{white-space:normal}\n.turn-history .round-income{color:#ffdb92;font-size:14px;line-height:1.55}\n.turn-history article{border-top:1px solid #819abc55;padding:12px 0;font-size:14px;color:#cbdbee}\n.turn-history article:last-child{padding-bottom:0}\n.turn-history article h4{display:flex;align-items:center;gap:5px;flex-wrap:wrap;color:#ffde9c;font-weight:700}\n.turn-history article h4 span{margin-left:auto;font-weight:500;color:#d6e7fb}\n.turn-history h4 .loss{color:#ffa28f}\n.turn-history h4 .safe{color:#94e8c8}\n.turn-history article p{margin:5px 0;line-height:1.55}\n.turn-history summary{display:flex;align-items:center;gap:9px;line-height:1.5;min-height:34px;cursor:pointer;color:#c4d7ed}\n.turn-history summary::-webkit-details-marker{display:none}\n.turn-history summary b{flex:none;font-size:13px;font-weight:500;color:#a9daff}\n.settled-cards summary span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.settled-hits summary b,.turn-history .hit-line b{color:#ffceb0}\n.turn-history .hit-line b{font-size:13px;font-weight:500;margin-right:5px;white-space:nowrap}\n.settled-hits[open] p{border-left:2px solid #eab79588;padding-left:9px;font-size:13px}\n.turn-history summary:after{content:'';flex:none;width:6px;height:6px;border:solid #a9daff;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 3px auto}\n.turn-history details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}\n.turn-history summary:hover b{color:#ffe0a7}\n.turn-history summary:focus-visible{outline:2px solid #ffe0a7;outline-offset:2px}\n.summary .victors{margin:0 0 10px;overflow-wrap:anywhere}\n.summary .victors b{font-size:17px;color:#ffda94}\n.summary p:has(.deciding-score){margin-top:14px}\n.deciding-score{display:block;font-size:17px;color:#ffe0a2;font-variant-numeric:tabular-nums;text-wrap:balance;overflow-wrap:anywhere}\n.deciding-score span{display:inline-block;max-width:100%}\n.turn-history .knockout{grid-template-columns:auto 2fr 3fr}\n@media(max-width:440px){\n  .turn-dialog>header{gap:9px}\n  .turn-tabs{gap:5px}\n  .turn-tabs button{font-size:12px;padding-inline:7px}\n  .turn-tabs .text-btn{gap:3px}\n  .turn-history article h4{font-size:13px}\n  .turn-history .brief-play small{margin-left:0}\n}\n@media(min-width:601px) and (max-width:980px),(max-height:590px) and (orientation:landscape){\n  .board .prompt>.attack-receipt{display:flex;position:static;flex:none;max-width:24%;min-width:0;min-height:0;padding:3px 7px;font-size:11px}\n  .board .prompt>.instruction{flex:1;min-width:0}\n  .board .prompt{padding-inline:8px;justify-content:space-between}\n  .board .prompt>.owned{position:static;max-width:21%}\n  .board .prompt>.attack-receipt{min-width:min(116px,21vw)}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board .prompt>.owned{display:none}\n  .board .prompt>.attack-receipt{flex-direction:row;gap:5px;max-width:35%;padding:2px 5px;font-size:10px}\n  .board .prompt>.attack-receipt b{flex:none}\n  .board .prompt{padding-inline:1px}\n  .board .hand-lookup{padding-block:2px}\n  .board .hand-lookup .can-count{font-size:10px}\n}\n.hand-lookup:hover{border-color:#ffcf80}\n.playzone .hand-edge{position:absolute;z-index:12;width:24px;height:49px;padding:0;flex-direction:column;gap:2px;\n  translate:0 -50%;background:#152841f7;border:1px solid #c7b17a;color:#ffdf9e;border-radius:0 9px 9px 0;\n  font-size:12px;font-weight:bold;box-shadow:0 2px 8px #0008;touch-action:manipulation}\n.playzone .hand-edge.forward{translate:-100% -50%;border-radius:9px 0 0 9px}\n.hand-edge b{font:700 24px/.75 var(--font)}\n.playzone .hand-edge[hidden]{display:none}\n.playzone .hand-edge:hover{background:#354965}\n.playzone .hand-edge.hint-edge{border-color:#ffdb77;background:#543912;color:#ffe092;box-shadow:0 0 8px #ffb53599}\n.playzone .hand-edge.hint-edge::before{content:\"✦\";position:absolute;top:-10px;background:#432e17;border-radius:50%;width:16px;color:#ffdc76}\n.hand .card.located,.hand .card:focus-visible{z-index:10;box-shadow:0 0 0 3px #ffdb84,0 0 22px #ffb74f66;filter:none;outline:none}\n.hand .card.located.unavailable{filter:saturate(.55)}\n@media(min-width:801px) and (min-height:591px){\n  .resources{gap:8px}\n  .energy-btn{gap:2px}\n  .hand-lookup{min-height:32px}\n  .hand.packed{padding:12px 8px 25px;margin-block:-12px -25px;box-sizing:content-box;gap:9px;overflow:auto hidden;justify-content:safe center;overscroll-behavior-x:contain}\n  .hand.packed .card{width:clamp(112px,calc((100% + 9px)/var(--n) - 9px),var(--card))}\n  .hand.packed .card+.card{margin:0}\n  .hand.packed .card:hover{transform:translateY(-4px)}\n}\n@media(max-width:800px) and (min-height:591px){\n  .resources{gap:7px}\n  .hand-lookup{min-height:32px}\n  .playzone .hand{scroll-padding-inline:12px}\n  .playzone .energy-btn .compact-kit{max-width:20vw;overflow:hidden;text-overflow:ellipsis}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .resources:has(.attack-receipt) .energy-btn .energy-name{display:none}\n  .resources:has(.attack-receipt){gap:4px;padding-inline:7px}\n  .resources .attack-receipt{flex:1;max-width:36%;padding-inline:4px}\n  .resources .pile-btn{gap:3px}\n  .resources .hand-lookup{padding:4px 7px}\n  .hand .card .card-label{display:block;top:46%;right:5%;z-index:2;min-width:17px;line-height:17px;background:#111d32ee;border-radius:4px;color:#ffecba;font:600 11px/17px var(--font)}\n  .board .ghost[data-aim],#fx .ghost[data-aim]{width:118px;aspect-ratio:1/1.13}\n  #fx .ghost[data-aim] .illustration{display:none}\n  #fx .ghost[data-aim] .card-type{transform:none;margin:4px 0}\n}\n@media(max-width:425px) and (orientation:portrait){\n  .resources:has(.attack-receipt) .energy-btn{flex-direction:column;gap:1px}\n  .resources .hand-lookup .ico{display:none}\n  .resources .hand-lookup:has(.can-count){grid-template-columns:auto}\n  .resources .hand-lookup .can-count{font-size:11px}\n  .resources .attack-receipt{max-width:40%}\n  .resources .pile-btn[data-act=\"draw\"] .ico{display:none}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .resources{gap:4px}\n  .hand-lookup{padding:2px 6px}\n  .board .unit .unit-foot .badges{top:-20px;left:auto;right:0;max-width:100%;max-height:15px;overflow:hidden}\n}\n\n/* Reserve the room taken by health, status and the forecast. At short\n   heights the stage can give up space before the hand would cover them. */\n.board:not(.resolving){\n  --foot-space:78px;\n  grid-template-rows:var(--head) minmax(0,calc(var(--top) - var(--head))) minmax(max-content,1fr)\n}\n.board .dashboard{padding-top:var(--foot-space)}\n@media(min-width:981px){\n  .board .prompt{min-height:42px}\n}\n@media(max-height:760px),(max-width:800px){\n  .board:not(.resolving){--foot-space:69px}\n}\n@media(max-width:600px) and (orientation:portrait){\n  .board:not(.resolving){--foot-space:65px}\n}\n@media(max-width:600px) and (max-height:610px) and (orientation:portrait){\n  .board:not(.resolving){--foot-space:48px}\n}\n@media(max-height:590px) and (orientation:landscape){\n  .board:not(.resolving){--foot-space:37px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot{display:grid;grid-template-columns:1fr auto;gap:0 4px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .hp{grid-column:1/-1;justify-self:center}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .statusbar{gap:3px}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .badges:empty{display:none}\n  .board .unit:has(.debuffs,.arrow-pin) .unit-foot .badges{position:static;min-height:0}\n  .board.multi .unit .meters .split:has(>:nth-child(3)){gap:1px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .route-mark{font-size:10px;padding-inline:2px}\n  .board.multi .unit .meters .split:has(>:nth-child(3)) .seat-pin{font-size:8px}\n}\n@media(max-height:365px) and (orientation:landscape){\n  .board{--card:clamp(72px,calc(50dvh - 84px),90px)}\n  .board .forecast .after{display:none}\n  .playzone .hand{padding-block:5px}\n  .playzone .energy{width:40px}\n  .playzone .actions .end{min-height:30px}\n  .board .unit-foot .statusbar{font-size:9px;line-height:14px}\n}\n@media(max-width:540px) and (orientation:portrait){\n  .board .unit{padding-top:5px}\n  .board .unit .model{min-height:0;container-type:size}\n  .board .model .pawn{width:min(100cqw,100cqh);height:auto}\n}\n@media(max-width:540px) and (max-height:610px) and (orientation:portrait){\n  .board.multi{--top:40%}\n}\n\n/* Fit an ordinary hand in two rows on tall phones. Keep the same space\n   after a play, so the battlefield and end-turn button stay put. */\n@media(max-width:600px) and (min-width:350px) and (min-height:735px) and (orientation:portrait){\n  .board:not(.resolving) .scenery{grid-area:1/1/3/2;height:197%}\n  .board .playzone .hand{--third:calc((100% - 18px)/3);height:clamp(268px,33dvh,316px);gap:9px;padding:10px 10px 12px}\n  .hand:not(.split-hand):has(>:nth-child(3)) .card{width:min(var(--third),var(--card))}\n  .hand.split-hand{justify-self:center;max-width:506px;flex-wrap:wrap;align-content:center;overflow:visible}\n  .hand.split-hand .card{height:calc((100% - 9px)/2);width:var(--third);aspect-ratio:auto}\n  .hand.split-hand:not(:has(>:nth-child(5))){max-width:365px}\n  .hand.split-hand:not(:has(>:nth-child(5))) .card{width:46%}\n  .board .playzone .hand.packed{--minimum:105px;display:grid;grid-template-columns:repeat(var(--columns),minmax(var(--minimum),1fr));\n    grid-template-rows:repeat(2,minmax(0,1fr));column-gap:6px;max-width:none;overflow:auto hidden}\n  .board .playzone .hand.packed.short-faces{--minimum:84px}\n  .hand.split-hand.packed .card{height:100%;width:100%}\n  .split-hand .card-ink{inset:2px;display:grid;grid-template-rows:22px minmax(0,1fr) auto auto;padding:0 3px;justify-items:center}\n  .split-hand .card-ink>strong{height:100%;font-size:clamp(11px,10.7cqw,15px);padding-left:14%}\n  .split-hand .card-ink>.small-name{font-size:10px;padding-left:20%}\n  .split-hand .card-ink .illustration{height:100%}\n  .split-hand .card-type{font-size:10px;letter-spacing:0;transform:translateY(-48%);margin-bottom:-7px}\n  .split-hand .card .desc{font-size:11px;line-height:1.18;min-height:25px;padding:0 0 2px;overflow-wrap:anywhere}\n  .split-hand .card .desc.long,.split-hand .card .desc.very-long{font-size:10px;line-height:1.15;text-wrap:wrap}\n  .hand.split-hand .card .card-label{font-size:10px;top:-4px;right:-4px;line-height:14px;min-width:14px}\n  .split-hand .card-ink .star-price{top:22px}\n  .split-hand .card-ink .cost{width:min(26%,29px);font-size:min(16cqw,18px);left:-6px;top:-5px}\n  /* Give long rule text and replay badges a full-size face. */\n  .board .playzone .hand.split-hand:has(.very-long,.gem-replay){display:flex;flex-wrap:nowrap;max-width:none;overflow:auto hidden}\n  .hand.split-hand:has(.very-long,.gem-replay) .card{width:clamp(140px,18dvh,180px);height:auto;aspect-ratio:1/1.46}\n}\n\n.dialog.pile-dialog{height:min(86dvh,800px);width:min(920px,100%)}\n.pile-dialog .dialog-scroll{padding-top:0}\n.pile-tools{position:sticky;top:0;background:#1c2c46;padding:14px 0 8px;z-index:3;border-bottom:1px solid #526581}\n.pile-tools nav{display:flex;gap:6px;margin-bottom:10px}\n.pile-tools button{flex:1;border-radius:7px;gap:6px;min-height:38px;font-weight:bold;background:#152339;border:1px solid #53617c}\n.pile-tools button[aria-pressed=true]{color:#ffe1a4;border-color:#e5ba78;background:#573f2d}\n.pile-tools button[aria-pressed=true] small{color:inherit}\n.pile-query{display:flex;gap:8px}\n.pile-query input{min-width:0}\n.pile-query button[data-act]{flex:none;padding-inline:12px;font-size:14px}\n.pile-tools input,#choice-search{border:1px solid #617696;border-radius:8px;background:#101c30;color:#fff4de;width:100%;min-height:40px;padding:6px 11px;font-size:16px}\n.pile-tools>small{display:block;margin-top:6px;font-size:13px}\n.hand-result{display:grid;align-items:center;grid-template-columns:44px minmax(0,1fr) auto;gap:15px;padding:13px 0;border-bottom:1px solid #394e69;line-height:1.5}\n.hand-result .art{width:100%;border-radius:6px}\n.hand-result p{font-size:14px;color:#d0def3;overflow-wrap:anywhere}\n.hand-result b{color:#a2dfff;font-size:14px}\n.hand-result small{margin-left:6px;color:#f0b2a7}\n.hand-result .can-cast{color:#8aeac9}\n.hand-result [data-act=\"locate\"]{border:1px solid #bba475;background:#2a3548;border-radius:7px;padding:7px 14px;color:#ffdb92}\n.choices [hidden]{display:none}\n#choice-search{margin-bottom:10px}\n@media(max-width:600px){\n  .pile-dialog .dialog-scroll{padding-inline:12px}\n  .pile-tools nav{gap:3px}\n  .pile-tools button{font-size:12px;flex-direction:column;gap:1px;padding:4px 0}\n  .hand-result{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}\n  .hand-result [data-act=\"locate\"]{font-size:13px;padding:9px}\n  .hand-result small{margin-left:2px}\n}\n\n/* Rotating free-for-alls use the existing prompt and empty hand space. */\n.watching .prompt>.instruction{max-width:65%;min-width:0}\n.initiative,.initiative-seat,.relay-wait strong,.relay-watch small,.relay-watch strong,.relay-effects,.relay-effects>span{\n  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0}\n.initiative{max-width:100%;gap:clamp(3px,.75vw,12px);color:#dee8f6;font-size:clamp(12px,1.03vw,16px)}\n.initiative>i{font:600 1.3em/1 var(--font);color:#889cb7}\n.initiative-seat{gap:.33em;white-space:nowrap}\n.initiative-seat>span,.relay-watch small>span,.relay-effects span>span,.relay-wait strong>span{\n  display:inline-block;max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.initiative-seat.finished{color:#aebcd2}\n.initiative-seat.finished .ico{color:#8fdaba}\n.initiative-seat.current{flex-shrink:.4;padding:3px 8px 3px 4px;border-radius:18px;color:#fff1ca;\n  background:#503a25;box-shadow:inset 0 0 0 1px #e8be71,0 0 12px #ffbf5c18}\n.initiative-seat b{color:#ffe09a;font-size:.9em;font-weight:600}\n.initiative-seat .seat-pin{font-size:.84em}\n.relay-wait,.relay-watch{min-width:0;color:#f1e7d4;max-width:100%;--cue:460ms}\n.relay-wait{display:grid;gap:10px;text-align:center}\n.relay-wait strong{font-size:clamp(17px,1.55vw,23px);color:#ffdc94;gap:8px}\n.relay-wait strong i{width:5px;height:5px;background:currentColor;border-radius:50%;\n  box-shadow:9px 0 currentColor,18px 0 currentColor;margin-right:18px;animation:relay-thinking 1.15s ease-in-out infinite alternate}\n.relay-wait>span{color:#adbed7;font-size:14px;min-height:1.5em}\n.relay-watch{display:flex;align-items:center;gap:clamp(10px,1.4vw,22px);font-size:clamp(14px,1.12vw,18px)}\n.relay-face{width:clamp(64px,min(11vh,9vw),108px);aspect-ratio:4/5;flex:none;border:2px solid #e5c486;\n  border-radius:9px;display:grid;place-items:center;padding:4px;box-shadow:0 5px 11px #0006;background:#423831}\n.relay-face .art{width:100%;aspect-ratio:1;border-radius:5px}\n.relay-watch>div{display:grid;gap:.45em;justify-items:start;min-width:0}\n.relay-watch small{font-size:.94em;color:#c0d2ea}\n.relay-watch strong{font-size:1.55em;color:#ffdc96;line-height:1.14}\n.relay-watch .relay-timing{color:#becde1;font-size:.9em}\n.relay-effects{gap:.5em;justify-content:flex-start;flex-wrap:wrap;max-width:100%}\n.relay-effects>b,.relay-effects>span{font-weight:600;background:#163c58;color:#9be6ff;border-radius:6px;padding:.2em .48em}\n.relay-effects .target-danger{background:#6d2834;color:#ffc2ad}\n.relay-effects .target-strike{background:#443426;color:#ffdf9f}\n.relay-effects .seat-pin{font-size:.74em}\n.relay-effects b{white-space:nowrap}\n.rotating .unit.acting .unit-name{color:#fff1b7;text-shadow:0 2px 3px #191220,0 0 7px #572e0c}\n.rotating .unit.acting .model i{background:#ffce638c;box-shadow:0 0 12px #ffe18a85}\n.watching .relay-thinking{color:#ffedbb;font-size:12px;white-space:nowrap;gap:3px;padding-inline:5px;\n  background:#19233ddd;border:1px solid #ecce90b3}\n.relay-thinking .ico{animation:turn-card 1.6s ease-in-out infinite}\n.watching .unit:has(.relay-thinking) .model i{animation:turn-ring 1.3s ease-in-out infinite alternate}\n@keyframes turn-card{0%,100%{rotate:-10deg}50%{rotate:10deg;translate:0 -2px}}\n@keyframes turn-ring{from{opacity:.68;scale:.89}to{opacity:1;scale:1.04}}\n.rotating .field{--cue:460ms}\n.accelerated .rotating :is(.field,.relay-watch){--cue:153ms}\n.rotating .relay-spark{stroke:#fff4cc;stroke-width:5;stroke-dasharray:.11 1;stroke-dashoffset:.12;opacity:0;\n  animation:relay-bolt var(--cue) ease-in both}\n.rotating .relay-cast b{animation:relay-label var(--cue) ease-out both}\n.relay-call{position:absolute;display:flex;align-items:center;gap:9px;left:50%;transform:translate(-50%,-50%);\n  width:max-content;max-width:98%;font-size:13px;line-height:1.2;padding:4px 12px;white-space:nowrap;\n  background:#101e33f7;color:#c3d3e7;border:1px solid #d6ad65;border-radius:7px;box-shadow:0 2px 5px #0a0f1c55}\n.relay-call strong{color:#ffdf9c;font-size:1.13em;min-width:0}\n.relay-call span,.relay-call strong{overflow:hidden;text-overflow:ellipsis}\n.relay-call span{max-width:6em}\n.rotating .tracing .casts:has(.trace-step) .cast-caption{top:50%;transform:translate(-50%,-50%);\n  max-width:calc(24vw - 4px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;\n  text-align:center;line-height:1.18;padding:2px 5px}\n.rotating .field:has(.relay-call) .tracing .casts .cast-caption,\n.rotating:has(.relay-watch) .acting.tracing .casts .cast-caption,\n.rotating:has(.relay-watch) .field:has(.acting.tracing) .relay-call{display:none}\n.rotating .actions .relay-skip{background:#1d3049;color:#c8e1fa;border:1px solid #4a6581;font-size:15px}\n.rotating .actions .relay-skip:hover{background:#284366;color:#fff5ce}\n.rotating .field:has(.relay-cast) .tracing .model .pawn{animation:relay-stride var(--cue) ease-in-out}\n.rotating .field:has(.self-cast) .tracing .model .pawn{filter:brightness(1.12) drop-shadow(0 0 9px #73dcff)}\n.rotating:has(.relay-cast) .relay-face{animation:relay-deal var(--cue) ease-out}\n@keyframes relay-thinking{from{opacity:.36}to{opacity:1}}\n@keyframes relay-bolt{0%{stroke-dashoffset:.12;opacity:0}16%,80%{opacity:1}100%{stroke-dashoffset:-1;opacity:0}}\n@keyframes relay-label{0%{opacity:.25;translate:0 6px}62%{opacity:1;translate:0 -3px}100%{translate:0 0}}\n@keyframes relay-stride{0%,100%{translate:0 0}38%{translate:var(--cast-shift) -4px}}\n@keyframes relay-deal{from{translate:-8px 5px;rotate:-4deg}to{translate:0 0;rotate:0deg}}\n@media(max-width:900px),(max-height:535px){\n  .initiative{gap:4px}\n  .initiative-seat:not(.current)>span{max-width:3em}\n  .initiative-seat.current>span{max-width:4.5em}\n  .initiative-seat.current{padding:2px 6px 2px 3px}\n  .relay-effects span>span{max-width:3em}\n}\n@media(max-width:690px){\n  .watching .relay-thinking{font-size:11px;padding-inline:3px}\n  .watching.four .relay-thinking .ico{display:none}\n  .board.watching .prompt{justify-content:center}\n  .board.watching .prompt>.instruction{max-width:100%}\n  .board.watching .prompt>:is(.owned,.attack-receipt){display:none}\n  .initiative-seat:not(.current)>span{max-width:2.7em}\n  .belt .initiative-seat:not(.current)>span,.belt .initiative-seat .ico{display:none}\n  .relay-effects{gap:4px}\n  .relay-effects>span{gap:3px;padding:3px 5px}\n  .relay-watch{gap:8px;font-size:13px}\n  .relay-watch strong{font-size:1.35em}\n  .relay-call{font-size:12px;gap:7px;padding:4px 8px}\n  .rotating .tracing .casts:has(.trace-step) .cast-caption{font-size:11px;padding:1px 2px}\n}\n@media(max-height:510px){\n  .initiative-seat.current{padding-block:0}\n  .initiative .seat-pin{font-size:10px}\n  .relay-watch{font-size:13px}\n  .relay-watch>div{gap:3px}\n  .relay-watch strong{font-size:1.35em}\n}\n\n/* Advisory marks are separate from selection, keyboard focus and drag targets. */\nbutton[data-assist]{--hint:#ffdc78;--halo:#ffb83273;--symbol:\"✦\";--badge:#392614}\nbutton[data-assist=\"remove\"]{--hint:#ff906c;--halo:#ff503f80;--symbol:\"−\";--badge:#5e211f}\n#app button[data-assist]:not(.dragging),#layers button[data-assist]{\n  box-shadow:inset 0 0 0 2px var(--hint),0 0 0 2px #372518,0 0 14px var(--halo)\n}\n#app .card[data-assist]:not(.dragging){\n  border-color:var(--hint);box-shadow:0 0 0 1px #30201b,0 0 0 3px var(--hint),0 2px 14px 3px var(--halo)\n}\n#app .card[data-assist=\"next\"]:not(.dragging){\n  border-color:#edc675;box-shadow:0 0 0 1px #513715,0 0 6px #ffca5870\n}\n#app .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{\n  content:var(--symbol);position:absolute;right:2%;top:20%;z-index:3;\n  display:grid;place-items:center;width:clamp(16px,19%,26px);aspect-ratio:1;\n  background:var(--badge);color:var(--hint);border:1px solid;border-radius:50%;\n  font:bold clamp(12px,1.2vw,18px)/1 var(--font);pointer-events:none\n}\n#app .card.held[data-assist]::before{top:41%}\n#app .road-option:has(.road-pick[data-assist]){border-color:#ffd979;box-shadow:0 0 12px #ffbf394d}\n#app .road-option:has(.road-pick[data-assist=\"remove\"]){border-color:#ff906c;box-shadow:0 0 12px #ff503f50}\n#app .road-option button.road-pick[data-assist]{border-radius:9px;box-shadow:inset 0 0 0 1px var(--hint)}\n#app .road-pick[data-assist] i:empty::before,#app .road-target[data-assist]::after{\n  content:var(--symbol);font:bold 18px/1 var(--font);color:var(--hint);margin-left:auto\n}\n#app .primary[data-assist],#app .secondary[data-assist],#layers .secondary[data-assist]{position:relative}\n#app :is(.primary,.secondary)[data-assist]::after,#layers .secondary[data-assist]::after{\n  content:var(--symbol);position:absolute;right:-4px;top:-5px;width:17px;height:17px;\n  border-radius:50%;border:1px solid;color:var(--hint);background:var(--badge);\n  font:bold 14px/17px var(--font);text-align:center;pointer-events:none\n}\n#app:not(:has(.dragging)) .unit[data-assist-aim] .model i{\n  background:#ffbd4b55;filter:none;border:2px solid #ffe29b;box-shadow:0 0 12px #ffb033ad\n}\n#app:not(:has(.dragging)) .unit[data-assist-aim]:not(:hover) .model .pawn{\n  filter:drop-shadow(0 0 5px #ffcd67) drop-shadow(0 0 8px #ffcc6288)\n}\n#app .board:not(:has(.assist-arrow,.dragging)) .unit[data-assist-aim] .model::after{\n  content:\"✦\";position:absolute;z-index:3;right:6%;bottom:8%;\n  display:grid;place-items:center;width:clamp(20px,2.2vw,30px);aspect-ratio:1;\n  color:#301f0c;background:#ffe089;border:2px solid #563106;border-radius:50%;\n  box-shadow:0 0 10px #ffba33;font-size:clamp(16px,1.7vw,23px);line-height:1\n}\n.board .assist-arrow,.assist-arrow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}\n.assist-arrow svg{z-index:1;color:#ffda65;fill:none;stroke:#241826;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}\n.assist-arrow svg:last-child{z-index:4}\n.assist-arrow .guide-edge,.assist-arrow .guide-line{stroke-dasharray:7 9}\n.assist-arrow .guide-edge{stroke-width:6}\n.assist-arrow .guide-line{stroke:currentColor}\n.assist-arrow .guide-head{fill:currentColor;stroke-width:3;filter:drop-shadow(0 0 3px #ffbc27b3)}\n.board:has(.assist-arrow) .prompt :is(.instruction,.play-outlook){\n  background:#0e182b;box-shadow:0 0 4px 2px #0e182b;border-radius:6px\n}\n.board:has(.assist-arrow) .unit .statusbar>:is(i,strong):not(:empty){\n  text-shadow:0 0 2px #0b162d,0 0 3px #0b162d,0 0 5px #0b162d,0 0 5px #0b162d\n}\n.board:has(.trace-layer,.hover-target.eligible:not([data-assist-aim])) .assist-arrow{visibility:hidden}\n#app .assist-locate{border:1px solid #b48a4a;border-radius:8px;background:#45321f;color:#ffdf91;\n  padding:7px 10px;min-height:34px;gap:4px;font-size:14px;white-space:nowrap}\n@media(max-width:540px){\n  #app .assist-locate span{display:none}\n  #app .assist-locate{min-width:32px;padding:4px;font-size:17px}\n  #app .draft-controls:has(.assist-locate){gap:5px;flex-wrap:wrap}\n}\n@media(max-width:590px),(max-height:510px) and (orientation:landscape){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{top:auto;bottom:4px;left:39px;width:16px}\n}\n@media(max-width:590px) and (max-height:630px){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{left:32px}\n}\n@media(max-height:510px) and (orientation:landscape){\n  #app .round-offer .card[data-assist]:not([data-assist=\"next\"],.dragging)::before{top:3px;left:32px}\n}\n\n/* Keep the search field under the pointer when only one round matches. */\n.dialog:has(.record-search){height:min(86dvh,800px)}\n.dialog-scroll:has(.record-search){padding-top:0}\n.record-search{\n  position:sticky;top:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;\n  align-items:center;gap:6px 10px;padding:14px 1px 9px;margin-bottom:12px;\n  background:#1d2d47;border-bottom:1px solid #526581\n}\n.record-search:has(select){grid-template-columns:minmax(0,1fr) minmax(95px,36%) auto}\n.record-search input,.record-search select{\n  min-width:0;width:100%;height:39px;border:1px solid #607694;border-radius:7px;\n  background:#101b31;color:var(--paper);padding:5px 10px;font:inherit\n}\n.record-search input::placeholder{color:#aebcd2}\n.record-search select:focus-visible{outline:3px solid #ffe797;outline-offset:2px}\n.record-reset,.record-meta .text-btn{color:var(--pale);font-size:14px}\n.record-reset{height:39px;padding:0 7px}\n.record-meta{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;color:#bed0e6;font-size:13px}\n.record-meta small,.record-meta .text-btn{margin-left:auto}\n.record-meta .text-btn{padding:2px 0}\n.dialog-scroll .record-empty{margin-top:28px;font-size:16px;color:var(--paper);text-align:center}\n.record-search [hidden],[data-record][hidden],.record-bout,\n.record-search:not(.filtering)~.record-older,\n.record-search.filtering~:is(.logs,.round-detail,.power-line,.gear-history,h4){display:none}\n.record-search.filtering~.past-hand .record-bout{display:inline}\n.record-count,.settled .record-hits,.past-hand .record-hits{color:#98edde;font-weight:600}\n.record-hits:not(:empty){margin-left:9px;font-size:13px}\n.brief-play .record-match,.order-title .record-match{\n  color:#102338;background:#ffdd93;box-shadow:0 0 0 2px #ffdd93;border-radius:2px\n}\n@media(max-width:500px){\n  .record-search{gap:5px 6px;padding-top:9px}\n  .record-search input,.record-search select{font-size:16px;padding-inline:6px}\n  .record-reset{padding:0 3px}\n  .record-meta{font-size:12px}\n}\n\n/* Landscape phones. Use the visible viewport while the address bar opens\n   and closes. Keep the stage, forecast and hand in separate rows. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  html:has(.screen.board){overscroll-behavior-x:none}\n  .screen{\n    --safe-x:max(env(safe-area-inset-left),env(safe-area-inset-right));\n    --visible:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))\n  }\n  .screen.board{\n    --head:clamp(36px,calc(var(--visible)*.11),46px);\n    padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom);\n    font-variant-numeric:tabular-nums\n  }\n  .board:not(.resolving){\n    --tray:clamp(112px,calc(var(--visible)*.32 + 29px),184px);\n    --forecast:clamp(29px,calc(var(--visible)*.085),38px);\n    --foot-space:0px;\n    grid-template-rows:var(--head) minmax(0,1fr) auto\n  }\n  .board .hud{padding-inline:8px;min-height:0;gap:6px}\n  .board .hud>div{gap:7px}\n  .board .hud .tool{width:34px;height:34px}\n  .board .hud .text-btn{min-height:34px;font-size:13px}\n  .board .hud .round-title{font-size:16px}\n  .board .scenery{grid-area:1/1/3/2;height:187%;background-size:100% 100%,100% 100%;background-position:top}\n  .board .field{width:100%;container:arena / size}\n  .board .versus{display:none}\n  .board .field .unit-face{bottom:0}\n  .board .field .hp{height:21px;max-width:215px;flex:none}\n  .board .field .hp b{font-size:14px;line-height:1.1}\n  .board .field .unit-name{font-size:14px;line-height:1.25;letter-spacing:0}\n  .board .field .unit-foot .statusbar{font-size:12px;line-height:17px;gap:5px}\n  .board .field .unit-foot .statusbar i{min-width:0;overflow:hidden;text-overflow:ellipsis}\n  .board .field .unit-foot .statusbar strong{flex:none}\n  .board .field .unit .model{container-type:size;min-height:0;margin:0}\n  .board .field .unit .model .pawn{width:min(100cqw,100cqh);height:auto;flex-shrink:0}\n  .board .field .unit .model i{width:min(90cqh,90cqw)}\n\n  /* In duels the fighters face each other across the middle. Each side\n     owns a single hit target, including the space under its stat panel. */\n  .board:not(.multi) .field .unit{\n    --figure:min(44%,155px);--tile:clamp(17px,13cqh,24px);\n    width:100%;max-width:none;justify-content:center;gap:clamp(1px,2cqh,5px);\n    padding:0 calc(var(--figure) + 4px) 0 10px;border-radius:0\n  }\n  .board:not(.multi) .field .right .unit{padding-inline:calc(var(--figure) + 4px) 10px}\n  .board:not(.multi) .field .unit::before{\n    content:\"\";position:absolute;z-index:-1;left:6px;top:50%;translate:0 -50%;\n    width:calc(100% - var(--figure) - 6px);height:min(94%,146px);\n    border-radius:11px;background:linear-gradient(120deg,#0c1b31ed,#101c31d6);\n    box-shadow:inset 0 0 0 1px #bad9ff4d;pointer-events:none\n  }\n  .board:not(.multi) .field .right .unit::before{left:auto;right:6px}\n  .board:not(.multi) .field .eligible::before{box-shadow:inset 0 0 0 2px var(--gold)}\n  .board:not(.multi) .field .unit .model{\n    position:absolute;right:0;bottom:5%;width:var(--figure);height:90%\n  }\n  .board:not(.multi) .field .right .model{left:0;right:auto}\n  .board:not(.multi) .field .unit .unit-top{gap:3px}\n  .board:not(.multi) .field .unit .meters{gap:5px;min-height:0}\n  .board:not(.multi) .field .unit .meters b{font-size:14px;padding:3px 6px;gap:3px}\n  .board:not(.multi) .field .unit .meters .ico{width:14px;height:14px}\n  .board:not(.multi) .field .unit .unit-foot{\n    position:static;display:flex;width:95%;gap:2px;container-type:normal\n  }\n  .board:not(.multi) .field .unit .casts{order:1;max-width:95%}\n  .board:not(.multi) .field .unit .empty-casts{visibility:hidden}\n  .board:not(.multi) .field .unit .cast-caption{top:auto;bottom:calc(100% + 2px)}\n  .board:not(.multi) .field .unit .unit-foot .debuffs,\n  .board:not(.multi) .field .unit .unit-foot .badges{\n    position:absolute;right:0;left:auto;top:auto;bottom:3px;width:var(--figure);max-height:none;\n    align-items:center;justify-content:center;flex-direction:row;flex-wrap:wrap;font-size:12px\n  }\n  .board:not(.multi) .field .unit .unit-foot .badges{top:3px;bottom:auto}\n  .board:not(.multi) .field .right .unit .unit-foot :is(.debuffs,.badges){left:0;right:auto}\n  .board:not(.multi) .field .unit .unit-foot .badges b{font-size:12px;line-height:16px}\n  .board:not(.multi) .field .unit .model .arrow-pin{left:2px;top:15%;right:auto}\n  .board:not(.multi) .field .right .unit .model .arrow-pin{right:2px;left:auto}\n  .board:not(.multi) .field .model .pet{right:2px;bottom:18%;left:auto}\n  .board .field .exchange{display:none}\n  .board .field:has(.exchange)+.dashboard .forecast-base{display:inline-flex}\n  @container arena (min-width:780px) and (min-height:125px){\n    .board .field .exchange{\n      display:block;flex:none;position:static;transform:none;align-self:center;\n      width:clamp(177px,22.5cqw,212px);padding:5px 9px 9px\n    }\n    .board .exchange .time-label{font-size:12px;margin-bottom:2px}\n    .board .exchange .peek-current{font-size:12px;min-height:26px}\n    .board .exchange-grid{gap:4px 2px}\n    .board .exchange-grid :is(small,span){font-size:12px;padding-bottom:1px}\n    .board .exchange-grid b{font-size:16px}\n    .board .exchange-grid b.pending{font-size:13px}\n  }\n  @container arena (max-height:127px){\n    .board:not(.multi) .field .unit{gap:1px;--tile:16px}\n    .board:not(.multi) .field .unit .unit-top{gap:1px}\n    .board:not(.multi) .field .unit .meters b{font-size:13px;padding:2px 4px}\n    .board:not(.multi) .field .unit .unit-name{font-size:13px;padding-block:0}\n    .board:not(.multi) .field .unit .unit-foot{gap:0}\n  }\n}\n\n/* Let the artwork yield space to card text. Variable card widths preserve\n   useful type sizes for long effects without changing the row height. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board .dashboard{padding:0;background:#0b1528}\n  .board .prompt{\n    min-height:var(--forecast);margin:0;padding:0 7px;gap:6px;background:#14243b;\n    border-block:1px solid #8ba4be52;font-size:14px;line-height:1.2\n  }\n  .board .prompt>.instruction{font-size:14px;max-width:none;gap:5px;line-height:1.25;overflow-wrap:anywhere}\n  .board .prompt .forecast{font-size:14px;gap:4px 13px}\n  .board .prompt>.attack-receipt{min-height:calc(var(--forecast) - 5px);font-size:12px;padding-inline:8px;max-width:30%}\n  .board .play-outlook{font-size:13px;inset-inline:1% 31%}\n  .board .dashboard .playzone{\n    height:var(--tray);padding:0 4px;gap:3px;--rail:clamp(84px,11vw,104px)\n  }\n  .board .playzone :is(.resources,.actions){width:var(--rail);padding:0;gap:clamp(2px,1.4dvh,7px);max-height:100%}\n  .board .playzone .energy{width:clamp(40px,12dvh,52px);font-size:22px}\n  .board .playzone .hand-lookup{padding:3px 6px;gap:1px 4px;font-size:13px}\n  .board .playzone .hand-lookup .can-count{font-size:12px}\n  .board .playzone :is(.pile-btn,.undo,.reserve-btn){font-size:13px;min-height:30px;gap:4px}\n  .board .playzone .actions.reservable{gap:clamp(1px,1dvh,5px)}\n  .board .playzone .actions .end{width:100%;min-height:clamp(38px,11.3dvh,49px);font-size:15px;gap:3px;padding:4px 2px}\n  .board .playzone .hand{\n    height:100%;box-sizing:border-box;gap:7px;padding:9px 10px;overflow:auto hidden;\n    scroll-padding-inline:10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;\n    --slots:5;container:fan / inline-size;scrollbar-width:none\n  }\n  .board .playzone .hand:has(>:nth-child(6)){padding-inline:17px;scroll-padding-inline:17px}\n  .board .playzone .hand::-webkit-scrollbar{display:none}\n  .board .playzone .hand .card{\n    --face:calc((100% + 7px)/var(--slots) - 7px);\n    width:clamp(104px,var(--face),144px);height:100%;margin:0;aspect-ratio:auto;\n    scroll-snap-align:start;scroll-snap-stop:normal\n  }\n  @container fan (max-width:555px){.board .hand .card{--slots:4}}\n  @container fan (max-width:440px){.board .hand .card{--slots:3}}\n  @container fan (max-width:340px){.board .hand .card{--slots:2}}\n  .board .hand .card:has(.small-name){min-width:132px}\n  .board .hand .card:has(.desc.long){min-width:154px}\n  .board .hand .card:has(.desc.very-long){min-width:187px}\n  .board .hand .card-ink{\n    inset:2px;display:grid;grid-template-rows:23px minmax(0,1fr) auto auto;\n    justify-items:center;padding:0 4px\n  }\n  .board .hand .card-ink>strong{height:100%;font-size:14px;padding-left:15px;line-height:1.1;letter-spacing:0}\n  .board .hand .card-ink>strong.small-name{font-size:12px;padding-left:18px;white-space:nowrap}\n  .board .hand .card .cost{z-index:3;left:-7px;top:-6px;width:27px;font-size:18px;border-width:2px;box-shadow:inset 0 0 0 1px #bcf3f3,0 2px #17163345}\n  .board .hand .card .star-price{font-size:12px;top:22px;left:-4px;padding:1px 3px;border-width:1px}\n  .board .hand .card-ink .illustration{height:100%;width:100%;min-height:0;border-width:1px}\n  .board .hand .card-ink .art{flex:none}\n  .board .hand .card-ink .card-type{font-size:11px;line-height:1.2;letter-spacing:0;transform:translateY(-44%);margin-bottom:-5px;padding:1px 6px}\n  .board .hand .card-ink .card-type.live{font-size:12px}\n  .board .hand .card .desc{\n    width:100%;min-height:29px;font-size:clamp(12px,11.5cqw,13px);padding:0 0 3px;line-height:1.2;\n    overflow-wrap:anywhere;text-wrap:wrap;word-break:normal\n  }\n  .board .hand .card .desc:is(.long,.very-long){font-size:12px;line-height:1.2}\n  .board .hand .card .desc b{color:#8b291a;font-weight:900}\n  .board .hand .card.chosen{transform:translateY(-3px);box-shadow:0 0 0 3px var(--gold),0 0 14px #ffbf5559}\n  .board .hand .card.unavailable{filter:saturate(.45) brightness(.82)}\n  .board .hand-edge{width:25px;height:54px;font-size:13px}\n  .board .hand-edge.backward{margin-left:-3px}\n  .board .hand-edge.forward{margin-left:3px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:350px){\n  .board .playzone :is(.pile-btn,.undo,.reserve-btn){min-height:25px;font-size:12px}\n  .board .playzone .actions.reservable{gap:1px}\n  .board .playzone .actions.reservable .end{min-height:36px}\n  .board .playzone .hand{padding-block:7px}\n  .board .hand .card-ink{grid-template-rows:20px minmax(0,1fr) auto auto}\n  .board .hand .card-ink>strong{font-size:13px}\n  .board .hand .card .desc{font-size:12px;line-height:1.2;min-height:21px;padding-bottom:2px}\n  .board .hand .card-ink .card-type{margin-bottom:-7px}\n  .board .hand .card .cost{width:24px;font-size:16px}\n  .board .hand .card:has(.desc.long){min-width:169px}\n  .board .hand .card:has(.desc.very-long){min-width:201px}\n  .board .hand .card-ink:has(.long,.very-long){\n    grid-template-columns:40px minmax(0,1fr);grid-template-rows:1fr 1fr auto;\n    gap:0 3px;align-items:center;padding-top:2px\n  }\n  .board .hand .card-ink:has(.long,.very-long) .illustration{grid-area:1/1/3/2;max-height:40px;margin-left:8px}\n  .board .hand .card-ink:has(.long,.very-long)>strong{grid-area:1/2;padding:0;align-self:end;height:auto}\n  .board .hand .card-ink:has(.long,.very-long) .card-type{grid-area:2/2;transform:none;margin:0;font-size:11px}\n  .board .hand .card-ink :is(.long,.very-long){grid-area:3/1/4/-1;padding-top:2px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:315px){\n  .board .playzone .hand .card{min-width:128px}\n  .board .playzone .hand .card:has(.small-name){min-width:132px}\n  .board .playzone .hand .card:has(.desc.long){min-width:169px}\n  .board .playzone .hand .card:has(.desc.very-long){min-width:201px}\n}\n\n/* Multiplayer keeps equal columns so a seat, its arrows and its HP stay\n   together. Place the last cards beside the fighter in the middle row. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board.multi .field{padding-inline:4px;gap:4px}\n  .board.multi .field .side{gap:4px}\n  .board.multi .field .unit{\n    --tile:19px;display:grid;width:100%;max-width:100%;min-width:0;flex:1;\n    grid-template-columns:minmax(0,46fr) minmax(0,54fr);\n    grid-template-rows:auto minmax(0,1fr) auto;\n    gap:1px;justify-items:center;padding:3px 2px 2px;\n    background:linear-gradient(#101d33c4,transparent 50%,#0c192ae8 88%);border-radius:6px\n  }\n  .board.multi .field .unit.eligible{box-shadow:inset 0 0 0 2px #ffd275}\n  .board.multi .field .unit .unit-top{grid-area:1/1/2/-1;gap:2px}\n  .board.multi .field .unit-name{font-size:13px;padding:1px 3px;gap:4px}\n  .board.multi .field .unit-name .seat-pin{font-size:11px}\n  .board.multi .field .unit .meters{\n    flex-direction:row;height:auto;min-height:21px;justify-content:center;align-items:center;gap:3px\n  }\n  .board.multi .field .unit .meters b{font-size:13px;line-height:1.05;padding:2px 4px}\n  .board.multi .field .unit .meters .shield{padding:3px 4px}\n  .board.multi .field .unit .route-mark .route-name{display:none}\n  .board.multi .field .unit .meters .split .route-mark{padding:2px 3px;gap:1px}\n  .board.multi .field .unit .model{\n    grid-area:2/1/3/2;width:100%;height:100%;max-width:105px;max-height:106px\n  }\n  .board.multi .field .unit .casts{\n    grid-area:2/2;max-width:100%;min-width:0;justify-self:center;align-self:start;\n    padding:2px 3px;gap:2px;margin-top:3px\n  }\n  .board.multi .field .unit .casts>.ico{display:none}\n  .board.multi .field .unit .ally-last{max-width:44%;font-size:11px}\n  .board.multi .field .unit .cast-caption{max-width:155%;overflow:hidden;text-overflow:ellipsis}\n  .board.multi .field .unit .unit-foot{\n    display:flex;position:relative;top:auto;grid-area:3/1/4/-1;width:100%;min-width:0;gap:0\n  }\n  .board.multi .field .unit .unit-foot .hp{height:20px;max-width:230px}\n  .board.multi .field .unit .unit-foot .hp b{font-size:13px}\n  .board.multi .field .unit .unit-foot .badges{\n    position:absolute;top:auto;bottom:calc(100% + 4px);left:auto;right:1px;\n    max-width:55%;min-height:0;max-height:34px;justify-content:end;flex-wrap:wrap\n  }\n  .board.multi .field .unit .unit-foot .debuffs{left:0;width:100%;bottom:calc(100% + 3px);font-size:11px}\n  .board.multi .field .unit:has(.debuffs) .unit-foot .badges{bottom:calc(100% + 24px)}\n  .board.multi .field .unit .unit-foot .badges b{font-size:11px;line-height:14px}\n  .board.multi .field .unit .model .pet{right:0;left:auto;bottom:0}\n  .board.multi .field .unit .model .arrow-pin{left:0;right:auto;top:0}\n  .board.multi .field .unit .unit-foot .statusbar{max-width:100%;white-space:nowrap}\n  .board.multi .field .unit .unit-foot .target-delta{max-width:100%;padding-inline:3px;overflow:hidden;text-overflow:ellipsis}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters{flex-direction:column;gap:1px}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters .split{flex-wrap:nowrap}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .meters .shield{position:absolute;right:3px;top:3px;padding:2px 3px}\n  .board.multi .field .unit:has(.split>:nth-child(3)) .unit-name{max-width:calc(100% - 39px);align-self:flex-start}\n  @container arena (max-height:133px){\n    .board.multi .field .unit{--tile:16px;gap:0;padding-block:1px}\n    .board.multi .field .unit .unit-top{gap:0}\n    .board.multi .field .unit-name{font-size:12px;padding-block:0}\n    .board.multi .field .unit .meters b{font-size:12px;padding-block:1px}\n    .board.multi .field .unit .meters .shield{padding-block:2px}\n    .board.multi .field .unit .unit-foot .hp{height:18px}\n    .board.multi .field .unit .unit-foot .statusbar{line-height:15px;font-size:11px}\n    .board.multi .field .unit .casts{margin-top:1px}\n    .board.multi .field .unit .unit-foot .badges{max-height:16px;bottom:calc(100% + 1px)}\n  }\n}\n\n/* Settlement keeps the same seats and a persistent action beside the\n   report. Only the list of moves scrolls for unusually long rounds. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .board.resolving{--top:51%;grid-template-rows:var(--head) calc(var(--top) - var(--head)) minmax(0,1fr)}\n  .board.resolving.relay.multi{--top:46%}\n  .board.resolving .field .unit-name{min-height:0;padding-block:1px}\n  .board.resolving .impact-tally{gap:4px}\n  .board.resolving .impact-tally>*{font-size:14px;padding:4px 6px}\n  .board.resolving.multi .unit-name{grid-area:1/1/2/-1}\n  .board.resolving.multi .impact-tally{grid-area:2/2;flex-direction:column;flex-wrap:nowrap}\n  .board.resolving.multi .impact-tally>*{font-size:13px;padding:3px 4px;white-space:nowrap}\n  .board.resolving .resolve-content{\n    padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;\n    grid-template-rows:auto minmax(0,1fr);gap:6px 12px;background:#0c172a\n  }\n  .board.resolving .resolve-actions{grid-area:1/2/-1/3}\n  .board.resolving .resolve-actions button{font-size:15px;min-height:46px;min-width:110px;padding:6px 10px}\n  .board.resolving .impact-summary{\n    grid-area:1/1;justify-self:stretch;width:100%;max-height:100%;min-height:36px;\n    padding:6px 12px;justify-content:space-between;font-size:14px;gap:7px\n  }\n  .board.resolving .impact-summary>b{font-size:14px}\n  .board.resolving .resolve-moves{\n    grid-area:2/1;width:100%;max-width:none;max-height:100%;justify-self:stretch;\n    font-size:14px;gap:5px;padding:4px 10px;align-self:center\n  }\n  .board.resolving .resolve-moves p{gap:12px;grid-template-columns:5.5em minmax(0,1fr);align-items:baseline}\n  .board.resolving .resolve-moves small{text-align:left;font-size:13px}\n  .board.resolving.multi .resolve-moves p{grid-template-columns:auto minmax(0,1fr);gap:6px}\n  .board.resolving.relay .resolve-content{grid-template-rows:minmax(0,1fr);padding:6px 9px;gap:8px}\n  .board.resolving .relay-report{font-size:14px;max-height:100%}\n  .board.resolving .relay-report small{font-size:12px}\n  .board.resolving .relay-heading .text-btn{min-height:28px}\n  .board.resolving .relay-report :is(th,td){padding-block:2px}\n  .board.resolving .relay-pending{padding-block:4px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:360px){\n  .board.resolving.relay.multi{--top:43%}\n  .board.resolving .resolve-actions button{min-width:98px;font-size:14px;padding-inline:6px}\n  .board.resolving .relay-report{font-size:13px;line-height:1.25}\n  .board.resolving .relay-report :is(th,td){padding-block:1px}\n  .board.resolving .relay-heading .text-btn{min-height:24px}\n  .board.resolving .impact-summary{font-size:13px}\n  .board.resolving .relay-pending{padding-block:3px}\n}\n\n/* Leave all seven role choices above the fixed start bar on short phones. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .prematch:has(.seven-roles) .topline{height:clamp(44px,13dvh,58px)}\n  .workbench .setup:has(.seven-roles){padding-top:8px}\n  .setup .picker:has(.seven-roles){grid-column:1/-1}\n  .setup:has(.seven-roles) .rule-form{grid-area:2/2}\n  .dialog.seat-dialog:has(.seven-roles){width:min(810px,100%)}\n  .seat-form:has(.seven-roles){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}\n  .seat-form:has(.seven-roles)>*{flex-basis:100%;margin:0}\n  .seat-form:has(.seven-roles) h4{flex-basis:auto}\n  .seat-form:has(.seven-roles) h4+.pills{flex:1}\n  .seat-form:has(.seven-roles) .pills button{padding-block:6px;min-height:34px}\n  .seat-form:has(.seven-roles) p{font-size:13px;line-height:1.4}\n  .seat-form:has(.seven-roles) .wide{flex:1;padding:6px 12px;min-height:38px}\n  .setup .school-grid.seven-roles{margin-block:6px}\n  :is(.setup,.seat-form) .school-grid.seven-roles{\n    grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,8px)\n  }\n  :is(.setup,.seat-form) .school-grid.seven-roles button{\n    grid-column:auto;gap:2px;padding:4px 0;font-size:clamp(12px,1.7vw,14px)\n  }\n  :is(.setup,.seat-form) .school-grid.seven-roles .pawn{height:clamp(32px,14dvh,62px);width:auto}\n}\n\n/* Long-press comparison and hand search share the short viewport. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .overlay{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}\n  .dialog{max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}\n  .dialog>header{padding:5px 12px}\n  .dialog>header h2{font-size:17px}\n  .dialog .dialog-scroll{padding:10px 14px}\n  dialog.card-detail{\n    width:min(780px,calc(100vw - 22px - env(safe-area-inset-left) - env(safe-area-inset-right)));\n    max-height:calc(100dvh - 16px - 2 * max(env(safe-area-inset-top),env(safe-area-inset-bottom)))\n  }\n  .card-detail .hand-insight{\n    display:flex;align-items:baseline;gap:2px 12px;flex-wrap:wrap;margin-bottom:6px;padding:6px 9px\n  }\n  .card-detail .hand-insight p{margin:0}\n  .card-detail p{font-size:14px;line-height:1.4;margin-bottom:7px}\n  .card-detail .card-meta{font-size:13px}\n  .card-detail .compare{gap:10px;margin-bottom:10px}\n  .card-detail .compare>div{max-width:none;min-width:0;gap:4px}\n  .card-detail .compare h3{font-size:15px}\n  .card-detail .compare h3 small{display:inline;margin-left:5px}\n  .card-detail .compare .card{\n    width:100%;aspect-ratio:auto;height:auto;padding:3px;align-self:stretch\n  }\n  .card-detail .compare .card-ink{\n    position:relative;inset:auto;display:grid;grid-template-columns:54px minmax(0,1fr) auto;\n    grid-template-rows:auto auto;gap:4px 8px;text-align:left;padding:7px\n  }\n  .card-detail .compare .card-ink>strong{height:auto;padding:0;justify-content:start;font-size:16px;white-space:normal}\n  .card-detail .compare .illustration{grid-area:1/1/3/2;height:54px;width:54px;border-width:2px}\n  .card-detail .compare .cost{z-index:3;top:-6px;left:-6px;width:26px;font-size:16px;border-width:1px;box-shadow:inset 0 0 0 1px #bcf3f3}\n  .card-detail .compare .star-price{top:40px;left:-4px;padding:2px;font-size:12px;border-width:1px}\n  .card-detail .compare .card-type{transform:none;margin:0;font-size:12px;padding:1px 5px;letter-spacing:0}\n  .card-detail .compare .desc{grid-area:2/2/3/-1;font-size:15px;line-height:1.35;padding:0;overflow-wrap:anywhere}\n  .card-detail .compare p{font-size:14px;text-align:left}\n  .dialog.pile-dialog{height:100%}\n  .pile-dialog .dialog-scroll{padding:0 12px 8px}\n  .pile-dialog .pile-tools{padding:6px 0}\n  .pile-tools nav{margin-bottom:6px}\n  .pile-tools button{min-height:34px;font-size:14px}\n  .pile-tools input{min-height:36px;padding:4px 9px}\n  .pile-tools>small{margin-top:2px;line-height:1.25;font-size:12px}\n  .pile-results:has(.hand-result){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}\n  .pile-results .hand-result{padding:7px 0;gap:8px;grid-template-columns:38px minmax(0,1fr) auto}\n  .pile-results .hand-result [data-act=\"locate\"]{padding:8px 10px}\n  .pile-results .hand-result small{display:inline;font-size:12px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:660px) and (max-height:510px){\n  .pile-tools nav button{flex-direction:row}\n  .pile-results .hand-result{gap:6px;grid-template-columns:31px minmax(0,1fr) auto}\n  .pile-results .hand-result [data-act=\"locate\"]{font-size:13px;padding:9px 6px}\n  .card-detail .compare .card-ink{column-gap:4px;grid-template-columns:43px minmax(0,1fr) auto}\n  .card-detail .compare .illustration{width:43px;height:43px}\n}\n\n/* A browser toolbar and a bottom gesture inset can leave under 280px.\n   Spend the extra width on the cards and keep all combat targets tappable. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:295px){\n  .board:not(.resolving){\n    --head:34px;--forecast:26px;--tray:clamp(98px,calc(var(--visible)*.4),111px)\n  }\n  .board .hud .tool{width:32px;height:32px}\n  .board .hud .gold-balance{padding-block:3px}\n  .board .playzone .actions.reservable .end{min-height:30px;font-size:14px}\n  .board .playzone .actions .reserve-btn{min-height:22px}\n  .board .playzone .actions :is(.pile-btn,.undo){min-height:21px}\n  .board .playzone .energy{width:32px;font-size:18px;border-width:2px}\n  .board .playzone .resources{gap:2px}\n  .board .playzone .hand{padding-block:6px}\n  .board .playzone .hand .card{min-width:137px}\n  .board .playzone .hand .card:has(.desc.long){min-width:191px}\n  .board .playzone .hand .card:has(.desc.very-long){min-width:216px}\n  .board .playzone .hand .card-ink .desc{line-height:1.12;padding-block:1px}\n  .board .prompt .forecast,.board .prompt>.instruction{font-size:13px}\n  .board .field .unit .unit-foot .debuffs{font-size:10px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  @container arena (max-height:104px){\n    .board:not(.multi) .field .unit .casts{\n      position:absolute;top:2px;right:1%;max-width:calc(var(--figure) - 8px);\n      --tile:15px;height:21px;padding:2px\n    }\n    .board:not(.multi) .field .right .unit .casts{right:auto;left:1%}\n    .board:not(.multi) .field .unit .unit-foot .hp{height:18px}\n    .board:not(.multi) .field .unit .unit-foot .statusbar{line-height:14px;font-size:11px}\n    .board:not(.multi) .field .unit:has(.casts:not(.empty-casts)) .unit-foot .badges{top:24px;justify-content:end}\n    .board:not(.multi) .field .right .unit:has(.casts:not(.empty-casts)) .unit-foot .badges{justify-content:start}\n    .board:not(.multi) .field .unit .cast-caption{top:100%;bottom:auto}\n    .board.multi:not(.resolving) .field .unit{\n      grid-template-columns:minmax(0,1fr) minmax(86px,62%);\n      grid-template-rows:18px 21px minmax(0,1fr) 19px\n    }\n    .board.multi:not(.resolving) .field .unit .unit-top{display:contents}\n    .board.multi:not(.resolving) .unit-name{grid-area:1/1/2/-1}\n    .board.multi:not(.resolving) .field .unit .meters{grid-area:2/2;flex-direction:row;gap:1px}\n    .board.multi:not(.resolving) .field .unit .model{grid-area:2/1/4/2}\n    .board.multi:not(.resolving) .field .unit .casts{grid-area:3/2;align-self:center;margin:0;height:19px;--tile:14px}\n    .board.multi:not(.resolving) .field .unit .unit-foot{\n      grid-area:4/1/5/-1;display:flex;flex-direction:row;gap:3px\n    }\n    .board.multi:not(.resolving) .field .unit .unit-foot .hp{flex:1;min-width:0}\n    .board.multi:not(.resolving) .field .unit .statusbar{width:auto;flex:none;max-width:42%}\n    .board.multi:not(.resolving) .field .unit .unit-foot .statusbar:has(strong) i{display:none}\n    .board.multi:not(.resolving) .field .unit .unit-foot .badges{right:auto;left:0;bottom:100%}\n    .board.multi:not(.resolving) .field .unit .unit-foot .debuffs{justify-content:start;bottom:100%}\n    .board.multi:not(.resolving) .field .unit:has(.debuffs) .unit-foot .badges{bottom:calc(100% + 16px)}\n    .board.multi:not(.resolving) .field .unit .meters:has(.split){grid-area:2/1/3/-1}\n    .board.multi:not(.resolving) .field .unit:has(.split) .model{grid-row:3/4}\n  }\n}\n\n/* Give the three opening picks equal columns. Artwork can shrink with the\n   browser toolbar, but the cost, card text and round controls keep their size. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .choosing:has(.selection:not(.rewards)>.offer:not(.many)){\n    padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom)\n  }\n  .choosing:has(.selection:not(.rewards)>.offer:not(.many)) .hud{\n    padding:2px 10px;min-height:36px;flex:none\n  }\n  .choosing .selection:not(.rewards):has(>.offer:not(.many)){\n    --pick-gap:clamp(8px,1.6vw,17px);\n    flex:1;min-height:0;max-height:none;width:min(94%,880px);padding-block:4px;\n    gap:4px;justify-content:start;overflow:auto\n  }\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title h2{font-size:17px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title button{min-height:32px;padding:4px 11px;font-size:14px}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar{font-size:12px;padding:2px 7px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls{min-height:34px;flex:none}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls button{min-height:34px;padding-block:4px;font-size:14px}\n  .choosing .selection .offer:not(.many,.round-offer){\n    flex:1;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;\n    gap:var(--pick-gap);padding:6px 5px 8px;align-items:stretch\n  }\n  .selection .offer:not(.many,.round-offer) .card{\n    display:grid;place-items:stretch;justify-content:stretch;aspect-ratio:auto;width:100%;padding:3px;min-height:0\n  }\n  .selection .offer:not(.many,.round-offer) .card-ink{\n    position:relative;inset:auto;padding:0 6px;display:grid;align-items:center;min-width:0;\n    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;\n    gap:3px;min-height:0\n  }\n  .selection .offer:not(.many,.round-offer) .card-ink>strong{\n    font-size:clamp(14px,2vw,17px);height:auto;min-height:26px;padding-left:19px;white-space:normal\n  }\n  .selection .offer:not(.many,.round-offer) .cost{\n    top:-7px;left:-7px;width:28px;font-size:18px;border-width:2px;box-shadow:inset 0 0 0 1px #bcf3f3\n  }\n  .selection .offer:not(.many,.round-offer) .star-price{font-size:12px;left:-3px;top:22px}\n  .selection .offer:not(.many,.round-offer) .illustration{grid-area:2/1/3/-1;min-height:0;height:100%;border-width:1px}\n  .selection .offer:not(.many,.round-offer) .card-type{grid-area:1/2;transform:none;margin:0;font-size:11px;letter-spacing:0;padding:1px 5px}\n  .selection .offer:not(.many,.round-offer) .desc{\n    grid-area:3/1/4/-1;min-height:2.6em;font-size:clamp(12px,1.8vw,15px);line-height:1.25;\n    padding:0 0 3px;overflow:visible;overflow-wrap:anywhere;text-wrap:wrap\n  }\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:305px){\n  .choosing .selection:not(.rewards):has(>.offer:not(.many)){\n    display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;\n    align-items:center;gap:2px 7px;width:96%;padding-block:1px\n  }\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title{display:contents}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title h2{font-size:14px}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-title button{grid-area:1/3;padding-inline:6px;font-size:12px}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar{grid-area:1/2;font-size:11px;gap:3px;overflow:hidden}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-seat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-grid{min-width:0}\n  .selection:has(>.offer:not(.many,.round-offer)) .reveal-bar.notice span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n  .selection .offer:not(.many,.round-offer){grid-area:2/1/3/-1;align-self:stretch}\n  .selection .offer:not(.many,.round-offer) .desc{font-size:12px;line-height:1.16}\n  .selection:has(>.offer:not(.many,.round-offer)) .draft-controls{grid-area:3/1/4/-1}\n}\n\n/* Keep the outcome, score and main actions together, with space to scroll\n   for long names and matches that include extra tiebreak information. */\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:510px){\n  .home>header{left:max(2%,env(safe-area-inset-left));right:max(2%,env(safe-area-inset-right))}\n  .home footer{right:max(3.6%,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}\n  .screen.results{\n    align-items:flex-start;padding:max(5px,env(safe-area-inset-top)) max(8px,var(--safe-x)) max(6px,env(safe-area-inset-bottom))\n  }\n  .results .summary{\n    display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;\n    max-width:820px;padding:clamp(8px,3dvh,16px) 14px;gap:6px 10px\n  }\n  .summary>*{grid-column:1/-1}\n  .summary>.ico{width:30px;height:30px;grid-area:1/1}\n  .summary h1{grid-area:1/2;font-size:29px;line-height:1.15;letter-spacing:.06em;margin:0}\n  .summary .victors{grid-area:1/3;text-align:left;margin:0;font-size:13px}\n  .summary .victors b{font-size:14px}\n  .summary p:has(.gold-balance){grid-area:1/4;text-align:right;font-size:14px}\n  .summary .gold-balance{padding:4px 8px}\n  .summary .table{margin:0;padding:4px 12px;font-size:15px}\n  .summary .tr{padding:2px 0}\n  .summary .tr .pawn{width:clamp(24px,7.8dvh,36px)}\n  .summary .result-links{gap:3px 18px}\n  .summary .result-links button{font-size:14px;min-height:34px}\n  .summary .result-actions,.bout-summary .result-actions{gap:10px;margin:0}\n  .summary .result-actions button,.bout-summary .result-actions button{font-size:15px;min-height:38px;padding:6px 15px}\n  .summary .scoreboard,.bout-summary .scoreboard{margin:0}\n  :is(.summary,.bout-summary) .scoreboard>div{flex-flow:row wrap;justify-content:center;gap:1px 8px;padding:4px 6px;font-size:13px}\n  :is(.summary,.bout-summary) .scoreboard strong{font-size:19px}\n  .results .deciding-round{margin:0;font-size:13px}\n  .screen.intermission{gap:4px;padding:env(safe-area-inset-top) var(--safe-x) env(safe-area-inset-bottom)}\n  .intermission .hud{padding-block:3px}\n  .intermission .bout-summary{\n    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;\n    gap:6px 14px;width:96%;max-width:810px;padding:9px 12px 12px;font-size:13px\n  }\n  .bout-summary h1{grid-area:1/1;margin:0;font-size:22px;line-height:1.2}\n  .bout-summary .bout-goal{grid-area:1/2}\n  .bout-summary .scoreboard{grid-area:2/1/3/-1}\n  .bout-summary .bout-record{grid-area:3/1/5/2;margin:0;padding:4px 9px}\n  .bout-summary .bout-record+p{grid-area:5/1}\n  .bout-summary .ready-list{grid-area:3/2;margin:0;gap:3px 10px;font-size:13px}\n  .bout-summary .ready-count{grid-area:4/2}\n  .bout-summary .result-actions{grid-area:5/2}\n  .bout-summary .result-actions button{min-width:0;flex:1;padding-inline:3px}\n}\n@media (orientation:landscape) and (min-width:541px) and (max-width:1100px) and (max-height:335px){\n  .results .summary{padding:5px 10px 8px;gap:3px 6px}\n  .summary h1{font-size:23px}\n  .summary :is(.victors,p:has(.gold-balance)){font-size:12px}\n  .summary .tr{padding:1px 0}\n  .summary .tr .pawn{width:21px}\n  .summary .result-links button{min-height:30px}\n  .summary .result-actions button{min-height:34px;font-size:14px}\n  .intermission .bout-summary{gap:3px 9px;padding:5px 9px 8px}\n  .bout-summary .result-actions button{min-height:34px;font-size:14px}\n}\n@media (orientation:landscape) and (min-width:710px) and (max-width:1100px) and (max-height:295px){\n  .summary .table{padding-block:1px}\n  .summary .tr{padding:0;line-height:1.3}\n  .summary .result-links{grid-column:1/4;justify-content:start;gap:3px 10px}\n  .summary .result-links button{font-size:13px}\n  .summary .result-actions{grid-column:4;gap:6px;justify-content:end}\n  .summary .result-actions button{font-size:13px;padding:5px 9px}\n}\n";document.head.append(s)}
 'use strict';
+;
+// core/relics
+// Prices and class restrictions come from the supplied 0.115.0 handbook.
+// A price of zero means the relic cannot be sold by a regular merchant.
+const relicRows=[
+  ['BOOK_OF_FIVE_RINGS','五轮书','普通',175,'',30,'牌组每新增 5 张牌，回复 20 生命'],
+  ['JUZU_BRACELET','佛珠手链','普通',175,'',22,'问号房不再出现普通战斗','问号房避开普通战斗挑战'],
+  ['EXERCISE_MAT','健身垫','普通',175,'fool',22,'开战时拉伸为 6'],
+  ['BAG_OF_PREPARATION','准备背包','普通',175,'',9,'起手多抽 2 张'],
+  ['FENCING_MANUAL','击剑指南','普通',175,'regent',22,'一开战就铸造 10'],
+  ['VENERABLE_TEA_SET','古茶具套装','普通',175,'',32,'到过休息处后，下一场开战多 2 能量','到过火堆后，下一小局开战多 2 能量'],
+  ['BLOOD_VIAL','小血瓶','普通',175,'',30,'开战回复 2 生命'],
+  ['HAPPY_FLOWER','开心小花','普通',175,'',21,'每过 3 回合加 1 能量'],
+  ['SNECKO_SKULL','异蛇头骨','普通',175,'silent',22,'每次给敌人上毒时多加 1 层'],
+  ['BAG_OF_MARBLES','弹珠袋','普通',175,'',22,'开战给敌方全体 1 层易伤'],
+  ['ODDLY_SMOOTH_STONE','意外光滑的石头','普通',175,'',22,'开战加 1 敏捷'],
+  ['WAR_PAINT','战纹涂料','普通',175,'',22,'取得时随机升级 2 张技能'],
+  ['STRIKE_DUMMY','打击木偶','普通',175,'',0,'名称含「打击」的牌伤害 +3'],
+  ['GORGET','护喉甲','普通',175,'',1,'开战加 4 层覆甲'],
+  ['PENDULUM','摆动球','普通',175,'',9,'每过 3 回合抽 1 张'],
+  ['DATA_DISK','数据磁盘','普通',175,'defect',22,'开战加 1 集中'],
+  ['LANTERN','灯笼','普通',175,'',32,'每场首回合多 1 能量'],
+  ['CENTENNIAL_PUZZLE','百年积木','普通',175,'',9,'每场首次掉血时抽 3 张'],
+  ['REGAL_PILLOW','皇家枕头','普通',175,'',30,'休息额外回复 15 生命'],
+  ['WHETSTONE','磨刀石','普通',175,'',0,'取得时随机升级 2 张攻击'],
+  ['AMETHYST_AUBERGINE','紫水晶茄子','普通',0,'',23,'敌人的金币掉落量增加 15','击倒敌人的金币奖励 +15'],
+  ['RED_SKULL','红头骨','普通',175,'iron',30,'当前生命不超过上限的 50% 时，力量 +3'],
+  ['RED_MASK','红面具','普通',175,'',22,'开战给敌方全体 1 层虚弱'],
+  ['FESTIVE_POPPER','节日拉炮','普通',175,'',0,'开战对每名敌人打 9 点伤害'],
+  ['STRAWBERRY','草莓','普通',175,'',30,'取得时生命上限 +7'],
+  ['POTION_BELT','药水腰带','普通',175,'',7,'取得时新增 2 个药水栏'],
+  ['VAJRA','金刚杵','普通',175,'',5,'开战加 1 力量'],
+  ['BRONZE_SCALES','铜质鳞片','普通',175,'',22,'开战加 3 荆棘'],
+  ['ANCHOR','锚','普通',175,'',1,'开战加 10 格挡'],
+  ['MEAL_TICKET','餐券','普通',175,'',23,'进入商店房间时回复 15 生命','进入商店时回复 15 生命'],
+  ['BONE_FLUTE','骨笛','普通',175,'necro',1,'奥斯提每攻击一次，自己加 2 格挡'],
+  ['BOOK_REPAIR_KNIFE','修书小刀','罕见',225,'necro',30,'每有一个非爪牙敌人死于灾厄，回复 3 生命'],
+  ['SYMBIOTIC_VIRUS','共生病毒','罕见',225,'defect',14,'开战生成 1 个黑暗球'],
+  ['WHITTLING_KNIFE','削木刀','罕见',225,'fool',9,'每次重洗抽牌堆加 5 瞄准'],
+  ['NUNCHAKU','双截棍','罕见',225,'',32,'累计每打 10 张攻击加 1 能量'],
+  ['LASTING_CANDY','吃不完的糖','罕见',225,'',22,'每两场战斗，选牌奖励多出 1 张能力','每两场小局，下一次选牌奖励额外展示一张能力牌'],
+  ['REGALITE','君王矿石','罕见',225,'regent',1,'每回合首次生成卡牌时加 4 格挡'],
+  ['BOWLER_HAT','圆顶礼帽','罕见',0,'',23,'金币收入增加 25%'],
+  ['GREMLIN_HORN','地精之角','罕见',225,'',9,'每有敌人死亡，加 1 能量并抽 1 张'],
+  ['ORICHALCUM','奥利哈钢','罕见',225,'',1,'回合末若格挡为 0，补上 6 格挡'],
+  ['TINY_MAILBOX','小邮箱','罕见',225,'',7,'每次休息可拿 2 瓶随机药水'],
+  ['LETTER_OPENER','开信刀','罕见',225,'',22,'同回合每打 3 张技能，对敌方全体各打 5 点'],
+  ['MINIATURE_CANNON','微型大炮','罕见',225,'',0,'已升级的攻击牌伤害 +3'],
+  ['TWISTED_FUNNEL','扭曲漏斗','罕见',225,'silent',22,'开战给敌方全体叠 4 层中毒'],
+  ['PARRYING_SHIELD','招架盾','罕见',225,'',1,'回合末格挡达到 10 时，随机打一个敌人 6 点'],
+  ['LUCKY_FYSH','招财异鱼','罕见',0,'',23,'每加 1 张牌进牌组，收入 15 金币'],
+  ['GALACTIC_DUST','星系尘埃','罕见',225,'regent',1,'每花掉 10 辉星加 10 格挡'],
+  ['PEAR','梨子','罕见',225,'',31,'取得时生命上限 +10'],
+  ['MERCURY_HOURGLASS','水银沙漏','罕见',225,'',22,'自身每回合开始对敌方全体各打 3 点'],
+  ['PERMAFROST','永冻冰晶','罕见',225,'',1,'每场首次打能力牌时加 7 格挡'],
+  ['ETERNAL_FEATHER','永恒羽毛','罕见',225,'',30,'进入休息处时，按牌组张数每满 5 张回复 3 生命'],
+  ['RIPPLE_BASIN','波纹水盆','罕见',225,'',1,'本回合没打攻击牌则加 4 格挡'],
+  ['PLANISPHERE','活动星图','罕见',225,'',30,'进入问号房时回复 5 生命'],
+  ['CANDELABRA','烛台','罕见',225,'',32,'第 2 回合开始加 2 能量'],
+  ['REPTILE_TRINKET','爬行动物饰品','罕见',225,'',5,'每用一瓶药水，本回合力量 +3'],
+  ['PETRIFIED_TOAD','石化蟾蜍','罕见',225,'',7,'开战获得 1 个「药水形状的石头」'],
+  ['STONE_CRACKER','碎石钻','罕见',225,'',9,'开战时随机挑抽牌堆中 2 张牌，仅本场升级'],
+  ['ORNAMENTAL_FAN','精致折扇','罕见',225,'',1,'同回合每打 3 张攻击加 4 格挡'],
+  ['PAPER_PHROG','纸蛙','罕见',225,'iron',0,'对易伤敌人的伤害加成从 50% 提至 75%'],
+  ['PANTOGRAPH','缩放仪','罕见',225,'',30,'首领战开始回复 25 生命','首领战开战时回复 25 生命'],
+  ['VAMBRACE','臂甲','罕见',225,'',1,'每场第一次靠卡牌得到的格挡翻倍'],
+  ['SELF_FORMING_CLAY','自成型黏土','罕见',225,'iron',1,'战斗中每次掉血，下回合加 3 格挡'],
+  ['HORN_CLEAT','船夹板','罕见',225,'',1,'第 2 回合开始加 14 格挡'],
+  ['FUNERARY_MASK','葬礼面具','罕见',225,'necro',9,'开战把 3 张「灵魂」放进抽牌堆'],
+  ['AKABEKO','赤牛','罕见',225,'',22,'开战加 8 活力'],
+  ['JOSS_PAPER','金纸','罕见',225,'',9,'每消耗 5 张牌抽 1 张'],
+  ['PEN_NIB','钢笔尖','罕见',225,'',0,'每累计打出的第 10 张攻击牌伤害翻倍'],
+  ['TINGSHA','铜钹','罕见',225,'silent',22,'自身回合内每弃 1 张，随机打一个敌人 3 点'],
+  ['KUSARIGAMA','锁镰','罕见',225,'',0,'同回合每打 3 张攻击，随机打一个敌人 6 点'],
+  ['GOLD_PLATED_CABLES','镀金缆线','罕见',225,'defect',14,'最右侧充能球的被动多触发 1 次'],
+  ['SPARKLING_ROUGE','闪亮口红','罕见',225,'',5,'第 3 回合开始加 1 力量和 1 敏捷'],
+  ['OCARINA','陶笛','罕见',225,'fool',22,'开战从「哇」「啾」「叽」类牌中随机拿 1 张入手'],
+  ['TUNING_FORK','音叉','罕见',225,'',1,'累计每打 10 张技能加 7 格挡'],
+  ['UNCEASING_TOP','不休陀螺','稀有',275,'',9,'自身回合内手牌一空就抽 1 张'],
+  ['UNSETTLING_LAMP','不安油灯','稀有',275,'',22,'每场首次用牌向敌人施加负面效果时，效果翻倍'],
+  ['BOOKMARK','书签','稀有',275,'necro',22,'回合末随机选 1 张保留牌，费用 −1，持续到打出'],
+  ['ICE_CREAM','冰淇淋','稀有',275,'',32,'回合结束时剩余能量结转'],
+  ['FROZEN_EGG','冻结之蛋','稀有',275,'',22,'新拿的能力牌自动升级'],
+  ['RAZOR_TOOTH','剃刀牙','稀有',275,'',0,'打出的攻击和技能在本场内升级'],
+  ['CHARONS_ASHES','卡戎之灰','稀有',275,'iron',22,'每消耗 1 张牌，对敌方全体各打 3 点'],
+  ['STONE_CALENDAR','历石','稀有',275,'',22,'第 7 回合结束对敌方全体各打 52 点'],
+  ['OLD_COIN','古钱币','稀有',0,'',23,'取得时金币 +300'],
+  ['TWINE','合股线','稀有',275,'fool',1,'每松脱 1 支箭加 4 格挡'],
+  ['CHANDELIER','吊灯','稀有',275,'',32,'第 3 回合开始加 3 能量'],
+  ['STURDY_CLAMP','坚固钳子','稀有',275,'',1,'回合间最多留下 10 格挡'],
+  ['GIRYA','壶铃','稀有',275,'',5,'在休息处可选择锻炼来提升力量，至多 3 次','火堆可锻炼，今后开战力量 +1，最多 3 次'],
+  ['BIG_HAT','大帽子','稀有',275,'necro',22,'开战随机拿 2 张虚无牌入手'],
+  ['ART_OF_WAR','孙子兵法','稀有',275,'',32,'本回合没打攻击，下回合多 1 能量'],
+  ['MEAT_ON_THE_BONE','带骨肉','稀有',275,'',30,'战斗结束若生命不超过上限的 50%，回复 12 生命'],
+  ['MUMMIFIED_HAND','干瘪之手','稀有',275,'',9,'每打 1 张能力，随机让 1 张手牌在本回合免费'],
+  ['RAINBOW_RING','彩虹戒指','稀有',275,'',0,'每回合首次凑齐打出攻击、技能、能力各 1 张后，力量和敏捷各 +1'],
+  ['BEATING_REMNANT','律动残余','稀有',275,'',30,'单回合累计掉血上限为 20'],
+  ['POCKETWATCH','怀表','稀有',275,'',9,'本回合出牌不超过 3 张，下回合开始多抽 3 张'],
+  ['DEMON_TONGUE','恶魔之舌','稀有',275,'iron',30,'每个自身回合内首次掉血后回复同等生命'],
+  ['EMOTION_CHIP','情感芯片','稀有',275,'defect',0,'若上一回合受过伤害，本回合开始时触发全部充能球的被动'],
+  ['SHURIKEN','手里剑','稀有',275,'',0,'同回合每打 3 张攻击加 1 力量'],
+  ['CONDUCTORS_BATON','指挥棒','稀有',275,'fool',22,'集齐所有旋律时，直到下个自身回合开始前承伤降低 25%'],
+  ['RUINED_HELMET','损毁头盔','稀有',275,'iron',5,'每场首次获得的力量翻倍'],
+  ['CLOAK_CLASP','斗篷扣','稀有',275,'',9,'回合末每有 1 张手牌加 1 格挡'],
+  ['LUNAR_PASTRY','月亮糕点','稀有',275,'regent',33,'自身回合末辉星 +1'],
+  ['GAME_PIECE','棋子','稀有',275,'',9,'每打 1 张能力就抽 1 张'],
+  ['ORANGE_DOUGH','橙色团块','稀有',275,'regent',22,'开战随机拿 2 张无色牌入手'],
+  ['TOXIC_EGG','毒素之蛋','稀有',275,'',22,'新拿的技能牌自动升级'],
+  ['VEXING_PUZZLEBOX','烦人机关盒','稀有',275,'',22,'开战随机拿 1 张牌入手，本回合免费'],
+  ['MOLTEN_EGG','熔火之蛋','稀有',275,'',0,'新拿的攻击牌自动升级'],
+  ['WHITE_BEAST_STATUE','白兽雕像','稀有',275,'',7,'每场战后保证掉落药水','小局结束后必定有一瓶可捡取的药水'],
+  ['WHITE_STAR','白星','稀有',275,'',22,'精英战多给 1 次稀有牌奖励','精英小局结束后，额外选一次稀有牌'],
+  ['PAPER_KRANE','纸鹤','稀有',275,'silent',0,'虚弱敌人的伤害降幅由 25% 提至 40%'],
+  ['TOUGH_BANDAGES','结实绷带','稀有',275,'silent',1,'自身回合内每弃 1 张加 3 格挡'],
+  ['FERTILIZER','肥料','稀有',275,'fool',5,'每生成 1 张「悲伤」加 1 力量'],
+  ['POWER_CELL','能量电池','稀有',275,'defect',9,'开战从抽牌堆取 2 张 0 费牌入手'],
+  ['CAPTAINS_WHEEL','舵盘','稀有',275,'',1,'第 3 回合开始加 18 格挡'],
+  ['METRONOME','节拍器','稀有',275,'defect',14,'每场首次累计生成 7 个充能球时，对敌方全体各打 30 点'],
+  ['MANGO','芒果','稀有',275,'',32,'取得时生命上限 +14'],
+  ['KUNAI','苦无','稀有',275,'',0,'同回合每打 3 张攻击加 1 敏捷'],
+  ['LIZARD_TAIL','蜥蜴尾巴','稀有',275,'',30,'只生效 1 次。生命即将归零时恢复到上限的 50%','生命即将归零时回到上限的 50%，整场比赛一次'],
+  ['HELICAL_DART','螺线飞镖','稀有',275,'silent',22,'每打 1 张「小刀」，本回合敏捷 +1'],
+  ['IVORY_TILE','象牙麻将牌','稀有',275,'necro',32,'每打 1 张至少 3 费的牌加 1 能量'],
+  ['GAMBLING_CHIP','赌博筹码','稀有',275,'',9,'开战可任意弃牌，再抽回同样张数'],
+  ['PRAYER_WHEEL','转经轮','稀有',275,'',22,'普通战斗多给 1 次选牌奖励','普通小局结束后额外选一次牌'],
+  ['MINI_REGENT','迷你储君','稀有',275,'regent',5,'每回合首次花费辉星时加 1 力量'],
+  ['THE_COURIER','送货员','稀有',0,'',23,'商人的卡牌、遗物和药水卖出后补货，价格降低 20%'],
+  ['TUNGSTEN_ROD','钨合金棍','稀有',275,'',22,'每次扣血少扣 1 点'],
+  ['SHOVEL','铲子','稀有',275,'',22,'休息处新增挖遗物的选择'],
+  ['BELLOWS','风箱','稀有',275,'',9,'每场战斗的起手牌全部升级'],
+  ['INTIMIDATING_HELMET','骇人头盔','稀有',275,'',1,'每打 1 张至少 2 费的牌加 4 格挡'],
+  ['RINGING_TRIANGLE','三角铃鼓','商店',200,'',9,'每场第 1 回合结束保留整手牌'],
+  ['UNDYING_SIGIL','不死符文','商店',200,'necro',30,'灾厄层数达到自身当前生命值的敌人，造成的伤害降低 50%'],
+  ['MEMBERSHIP_CARD','会员卡','商店',200,'',23,'商店价格降低 50%'],
+  ['SLING_OF_COURAGE','勇气投石索','商店',200,'',5,'对战精英时力量 +2','精英小局开战时力量 +2'],
+  ['CHEMICAL_X','化学物X','商店',200,'',22,'X 费牌按 X 加 2 结算'],
+  ['DOLLYS_MIRROR','多利之镜','商店',200,'',22,'取得时从牌组自选 1 张复制'],
+  ['CAULDRON','大锅','商店',200,'',7,'取得时生成 5 瓶随机药水'],
+  ['BIZARRE_LAMP','奇怪的灯','商店',200,'fool',22,'开战时「喜悦」「悲伤」各 1 张入手'],
+  ['SCREAMING_FLAGON','尖叫酒壶','商店',200,'',22,'回合结束若空手，对敌方全体各打 20 点'],
+  ['TOOLBOX','工具箱','商店',200,'',22,'开战随机展示 3 张无色牌，选 1 张入手'],
+  ['GHOST_SEED','幽灵种子','商店',200,'',22,'「打击」「防御」带上虚无'],
+  ['MINIATURE_TENT','微型帐篷','商店',200,'',22,'每次在休息处可以使用任意多个选项','可同时选择休息、锻造等各一次'],
+  ['NINJA_SCROLL','忍术卷轴','商店',200,'silent',9,'开战时将 3 张未附魔的小刀加入手牌'],
+  ['GNARLED_HAMMER','扭曲锤子','商店',200,'',0,'取得时选至多 3 张攻击附上锋利 3。每张牌从首次打出起，每击伤害增加 3 点'],
+  ['PUNCH_DAGGER','拳刃','商店',200,'',0,'取得时选 1 张攻击附上动量 5。每次打出后，这张牌本场战斗后续每击伤害累加 5 点，首次攻击不加'],
+  ['ORRERY','星系仪','商店',200,'',22,'取得时连续给 5 次选牌奖励'],
+  ['KIFUDA','木札','商店',200,'',1,'取得时选至多 3 张牌附上伶俐 3。每张牌每次结算后另获得 3 点格挡，受敏捷和脆弱影响'],
+  ['LEES_WAFFLE','李家华夫饼','商店',200,'',30,'取得时生命上限 +7 并回满血'],
+  ['DRAGON_FRUIT','火龙果','商店',200,'',23,'每笔金币收入使生命上限 +1'],
+  ['LAVA_LAMP','熔岩灯','商店',200,'',22,'无伤结束战斗时，奖励中的牌全部升级','无伤结束小局后，下一份选牌奖励全部升级'],
+  ['BURNING_STICKS','燃烧木棍','商店',200,'',22,'每场首次消耗技能牌时，把该牌的一份复制放入手中'],
+  ['ROYAL_STAMP','王室印章','商店',200,'',0,'取得时选 1 张攻击或技能附上王室认证，同时获得固有和保留，开战进入起手，回合结束时留在手中'],
+  ['BRIMSTONE','硫磺','商店',200,'iron',5,'自身回合开始时自己加 2 力量，敌方各加 1 力量'],
+  ['MYSTIC_LIGHTER','神秘打火机','商店',200,'',0,'带附魔的攻击牌每击额外造成 9 点伤害。墨影小刀也适用，基础伤害由 4 变为 13，普通小刀没有这项加成'],
+  ['RUNIC_CAPACITOR','符文电容器','商店',200,'defect',14,'开战多 3 个充能球栏位'],
+  ['THE_ABACUS','算盘','商店',200,'',9,'每次重洗抽牌堆加 6 格挡'],
+  ['VITRUVIAN_MINION','维特鲁威仆从','商店',200,'regent',1,'名称含「仆从」的牌，伤害与格挡都翻倍'],
+  ['WING_CHARM','羽翼护符','商店',200,'',9,'每次选牌奖励中，随机 1 张牌带迅速 1（迅捷）。每场战斗首次打出这张牌并结算后抽 1 张'],
+  ['DINGY_RUG','肮脏地毯','商店',200,'',22,'选牌奖励中也可以出现无色牌'],
+  ['BELT_BUCKLE','腰带扣','商店',200,'',7,'没有药水时敏捷 +2'],
+  ['BREAD','面包','商店',200,'',32,'首回合开始扣 2 能量，其后每回合开始多 1 能量']
+]
+const relicBook=Object.fromEntries(relicRows.map(([id,name,rarity,price,role,art,effect,desc=effect])=>
+  [id,{id,name,rarity,price,role,art,effect,desc,text:desc,shopOnly:rarity==='商店'}]))
+const relicIds=Object.keys(relicBook)
+Object.defineProperty(relicBook,'CIRCLET',{value:{id:'CIRCLET',name:'头环',art:14,rarity:'特殊',desc:'候选遗物耗尽时获得，没有战斗效果。'}})
+const legacyGear={flower:'HAPPY_FLOWER',vajra:'VAJRA',berry:'STRAWBERRY',pear:'PEAR',mango:'MANGO',pass:'MEMBERSHIP_CARD',whet:'WHETSTONE'}
+// Upgrade pre-handbook saves once. Keep accumulated HP and deck changes,
+// but drop obsolete custom passives instead of silently replacing them.
+function migrateInventory(p,round){
+  const trip=p.trip
+  p.relics=[...new Set([...(p.relics||[]),...(trip?.items||[]).filter(id=>legacyGear[id])]
+    .map(id=>legacyGear[id]||id).filter(id=>Object.hasOwn(relicBook,id)))]
+  if(!trip)return
+  if(trip.items.includes('vajra')&&trip.power)trip.power--
+  if(trip.flower!=null&&p.relicState?.HAPPY_FLOWER==null){
+    ;(p.relicState??={}).HAPPY_FLOWER=Math.max(0,round-trip.flower)%3
+  }
+  delete trip.flower
+  trip.items=trip.items.filter(id=>!legacyGear[id])
+  if(trip.challenge?.reward?.relic&&!relicBook[trip.challenge.reward.relic]){
+    const reward=trip.challenge.reward
+    if(reward.relic==='whet')reward.relic='WHETSTONE'
+    else{delete reward.relic;reward.special='relic'}
+  }
+}
+const oldGearKey=Object.fromEntries(Object.entries(legacyGear).map(([key,id])=>[id,key]))
+function hasRelic(p,id){
+  return !!p?.relics?.includes(id)||!!(oldGearKey[id]&&p?.trip?.items?.includes(oldGearKey[id]))
+}
+// Strength changes arrive as separate events. A doubled temporary gain
+// also expires twice, while strength loss never consumes the helmet.
+function gainPower(p,n,temporary=false){
+  if(!n)return 0
+  if(n>0&&p.kit&&hasRelic(p,'RUINED_HELMET')&&!p.kit.counters.helmet){
+    p.kit.counters.helmet=true
+    n*=2
+  }
+  p.power+=n
+  if(temporary)p.kit.round.tempPower=(p.kit.round.tempPower||0)+n
+  return n
+}
+function skullPower(p){
+  return hasRelic(p,'RED_SKULL')&&p.hp*2<=p.max?3:0
+}
+function lifeBudget(p){
+  return hasRelic(p,'BEATING_REMNANT')?Math.max(0,20-(p.kit?.round.lostLife||0)):Infinity
+}
+function reduceLoss(p,n){
+  return Math.min(lifeBudget(p),Math.max(0,n-Number(hasRelic(p,'TUNGSTEN_ROD'))))
+}
+// A shield from a relic is evaluated after frost/plating but before ally
+// deliveries. An attack can forfeit Basin and a small block can replace Steel.
+function endGuard(p,frost=0){
+  if(!p.kit||p.lock)return 0
+  let n=frost+(p.kit.plated||0)
+  if(hasRelic(p,'CLOAK_CLASP'))n+=p.handCount??p.hand?.length??0
+  if(!p.kit.round.attacks&&hasRelic(p,'RIPPLE_BASIN'))n+=4
+  if(!p.guard&&!n)n=hasRelic(p,'ORICHALCUM')?6:p.trip?.items?.includes('FAKE_ORICHALCUM')?3:0
+  return n*(p.kit.round.doubleGuard?2:1)
+}
+function tailReady(p){
+  return hasRelic(p,'LIZARD_TAIL')&&!p.relicState?.LIZARD_TAIL
+}
+function hasRescue(p){
+  return tailReady(p)||!!p.trip?.potions?.includes('FAIRY_IN_A_BOTTLE')
+}
+// Loss from impact is already reduced. Reflection and fatigue are independent
+// hits, each with its own rod reduction and a chance to consume a rescue.
+function waveHealth(p,loss,fatigue=0,reflection=0){
+  let hp=p.hp,lose=0,tail=0,fairy=0,used=0,rod=0
+  const budget=lifeBudget(p)
+  function pay(n,extra){
+    if(!hp||!n)return 0
+    if(extra){
+      if(hasRelic(p,'TUNGSTEN_ROD')){n--;rod++}
+      n=Math.min(n,Math.max(0,budget-lose))
+    }
+    const amount=Math.min(hp,n)
+    hp-=amount;lose+=amount
+    if(!hp){
+      if(!tail&&tailReady(p))hp=tail=Math.ceil(p.max*.5)
+      else if((p.trip?.potions?.filter(id=>id==='FAIRY_IN_A_BOTTLE').length||0)>used){
+        used++;hp=Math.ceil(p.max*.3);fairy+=hp
+      }
+    }
+    return amount
+  }
+  pay(loss,false)
+  const reflect=pay(reflection,true)
+  fatigue=pay(fatigue,true)
+  return {hp,lose,fatigue,reflect,tail,fairy,rod}
+}
+function potionLimit(p){return hasRelic(p,'POTION_BELT')?4:2}
+function emptyBelt(p){return hasRelic(p,'BELT_BUCKLE')&&!p.trip?.potions?.length&&!p.trip?.foul}
+function adjustBelt(p,wasEmpty){
+  if(hasRelic(p,'BELT_BUCKLE'))p.dex+=2*(Number(emptyBelt(p))-Number(wasEmpty))
+}
+function incomeAmount(p,n){
+  return n>0&&hasRelic(p,'BOWLER_HAT')?Math.round(n*1.25):n
+}
+function collectGold(p,n){
+  const amount=incomeAmount(p,n),wallet=p.kit||p
+  if(amount>0&&hasRelic(p,'DRAGON_FRUIT'))p.max++
+  wallet.gold=(wallet.gold||0)+amount
+  return amount
+}
+function battleType(g,p){
+  if(g.players?.some(q=>q.boss&&q.team!==p.team))return 'boss'
+  return g.series?.bout%2===0?'elite':'normal'
+}
+function advanceRelic(p,id,n=1,period=0){
+  const state=p.relicState??={}
+  const count=(state[id]||0)+n
+  state[id]=period?count%period:count
+  return period?Math.floor(count/period):count
+}
+function relicCounter(p,id){
+  const n=p.relicState?.[id]||0
+  if(id==='LIZARD_TAIL'&&n)return '已触发'
+  if(id==='MAW_BANK'&&p.trip?.bankSpent)return '已失效'
+  const period={BOOK_OF_FIVE_RINGS:5,HAPPY_FLOWER:3,PENDULUM:3,NUNCHAKU:10,PEN_NIB:10,TUNING_FORK:10,
+    JOSS_PAPER:5,GALACTIC_DUST:10,GIRYA:3,LASTING_CANDY:2}[id]
+  if(period)return n+'/'+period
+  if(id==='VENERABLE_TEA_SET'&&n)return '就绪'
+  if(id==='METRONOME')return Math.min(7,p.kit?.counters?.metronome||0)+'/7'
+  return ''
+}
+// Only annotate offers; the player can still buy them and carry them across bouts.
+const openingOfferIds=new Set([
+  'EXERCISE_MAT','BAG_OF_PREPARATION','FENCING_MANUAL','BLOOD_VIAL','BAG_OF_MARBLES','ODDLY_SMOOTH_STONE',
+  'GORGET','DATA_DISK','LANTERN','RED_MASK','FESTIVE_POPPER','VAJRA','BRONZE_SCALES','ANCHOR','SYMBIOTIC_VIRUS',
+  'TWISTED_FUNNEL','STONE_CRACKER','PETRIFIED_TOAD','FUNERARY_MASK','AKABEKO','OCARINA','BIG_HAT',
+  'ORANGE_DOUGH','VEXING_PUZZLEBOX','POWER_CELL','GAMBLING_CHIP','BELLOWS','RINGING_TRIANGLE',
+  'SLING_OF_COURAGE','BIZARRE_LAMP','TOOLBOX','NINJA_SCROLL','RUNIC_CAPACITOR','VENERABLE_TEA_SET','PANTOGRAPH'
+])
+const triggerRound={CANDELABRA:2,HORN_CLEAT:2,CHANDELIER:3,SPARKLING_ROUGE:3,CAPTAINS_WHEEL:3,STONE_CALENDAR:7}
+function relicTiming(g,id){
+  if(!id||!g?.round)return ''
+  if(id==='PANTOGRAPH'||id==='BLOOD_VIAL')return g.series?'局间已回满':'本局已开战'
+  if(openingOfferIds.has(id)||g.round>=triggerRound[id])return g.series?'下局起':'本局已错过'
+  if(!g.series&&['WHITE_BEAST_STATUE','WHITE_STAR','PRAYER_WHEEL','LAVA_LAMP','LASTING_CANDY','GIRYA'].includes(id))return '仅抢分赛有后续收益'
+  return ''
+}
+const basicRelics=new Set(['STRAWBERRY','PEAR','MANGO','ICE_CREAM','STURDY_CLAMP','BAG_OF_PREPARATION','ANCHOR','LANTERN','VAJRA','ODDLY_SMOOTH_STONE'])
+function eligibleRelics(g,p,source='reward',exclude=[]){
+  const merchant=source==='shop'||source==='exclusive'
+  const shared=source==='chest'&&(g.players.length>2||g.players.filter(q=>!q.bot).length>1)
+  return relicIds.filter(id=>{
+    const x=relicBook[id]
+    if(hasRelic(p,id)||exclude.includes(id)||p.relicState?.retired?.includes(id))return false
+    if(!p.kit&&!basicRelics.has(id))return false
+    if(x.role&&(shared||p.kit?.role!==x.role))return false
+    if(x.shopOnly!==(source==='exclusive')||merchant&&!x.price)return false
+    return true
+  })
+}
+// All seats roll the same rarity before filtering by character and inventory.
+// Each pick is without replacement. The draw stream is independent of cards.
+function pickRelics(g,p,source,count,roll,exclude=[]){
+  const pool=eligibleRelics(g,p,source,exclude),out=[]
+  while(pool.length&&out.length<count){
+    const n=roll(100),tier=n<53?'普通':n<86?'罕见':'稀有'
+    const candidates=pool.filter(id=>relicBook[id].rarity===tier)
+    const list=candidates.length?candidates:pool
+    const id=list[roll(list.length)]
+    out.push(id);pool.splice(pool.indexOf(id),1)
+  }
+  return out
+}
+
 ;
 // core/data
 // Stable keys are used in saves and by both the browser and the room server.
@@ -49,17 +381,8 @@ const ruleValues = {
 function normalizeRules(input={}) {
   return Object.fromEntries(Object.entries(ruleValues).map(([k,ok])=>[k,ok.includes(input?.[k])?input[k]:defaultRules[k]]))
 }
-const relics={
-  whet:{name:'磨刀石',art:0,desc:'每轮打出的第一张攻击牌伤害 +4。'},
-  heart:{name:'赤珀',art:5,desc:'立即提升 16 点生命上限，并回复 16 点。'},
-  shroud:{name:'夜行衣',art:11,desc:'每轮开始获得 4 格挡。'},
-  bell:{name:'蓄能环',art:14,desc:'每轮未用完的能量最多保留 1 点。'},
-  lens:{name:'观星镜',art:33,desc:'每轮多抽 1 张牌。若本轮打出第 4 张，回复 3 点生命。'},
-  briar:{name:'荆棘冠',art:27,desc:'每轮获得 3 反震。'},
-  wing:{name:'疾风羽',art:9,desc:'每轮打出第 3 张牌时获得 1 能量。'},
-  core:{name:'回生灯',art:18,desc:'每轮开始回复 3 点生命，已有中毒减少 2。'},
-  tower:{name:'烽火台',art:26,desc:'每轮保留至多 8 点剩余格挡，和狮盾叠加。'}
-}
+
+const relics=relicBook
 const glossary=[
   ['意图','箭头指向目标，盾牌是本轮格挡。多人回响中，头顶「上轮」看本轮来袭，自己和队友的箭头看本轮出牌。'],
   ['格挡','每点格挡抵消 1 点攻击或滞留伤害，不能抵消毒伤。默认承伤后清空。'],
@@ -260,6 +583,7 @@ function seatName(i){return ['赤羽','青松','远山','白昼'][i]}
 
 ;
 // core/heroes
+
 // Mechanics from the supplied character handbook. Run-scoped resources are
 // local to a single PvP match. Game snapshots contain data, never functions.
 const heroProfiles=[
@@ -299,6 +623,7 @@ function prepareKit(p,round){
   }
   if(k.role==='necro')summon(k,1)
   for(const o of k.orbs)if(o.type==='plasma')p.energy++
+  if(hasRelic(p,'GOLD_PLATED_CABLES')&&k.orbs[0]?.type==='plasma')p.energy++
   const extra=(round===1&&k.role==='silent'?2:0)+(k.next.draw||0)
   return extra
 }
@@ -394,31 +719,40 @@ function channel(g,p,type,n=1,onFrost){
     k.orbs.push(newOrb(type))
     k.round.channels=(k.round.channels||0)+1
     k.counters[type]=(k.counters[type]||0)+1
+    if(hasRelic(p,'METRONOME')&&(k.counters.metronome||0)<7){
+      k.counters.metronome=(k.counters.metronome||0)+1
+      if(k.counters.metronome===7)for(const t of g.players){
+        if(t.hp>0&&t.team!==p.team&&p.moves.length<192)
+          p.moves.push({from:p.id,to:t.id,dmg:30,times:1,pure:true,gear:'节拍器',round:g.round})
+      }
+    }
   }
 }
-function frostAtEnd(k,gain){
+function frostAtEnd(p,gain){
+  const k=p.kit
   let total=0
   for(const [i,o] of k.orbs.entries())if(o.type==='frost'){
-    total+=gain(orbValue(k,o))
+    total+=gain(orbValue(k,o))*(i===0&&hasRelic(p,'GOLD_PLATED_CABLES')?2:1)
     if(k.orbs.length-i<=(k.powers.吞噬暗影||0))total+=gain(orbValue(k,o,true))
   }
   return total
 }
 function passiveGuard(p){
   if(!p.kit||p.lock)return 0
-  return frostAtEnd(p.kit,n=>n)
+  return frostAtEnd(p,n=>n)
 }
 function pendingFrostAid(p){
   const k=p.kit
   if(!k||p.lock||!p.hp||(!k.round.shareFrost&&!k.powers.希望灯塔))return 0
   const share=value=>(k.round.shareFrost?value:0)+(k.powers.希望灯塔?Math.floor(value/2):0)
-  return frostAtEnd(k,n=>share(n*(k.round.doubleGuard?2:1)))
+  return frostAtEnd(p,n=>share(n*(k.round.doubleGuard?2:1)))
 }
 function guardPet(p,damage,guard){
   return Math.min(p.kit?.osty||0,Math.max(0,damage-guard))
 }
 function finishKit(g,p,onFrost){
   for(const orb of p.kit.orbs)pulse(g,p,orb,false,onFrost)
+  if(p.kit.orbs.length&&hasRelic(p,'GOLD_PLATED_CABLES'))pulse(g,p,p.kit.orbs[0],false,onFrost)
 }
 function kitBadges(k){
   if(!k)return []
@@ -472,7 +806,13 @@ const tomeCards=[
 // counterfeits can be offered for sale, and only by the fake merchant.
 const eventGood=(name,art,text,props)=>({name,art,text:'对战改编 · '+text,event:true,...props})
 const imitation=(name,art,price,text,props)=>eventGood(name,art,text,{fake:true,price,...props})
+const oldRelicIds=['THE_BOOT','MAW_BANK','HAND_DRILL','DREAM_CATCHER','DARKSTONE_PERIAPT']
 const encounterGoods={
+  THE_BOOT:eventGood('发条靴',0,'攻击穿过格挡后若只造成 1 至 4 点伤害，改为 5 点。'),
+  MAW_BANK:eventGood('巨口储蓄罐',18,'以后每到一站获得 12 金币，在商店消费后失效。'),
+  HAND_DRILL:eventGood('手钻',22,'攻击击破敌人格挡时，使其易伤 2 层。'),
+  DREAM_CATCHER:eventGood('捕梦网',9,'在火堆休息后可选 1 张牌加入牌组。'),
+  DARKSTONE_PERIAPT:eventGood('黑石护符',14,'每拿到 1 张诅咒，生命上限 +6。'),
   WUPPY:eventGood('瓦皮',29,'用自己的生命替你承受攻击伤害。救助方式决定初始生命为 60 或 30。'),
   BING_BONG:eventGood('宾邦',33,'每当一张牌永久加入牌组，额外加入一张同名牌。额外的牌不会再次触发。'),
   MR_STRUGGLES:eventGood('抱抱先生',3,'每轮开始时，对每名敌人造成等同于当前轮数的伤害。'),
@@ -580,7 +920,7 @@ const encounters=[
     text:'污泥下闪着旧时代的金属光泽。几张旧牌夹在散落的硬币之间。',
     options:[
       {label:'随便拿点垃圾',text:'获得 100 金币，并从 10 张旧日牌中随机取得 1 张。',gold:100,special:'trash'},
-      {label:'扎进垃圾堆',text:'对战改编 · 失去 8 生命，获得 1 件随机对战遗物。',hp:-8,special:'relic'}
+      {label:'扎进垃圾堆',text:'失去 8 生命，从 5 件旧日遗物中随机拿 1 件。',hp:-8,special:'oldRelic'}
     ]},
   {id:'WATERFALL_OF_OBVIOUS_SECRETS',name:'明显有秘密的瀑布',act:1,featured:true,
     text:'穿过水帘，一名看守紧紧抱着怀里的匕首。它有些生锈，刃口还能再磨。',
@@ -613,7 +953,7 @@ const encounters=[
     options:[
       {label:'拿走武器',text:'获得一张强悍武器。',add:['MIGHTY_WEAPON']},
       {label:'拿走盾牌',text:'获得一张强悍护盾。',add:['MIGHTY_SHIELD']},
-      {label:'拿走翅膀',text:'对战改编 · 获得遗物疾风羽，加入诅咒「笨拙」。',relic:'wing',add:['CLUMSY']}
+      {label:'拿走遗物',text:'获得 1 件随机遗物，加入诅咒「笨拙」。',special:'relic',add:['CLUMSY']}
     ]},
   {id:'TINKER_TIME',name:'打造时间',act:3,featured:true,
     text:'一排零件正在自行组装。武器、护具和装置各有三种组装方案。',
@@ -640,7 +980,7 @@ const encounters=[
     text:'笼中人叫出你的名字。灯火钥匙能开笼子，也能开箱子，一次只能开一把锁。',
     options:[
       {label:'打开笼子',text:'对战改编 · 交出灯火钥匙，听一堂历史课。下轮多抽 2 张牌，多 1 能量。',remove:['LANTERN_KEY'],draw:2,energy:1},
-      {label:'打开宝箱',text:'对战改编 · 交出灯火钥匙，获得 1 件随机遗物并回复 12 生命。',remove:['LANTERN_KEY'],special:'relic',heal:12}
+      {label:'打开宝箱',text:'交出灯火钥匙，获得 2 件随机遗物和 2 瓶随机药水。',remove:['LANTERN_KEY'],special:'relic',loot:2,bottles:2,origin:'WAR_HISTORIAN_REPY'}
     ]},
   {id:'AMALGAMATOR',name:'熔合者',act:2,
     text:'熔炉里腾起一道白光。把两张同名的基础牌放进去，换取一张无色牌。',
@@ -652,8 +992,8 @@ const encounters=[
     text:'两个拳手在台上扭打，台边的奖品无人看管。',
     options:[
       {label:'顺走',text:'取得 1 件随机遗物，加入 1 张受伤。',special:'relic',add:['INJURY']},
-      {label:'我能打两个',text:'对战挑战 · 两轮内累计 24 点攻击（格挡前），赢得磨刀石和 35 金币。',
-        challenge:{name:'两名拳手',goal:24,reward:{relic:'whet',gold:35}}}
+      {label:'我能打两个',text:'对战挑战 · 两轮内累计 24 点攻击（格挡前），赢得 35 金币、1 件随机遗物和 1 瓶随机药水。',
+        challenge:{name:'两名拳手',goal:24,reward:{special:'relic',gold:35,bottles:1,origin:'PUNCH_OFF'}}}
     ]},
   {id:'SUNKEN_STATUE',name:'沉没雕像',act:1,
     text:'水中巨像紧握石剑。剑身的刻字说，击败强敌，便能让石中之玉重现光泽。',
@@ -667,7 +1007,7 @@ const encounters=[
     options:[
       {label:'第一档',text:'累计 12 点攻击，回复 8 生命。',challenge:{name:'训练假人',goal:12,reward:{heal:8}}},
       {label:'第二档',text:'累计 24 点攻击，获得 1 力量和 1 敏捷。',challenge:{name:'训练假人',goal:24,reward:{power:1,dex:1}}},
-      {label:'第三档',text:'累计 36 点攻击，获得遗物疾风羽。',challenge:{name:'训练假人',goal:36,reward:{relic:'wing'}}}
+      {label:'第三档',text:'累计 36 点攻击，获得 1 件随机遗物。',challenge:{name:'训练假人',goal:36,reward:{special:'relic'}}}
     ]},
 
   // Optional detours. Gold ranges use a fixed amount from the supplied
@@ -780,8 +1120,8 @@ const encounters=[
   {id:'WELCOME_TO_WONGOS',name:'欢迎来到旺购百货',act:2,minGold:100,
     text:'对战改编 · 一边是包裹严实的打折货物，一边是柜台里摆好的特选商品。',
     options:[
-      {label:'旺购的打折货物',text:'付 100 金币，获得 1 件随机遗物。',gold:-100,special:'relic'},
-      {label:'旺购的特选商品',text:'付 200 金币，获得遗物蓄能环。',gold:-200,relic:'bell'}
+      {label:'旺购的打折货物',text:'付 100 金币，获得 1 件随机普通遗物。',gold:-100,special:'relic',tier:'普通'},
+      {label:'旺购的特选商品',text:'付 200 金币，买下展示的遗物。',gold:-200,special:'display'}
     ]},
   {id:'FIELD_OF_MAN_SIZED_HOLES',name:'人形洞穴之地',act:2,
     text:'地上有个洞，轮廓与你完全吻合。你想躺进去试试吗？',
@@ -790,10 +1130,12 @@ const encounters=[
       {label:'进入你的洞',text:'对战改编 · 下轮多抽 2 张牌。',draw:2}
     ]},
   {id:'TRIAL',name:'审判',act:3,
-    text:'对战改编 · 贵族案开庭。被告把一个沉甸甸的钱袋推向你，等你宣判。',
+    text:'对战改编 · 贵族与商人等你宣判。本次只能判决一案。',
     options:[
       {label:'贵族有罪',text:'回复 10 生命。',heal:10},
-      {label:'贵族无罪',text:'获得 300 金币，加入诅咒「悔恨」。',gold:300,add:['REGRET']}
+      {label:'贵族无罪',text:'获得 300 金币，加入诅咒「悔恨」。',gold:300,add:['REGRET']},
+      {label:'商人有罪',text:'获得 2 件随机遗物，加入诅咒「悔恨」。',special:'relic',loot:2,add:['REGRET']},
+      {label:'商人无罪',text:'随机升级 2 张牌，加入诅咒「羞耻」。',special:'polish',add:['SHAME']}
     ]},
   {id:'HUNGRY_FOR_MUSHROOMS',name:'蘑菇饥渴',act:3,
     text:'对战改编 · 巨大的菌盖下还长着一簇小蘑菇，香气让人难以集中精神。',
@@ -962,110 +1304,6 @@ const encounters=[
       {label:'放入稀有或事件药水',text:'交出 1 瓶，从 3 张已升级的稀有牌中选 1 张。牌型为攻击、技能或能力。',special:'brew',rarity:'稀有'}
     ]}
 ]
-
-;
-// core/potions
-// Regular bottles in the supplied 0.115.0 catalogue. Stable short keys keep
-// saves, trades and the original shop prices compatible. Event items stay out.
-const potionBook={
-  strength:{id:'STRENGTH_POTION',name:'力量药水',rarity:'普通',text:'本场力量 +2',price:90,art:5,power:2},
-  SKILL_POTION:{id:'SKILL_POTION',name:'技能药水',rarity:'普通',text:'随机展示 3 张技能，选 1 张入手，本回合免费',price:50,art:24,choose:'技能'},
-  ATTACK_POTION:{id:'ATTACK_POTION',name:'攻击药水',rarity:'普通',text:'随机展示 3 张攻击，选 1 张入手，本回合免费',price:50,art:24,choose:'攻击'},
-  dexterity:{id:'DEXTERITY_POTION',name:'敏捷药水',rarity:'普通',text:'本场敏捷 +2',price:90,art:10,dex:2},
-  COLORLESS_POTION:{id:'COLORLESS_POTION',name:'无色药水',rarity:'普通',text:'随机展示 3 张无色牌，选 1 张入手，本回合免费',price:50,art:24,choose:'无色'},
-  VULNERABLE_POTION:{id:'VULNERABLE_POTION',name:'易伤药水',rarity:'普通',text:'使目标易伤 3 层',price:50,art:7,enemy:true,hit:{vulnerable:3}},
-  STAR_POTION:{id:'STAR_POTION',name:'星星药水',rarity:'普通',text:'辉星 +3',price:50,art:24,role:'regent',stars:3},
-  block:{id:'BLOCK_POTION',name:'格挡药水',rarity:'普通',text:'本轮获得 12 格挡',price:50,art:1,guard:12},
-  POISON_POTION:{id:'POISON_POTION',name:'毒药水',rarity:'普通',text:'使目标中毒 6 层',price:50,art:7,role:'silent',enemy:true,hit:{poison:6}},
-  FIRE_POTION:{id:'FIRE_POTION',name:'火焰药水',rarity:'普通',text:'单体伤害 20',price:50,art:7,enemy:true,hit:{dmg:20,pure:true,times:1}},
-  POTION_OF_DOOM:{id:'POTION_OF_DOOM',name:'灾厄药水',rarity:'普通',text:'给目标叠 33 层灾厄',price:50,art:7,role:'necro',enemy:true,hit:{doom:33}},
-  EXPLOSIVE_AMPOULE:{id:'EXPLOSIVE_AMPOULE',name:'爆炸安瓿',rarity:'普通',text:'全体敌人各受 10 点伤害',price:50,art:7,hit:{dmg:10,pure:true,times:1}},
-  PRECISION_POTION:{id:'PRECISION_POTION',name:'精密药水',rarity:'普通',text:'瞄准 +21',price:50,art:24,role:'fool'},
-  FLEX_POTION:{id:'FLEX_POTION',name:'肌肉药水',rarity:'普通',text:'立刻加 5 力量，回合末扣回 5 点',price:50,art:24},
-  POWER_POTION:{id:'POWER_POTION',name:'能力药水',rarity:'普通',text:'随机展示 3 张能力，选 1 张入手，本回合免费',price:50,art:24,choose:'能力'},
-  energy:{id:'ENERGY_POTION',name:'能量药水',rarity:'普通',text:'本轮获得 2 能量',price:65,art:32,energy:2},
-  WEAK_POTION:{id:'WEAK_POTION',name:'虚弱药水',rarity:'普通',text:'使目标虚弱 3 层',price:50,art:7,enemy:true,hit:{weak:3}},
-  swift:{id:'SWIFT_POTION',name:'迅捷药水',rarity:'普通',text:'抽 3 张牌，手牌上限 10',price:50,art:9,draw:3},
-  SPEED_POTION:{id:'SPEED_POTION',name:'速度药水',rarity:'普通',text:'立刻加 5 敏捷，回合末扣回 5 点',price:50,art:24},
-  FOCUS_POTION:{id:'FOCUS_POTION',name:'集中药水',rarity:'普通',text:'集中 +2',price:50,art:24,role:'defect'},
-  BLOOD_POTION:{id:'BLOOD_POTION',name:'鲜血药水',rarity:'普通',text:'回复生命上限的 20%',price:50,art:24,role:'iron'},
-  REGEN_POTION:{id:'REGEN_POTION',name:'再生药水',rarity:'罕见',text:'再生 +5 层',price:75,art:24},
-  FORTIFIER:{id:'FORTIFIER',name:'固化药水',rarity:'罕见',text:'当前格挡变为原来的 3 倍',price:75,art:24},
-  DUPLICATOR:{id:'DUPLICATOR',name:'复制药水',rarity:'罕见',text:'本回合下一张牌多打 1 次',price:75,art:24},
-  FYSH_OIL:{id:'FYSH_OIL',name:'异鱼之油',rarity:'罕见',text:'本场力量和敏捷各 +1',price:90,art:24,power:1,dex:1},
-  POTION_OF_CAPACITY:{id:'POTION_OF_CAPACITY',name:'扩容药水',rarity:'罕见',text:'充能球栏位 +2',price:75,art:24,role:'defect'},
-  CLARITY:{id:'CLARITY',name:'明晰提取物',rarity:'罕见',text:'现在抽 1 张，接下来 3 个回合开始时各多抽 1 张',price:75,art:24,draw:1},
-  RADIANT_TINCTURE:{id:'RADIANT_TINCTURE',name:'明耀酊剂',rarity:'罕见',text:'现在加 1 能量，接下来 3 个回合开始时各再加 1 能量',price:75,art:24,energy:1},
-  LIQUID_BRONZE:{id:'LIQUID_BRONZE',name:'流动铜液',rarity:'罕见',text:'荆棘 +3',price:75,art:24},
-  POWDERED_DEMISE:{id:'POWDERED_DEMISE',name:'消亡粉末',rarity:'罕见',text:'在目标每次结束回合时扣它 9 点生命',price:75,art:7,enemy:true,hit:{demise:9}},
-  ASHWATER:{id:'ASHWATER',name:'灰水',rarity:'罕见',text:'自选任意数量的手牌消耗',price:75,art:24,role:'iron'},
-  BLESSING_OF_THE_FORGE:{id:'BLESSING_OF_THE_FORGE',name:'熔炉的祝福',rarity:'罕见',text:'将当前全部手牌升级，持续到战斗结束',price:75,art:24},
-  CUNNING_POTION:{id:'CUNNING_POTION',name:'狡诈药水',rarity:'罕见',text:'将 3 张未附魔的升级小刀加入手牌',price:75,art:24,role:'silent'},
-  KINGS_COURAGE:{id:'KINGS_COURAGE',name:'王之勇气',rarity:'罕见',text:'铸造 15，生成或强化「君王之剑」',price:75,art:24,role:'regent'},
-  BOTTLED_SONG:{id:'BOTTLED_SONG',name:'瓶装歌曲',rarity:'罕见',text:'从「哇」「啾」「叽」各随机抽取 1 张加入手牌，本回合免费',price:75,art:24,role:'fool'},
-  CURE_ALL:{id:'CURE_ALL',name:'痊愈药水',rarity:'罕见',text:'获得 1 能量，抽 2 张牌',price:80,art:10,energy:1,draw:2},
-  TOUCH_OF_INSANITY:{id:'TOUCH_OF_INSANITY',name:'癫狂之触',rarity:'罕见',text:'指定 1 张手牌，本场战斗内免费',price:75,art:24},
-  STABLE_SERUM:{id:'STABLE_SERUM',name:'稳定血清',rarity:'罕见',text:'连续 2 回合保留整手牌',price:75,art:24},
-  POTION_OF_BINDING:{id:'POTION_OF_BINDING',name:'缚魂药水',rarity:'罕见',text:'每名敌人各受 1 层虚弱和 1 层易伤',price:75,art:7,hit:{weak:1,vulnerable:1}},
-  GAMBLERS_BREW:{id:'GAMBLERS_BREW',name:'赌徒特酿',rarity:'罕见',text:'弃掉自选的任意张牌，再抽回同样的张数',price:75,art:24},
-  HEART_OF_IRON:{id:'HEART_OF_IRON',name:'铁心药水',rarity:'罕见',text:'覆甲 +7 层',price:75,art:24},
-  BONE_BREW:{id:'BONE_BREW',name:'骨头酿',rarity:'罕见',text:'召唤 15',price:75,art:24,role:'necro'},
-  SOLDIERS_STEW:{id:'SOLDIERS_STEW',name:'士兵炖汤',rarity:'稀有',text:'本场战斗，名称含「打击」的牌都多 1 次重放',price:100,art:24,role:'iron'},
-  COSMIC_CONCOCTION:{id:'COSMIC_CONCOCTION',name:'宇宙药剂',rarity:'稀有',text:'入手 3 张已升级的无色牌',price:100,art:24,role:'regent'},
-  POT_OF_GHOULS:{id:'POT_OF_GHOULS',name:'尸鬼瓮',rarity:'稀有',text:'入手 2 张「灵魂」',price:100,art:24,role:'necro'},
-  CRYSTALLINE_EUPHORIA:{id:'CRYSTALLINE_EUPHORIA',name:'幸福结晶',rarity:'稀有',text:'先加入 3 张「喜悦」，剩余手牌空位用「悲伤」补满',price:100,art:24,role:'fool'},
-  LUCKY_TONIC:{id:'LUCKY_TONIC',name:'幸运补剂',rarity:'稀有',text:'缓冲 +1 层',price:100,art:24},
-  SNECKO_OIL:{id:'SNECKO_OIL',name:'异蛇之油',rarity:'稀有',text:'先抽 7 张，再把所有手牌的能量费用随机化，持续本回合',price:100,art:24},
-  fruit:{id:'FRUIT_JUICE',name:'果汁',rarity:'稀有',text:'生命上限 +5，并回复 5 生命',price:80,art:27,max:5},
-  OROBIC_ACID:{id:'OROBIC_ACID',name:'欧洛巴斯之酸',rarity:'稀有',text:'随机生成攻击、技能、能力各 1 张入手，本回合免费',price:100,art:24},
-  LIQUID_MEMORIES:{id:'LIQUID_MEMORIES',name:'液态记忆',rarity:'稀有',text:'从弃牌堆取回 1 张，本回合免费',price:100,art:24},
-  ENTROPIC_BREW:{id:'ENTROPIC_BREW',name:'混沌药水',rarity:'稀有',text:'用随机药水填满所有空药水栏',price:100,art:24},
-  FAIRY_IN_A_BOTTLE:{id:'FAIRY_IN_A_BOTTLE',name:'瓶中精灵',rarity:'稀有',text:'生命即将降到 0 或更低时自动消耗，恢复至生命上限的 30%',price:100,art:24,passive:true},
-  SHIP_IN_A_BOTTLE:{id:'SHIP_IN_A_BOTTLE',name:'瓶中船',rarity:'稀有',text:'现在和下一回合开始时分别获得 10 格挡',price:100,art:24,guard:10},
-  BOTTLED_POTENTIAL:{id:'BOTTLED_POTENTIAL',name:'瓶装潜能',rarity:'稀有',text:'全部牌洗回抽牌堆，然后抽 5 张',price:100,art:24},
-  BEETLE_JUICE:{id:'BEETLE_JUICE',name:'甲虫汁',rarity:'稀有',text:'使目标接下来 4 回合的攻击伤害降低 30%',price:100,art:7,enemy:true,hit:{beetle:4}},
-  DISTILLED_CHAOS:{id:'DISTILLED_CHAOS',name:'精炼混沌',rarity:'稀有',text:'自动打出抽牌堆最上面的 3 张',price:100,art:24},
-  GHOST_IN_A_JAR:{id:'GHOST_IN_A_JAR',name:'罐装幽灵',rarity:'稀有',text:'无实体 +1 层',price:100,art:24,role:'silent'},
-  GIGANTIFICATION_POTION:{id:'GIGANTIFICATION_POTION',name:'超巨化药水',rarity:'稀有',text:'下一张攻击牌的伤害变为 3 倍',price:100,art:24},
-  SHACKLING_POTION:{id:'SHACKLING_POTION',name:'镣铐药水',rarity:'稀有',text:'本回合每名敌人力量 −7',price:100,art:7,hit:{sap:7}},
-  DROPLET_OF_PRECOGNITION:{id:'DROPLET_OF_PRECOGNITION',name:'预知之滴',rarity:'稀有',text:'在抽牌堆里选 1 张拿到手中',price:100,art:24},
-  MAZALETHS_GIFT:{id:'MAZALETHS_GIFT',name:'马萨雷斯的赠礼',rarity:'稀有',text:'仪式 +1 层',price:100,art:24},
-  ESSENCE_OF_DARKNESS:{id:'ESSENCE_OF_DARKNESS',name:'黑暗精华',rarity:'稀有',text:'每个充能球栏位对应生成 1 个黑暗球',price:100,art:24,role:'defect'}
-}
-const regularVials=Object.keys(potionBook)
-for(const id of regularVials)potionBook[id].potion=true
-function rollPotion(p,roll,exclude=[],tier){
-  const eligible=regularVials.filter(id=>!potionBook[id].role||potionBook[id].role===p.kit.role)
-  const rollValue=roll(100)
-  const rarity=tier&&tier!=='任意'?tier:rollValue<55?'普通':rollValue<87?'罕见':'稀有'
-  const pool=eligible.filter(id=>potionBook[id].rarity===rarity)
-  let candidates=pool.filter(id=>!exclude.includes(id))
-  if(!candidates.length)candidates=pool
-  const signature=candidates.filter(id=>potionBook[id].role),common=candidates.filter(id=>!potionBook[id].role)
-  const preferRole=roll(100)<20&&signature.length>0
-  const options=preferRole||!common.length?signature:common
-  return options[roll(options.length)]
-}
-function shopBottles(p,roll){
-  const one=rollPotion(p,roll,p.trip.potions)
-  return [one,rollPotion(p,roll,[...p.trip.potions,one])]
-}
-function bottleReason(p,b){
-  if(b.passive)return '受到致命伤害时自动触发'
-  if(b.guard&&p.kit.noBlock)return '当前无法获得格挡'
-  if((b.choose||['LIQUID_MEMORIES','DROPLET_OF_PRECOGNITION'].includes(b.id))&&p.hand.length>=10)return '手牌已满'
-  switch(b.id){
-    case 'FORTIFIER':if(p.kit.noBlock||!p.guard)return '需要已有格挡且可以获得格挡';break
-    case 'POTION_OF_CAPACITY':if(p.kit.slots>=12)return '球位已满';break
-    case 'ESSENCE_OF_DARKNESS':if(!p.kit.slots)return '没有可用球位';break
-    case 'LIQUID_MEMORIES':if(!p.bin.length)return '弃牌堆为空';break
-    case 'DROPLET_OF_PRECOGNITION':if(!p.pile.length)return '抽牌堆为空';break
-    case 'TOUCH_OF_INSANITY':case 'GAMBLERS_BREW':case 'ASHWATER':case 'BLESSING_OF_THE_FORGE':
-      if(!p.hand.length)return '没有手牌'
-      break
-  }
-  return ''
-}
 
 ;
 // core/recipes
@@ -2112,6 +2350,11 @@ const roster=supply(betaSheet,betaRows,true)
 // can be read without rebuilding a match-specific registry. They are never
 // enumerated as cards in the catalog, random pools or deck code signatures.
 const enchantEffects={
+  锋利:'每击伤害 +3。',
+  动量:'每次打出后，本场后续每击伤害累加 5。',
+  伶俐:'结算后另获得 3 格挡，受敏捷和脆弱影响。',
+  王室认证:'固有，保留。',
+  迅速:'本场首次打出后抽 1 张牌。',
   墨影:'打出时施加 1 层虚弱。',
   涡旋:'免费重放 1 次。',
   稳定:'保留。',
@@ -2121,6 +2364,9 @@ const enchantEffects={
 function canEnchant(c,kind){
   if(!c||c.enchant||c.unplayable||c.token||['任务','诅咒','状态'].includes(c.pool))return false
   switch(kind){
+    case '锋利':case '动量':return c.type==='攻击'
+    case '伶俐':case '迅速':return true
+    case '王室认证':return c.type==='攻击'||c.type==='技能'
     case '涡旋':return c.rarity==='基础'&&(c.code==='打击'||c.code==='防御')
     case '稳定':return !c.keep&&!c.ethereal
     case '灵魂之力':return c.exile
@@ -2137,9 +2383,10 @@ function enchantKey(key,kind){
 function enchantFace(c,kind,used=false){
   const {cards}=roster,suffix='~'+kind+(used?'0':''),id=c.id+suffix
   Object.defineProperty(cards,id,{configurable:true,get(){
-    const keep=kind==='稳定'||c.keep,exile=kind!=='灵魂之力'&&c.exile
+    const keep=kind==='稳定'||kind==='王室认证'||c.keep,exile=kind!=='灵魂之力'&&c.exile
     const keywords=c.keywords.filter(k=>k!=='消耗'||exile)
     if(keep&&!keywords.includes('保留'))keywords.push('保留')
+    if(kind==='王室认证'&&!keywords.includes('固有'))keywords.push('固有')
     const label=kind+(used?'·已触发':'')
     const text=c.text.replace(/。$/,'')+'。'+kind+' · '+(used?'增伤已触发。':enchantEffects[kind])
     const desc=describe(keywords.filter(k=>kind!=='稳定'||k!=='保留'),text,c.plated)
@@ -2147,6 +2394,7 @@ function enchantFace(c,kind,used=false){
       name:c.name+'〔'+label+'〕',buildable:false,enchant:kind,unenchant:c.id,
       enchantBase:c.base+suffix,upgrade:c.upgrade+suffix}
     if(kind==='墨影')face.weak=(c.weak||0)+1
+    if(kind==='王室认证')face.innate=true
     if(kind==='活力'&&!used)face.afterCast=id+'0'
     Object.defineProperty(cards,id,{value:face})
     return face
@@ -2169,7 +2417,9 @@ for(const c of Object.values(roster.cards)){
 // Hidden Gem travels with a single card in the combat zones. The permanent
 // deck keeps the original key. Saves and peers can resolve the same faces.
 function gemKey(key,n){return n?key+'!'+n:key}
-function withoutGem(key){return key.replace(/![23]$/,'').replace(/@[ST]$/,'').replace(/@M\d{2,3}$/,'').replace(/^(THE_BALL|(?:FREE:)?THRASH|RAMPAGE|UP_MY_SLEEVE|KINGLY_KICK|KINGLY_PUNCH|MOMENTUM_STRIKE|MODDED|FRANTIC_ESCAPE|ROCKET_PUNCH)@\d+/,'$1')}
+// Persistent copies retain the enchantment but never the current bout's
+// accumulated damage or first-play marker.
+function withoutGem(key){return key.replace(/~(动量|迅速)\d+/,'~$1').replace(/![23]$/,'').replace(/@[ST]$/,'').replace(/@M\d{2,3}$/,'').replace(/^(THE_BALL|(?:FREE:)?THRASH|RAMPAGE|UP_MY_SLEEVE|KINGLY_KICK|KINGLY_PUNCH|MOMENTUM_STRIKE|MODDED|FRANTIC_ESCAPE|ROCKET_PUNCH)@\d+/,'$1')}
 for(const key of Object.getOwnPropertyNames(roster.cards)){
   for(const gemReplay of [2,3]){
     const id=gemKey(key,gemReplay)
@@ -2274,6 +2524,23 @@ function grownHandFace(key,kind,rawGain,suffix){
   Object.defineProperty(roster.cards,key,{value:face})
   return face
 }
+// The suffix is local to this physical copy. A second dagger with the
+// same name, or a freshly drawn Swift copy, starts at zero again.
+function chargeEnchant(id,n=1){
+  return id.replace(/~(动量|迅速)(\d*)/,(_,kind,value)=>
+    '~'+kind+(kind==='迅速'?1:Math.min(9990,Number(value)+n*5)))
+}
+function chargedEnchant(key,original,kind,amount){
+  if(kind==='迅速'?amount!==1:amount>9990||amount%5)return
+  const c=roster.cards[original]
+  if(!c||c.enchant!==kind||c.charged)return
+  const face={...c,id:key,charged:amount,desc:c.desc+(kind==='迅速'?' 本场已触发。':' 当前每击 +'+amount+'。')}
+  for(const field of ['base','upgrade','gemBase','gemOriginal','enchantBase']){
+    if(c[field])face[field]=c[field].replace('~'+kind,'~'+kind+amount)
+  }
+  Object.defineProperty(roster.cards,key,{value:face})
+  return face
+}
 // Ball growth belongs to a physical card, not to its current player. The
 // temporary ID retains upgrades, enchantments and Hidden Gem across a pass.
 function raisedBall(key,amount){
@@ -2288,6 +2555,8 @@ Object.setPrototypeOf(roster.cards,new Proxy({},{
     const marks=typeof key==='string'&&/^(.+)@M([0-3])(\d{1,2})(![23])?$/.exec(key)
     if(marks)return markedFace(key,marks[1]+(marks[4]||''),Number(marks[2]),Number(marks[3]))
     if(typeof key==='string'&&key.startsWith('FREE:'))return freeStrikeFace(key,key.slice(5))
+    const charged=typeof key==='string'&&/~(动量|迅速)([1-9]\d{0,3})(?=!|$)/.exec(key)
+    if(charged)return chargedEnchant(key,key.replace(charged[0],'~'+charged[1]),charged[1],Number(charged[2]))
     const grown=typeof key==='string'&&/^(THRASH|RAMPAGE|UP_MY_SLEEVE|KINGLY_KICK|KINGLY_PUNCH|MOMENTUM_STRIKE|MODDED|GENETIC_ALGORITHM|FRANTIC_ESCAPE|ROCKET_PUNCH|THE_SCYTHE|SHOW_OFF)@([1-9]\d{0,3})(\+?(?:~[^!@]+)?(?:![23])?)$/.exec(key)
     if(grown)return grownHandFace(...grown)
     const match=typeof key==='string'&&/^THE_BALL@([1-9]\d{0,3})(\+?(?:~[^!@]+)?(?:![23])?)$/.exec(key)
@@ -2307,6 +2576,7 @@ Object.setPrototypeOf(roster.cards,new Proxy({},{
 
 ;
 // core/activities
+
 
 
 
@@ -2332,11 +2602,12 @@ function withoutVial(p,index){
   return index===p.trip.potions.length?{...p.trip,foul:p.trip.foul-1}:
     {...p.trip,potions:p.trip.potions.filter((_,i)=>i!==index)}
 }
-const bottlesForTrade=p=>[...p.trip.potions,...Array(p.trip.foul||0).fill('FOUL_POTION')].slice(0,3)
-const tradeInventory=p=>p.relics.concat(p.trip.items.filter(id=>id!=='WUPPY'))
+// The foul potion stack is one exchange choice even with four ordinary slots.
+const bottlesForTrade=vialIds
+const tradeInventory=p=>p.relics.filter(id=>id!=='CIRCLET'&&(id!=='POTION_BELT'||p.trip.potions.length<=2)).concat(p.trip.items.filter(id=>id!=='WUPPY'))
 const saleKeys=(goods,p)=>Object.keys(goods).filter(id=>goods[id].fake&&!p.trip.items.includes(id))
 function eligibleEncounter(g,p,e,active){
-  const items=p.trip.items,n=bottlesForTrade(p).length
+  const items=p.trip.items,n=p.trip.potions.length+(p.trip.foul||0)
   if(p.kit.gold<(e.minGold||0)||p.hp<(e.minHp||0)||p.hp>p.max*(e.maxRatio??1))return false
   switch(e.id){
     case 'SPIRALING_WHIRLPOOL':return active.some(k=>enchantKey(k,'涡旋'))
@@ -2366,12 +2637,17 @@ function expandEvent(g,p,event,active,goods,tier){
   const ops=event.options,items=p.trip.items,cards=g.catalog.cards
   const roll=roadRoll(g,190,p.id+1),sample=(a,n)=>roadSample(a,n,roll)
   const bottles=bottlesForTrade(p),stock=tradeInventory(p)
-  const other=Object.keys(relics).concat(Object.keys(goods).filter(id=>!goods[id].event&&!goods[id].potion))
-    .filter(id=>!stock.includes(id))
+  const other=eligibleRelics(g,p,'trade',stock)
   const owned=sample(stock,3)
   const grab=key=>ops.find(o=>o.special===key)
   const tradeIn=(o,id)=>({...o,trade:id,text:'交出「'+(goods[id]||relics[id]).name+'」，换取 2 件随机遗物。'})
   switch(event.id){
+    case 'WELCOME_TO_WONGOS':{
+      const [id]=pickRelics(g,p,'reward',1,roll)
+      return ops.map(o=>o.special==='display'?id?{...o,relic:id,
+        text:'付 200 金币，获得「'+relics[id].name+'」 · '+relics[id].desc}:{...o,disabled:'暂无库存'}:
+        o.tier&&!other.some(key=>relics[key].rarity===o.tier)?{...o,disabled:'普通遗物已集齐'}:o)
+    }
     case 'WUPPY_IN_TROUBLE':
       return ops.map(o=>o.special==='careful'?{...o,hp:-Math.floor(p.hp*.05),text:o.text+'（支付 '+Math.floor(p.hp*.05)+' 生命）'}:
         o.special==='potion'?{...o,randomBottle:'任意'}:o)
@@ -2408,11 +2684,11 @@ function expandEvent(g,p,event,active,goods,tier){
     }
     case 'RELIC_TRADER':{
       const offers=sample(other,3)
-      return offers.map((id,i)=>({...ops[i],trade:owned[i],receive:id,label:'换取「'+(goods[id]||relics[id]).name+'」',
+      return offers.slice(0,owned.length).map((id,i)=>({...ops[i],trade:owned[i],receive:id,label:'换取「'+(goods[id]||relics[id]).name+'」',
         text:'交出「'+(goods[owned[i]]||relics[owned[i]]).name+'」。获得 '+gearText(id,goods)}))
     }
     case 'THE_FUTURE_OF_POTIONS':return bottles.map((id,i)=>{
-      const kind=id==='FOUL_POTION'?'稀有':goods[id].rarity||'普通'
+      const kind=id==='FOUL_POTION'?'稀有':goods[id].rarity==='衍生'?'普通':goods[id].rarity||'普通'
       const list=tier(p,kind).filter(k=>cards[k].upgrade!==k)
       const types=(kind==='普通'?['攻击','技能']:['攻击','技能','能力']).filter(t=>list.filter(k=>cards[k].type===t).length>=3)
       const type=types[roll(types.length)],pool=type?list.filter(k=>cards[k].type===type):list
@@ -2449,6 +2725,339 @@ function crystalTile(g,p,index,goods,tier){
 }
 
 ;
+// core/potions
+// Regular bottles in the supplied 0.115.0 catalogue. Stable short keys keep
+// saves, trades and the original shop prices compatible. Event items stay out.
+const potionBook={
+  strength:{id:'STRENGTH_POTION',name:'力量药水',rarity:'普通',text:'本场力量 +2',price:90,art:5,power:2},
+  SKILL_POTION:{id:'SKILL_POTION',name:'技能药水',rarity:'普通',text:'随机展示 3 张技能，选 1 张入手，本回合免费',price:50,art:24,choose:'技能'},
+  ATTACK_POTION:{id:'ATTACK_POTION',name:'攻击药水',rarity:'普通',text:'随机展示 3 张攻击，选 1 张入手，本回合免费',price:50,art:24,choose:'攻击'},
+  dexterity:{id:'DEXTERITY_POTION',name:'敏捷药水',rarity:'普通',text:'本场敏捷 +2',price:90,art:10,dex:2},
+  COLORLESS_POTION:{id:'COLORLESS_POTION',name:'无色药水',rarity:'普通',text:'随机展示 3 张无色牌，选 1 张入手，本回合免费',price:50,art:24,choose:'无色'},
+  VULNERABLE_POTION:{id:'VULNERABLE_POTION',name:'易伤药水',rarity:'普通',text:'使目标易伤 3 层',price:50,art:7,enemy:true,hit:{vulnerable:3}},
+  STAR_POTION:{id:'STAR_POTION',name:'星星药水',rarity:'普通',text:'辉星 +3',price:50,art:24,role:'regent',stars:3},
+  block:{id:'BLOCK_POTION',name:'格挡药水',rarity:'普通',text:'本轮获得 12 格挡',price:50,art:1,guard:12},
+  POISON_POTION:{id:'POISON_POTION',name:'毒药水',rarity:'普通',text:'使目标中毒 6 层',price:50,art:7,role:'silent',enemy:true,hit:{poison:6}},
+  FIRE_POTION:{id:'FIRE_POTION',name:'火焰药水',rarity:'普通',text:'单体伤害 20',price:50,art:7,enemy:true,hit:{dmg:20,pure:true,times:1}},
+  POTION_OF_DOOM:{id:'POTION_OF_DOOM',name:'灾厄药水',rarity:'普通',text:'给目标叠 33 层灾厄',price:50,art:7,role:'necro',enemy:true,hit:{doom:33}},
+  EXPLOSIVE_AMPOULE:{id:'EXPLOSIVE_AMPOULE',name:'爆炸安瓿',rarity:'普通',text:'全体敌人各受 10 点伤害',price:50,art:7,hit:{dmg:10,pure:true,times:1}},
+  PRECISION_POTION:{id:'PRECISION_POTION',name:'精密药水',rarity:'普通',text:'瞄准 +21',price:50,art:24,role:'fool'},
+  FLEX_POTION:{id:'FLEX_POTION',name:'肌肉药水',rarity:'普通',text:'立刻加 5 力量，回合末扣回 5 点',price:50,art:24},
+  POWER_POTION:{id:'POWER_POTION',name:'能力药水',rarity:'普通',text:'随机展示 3 张能力，选 1 张入手，本回合免费',price:50,art:24,choose:'能力'},
+  energy:{id:'ENERGY_POTION',name:'能量药水',rarity:'普通',text:'本轮获得 2 能量',price:65,art:32,energy:2},
+  WEAK_POTION:{id:'WEAK_POTION',name:'虚弱药水',rarity:'普通',text:'使目标虚弱 3 层',price:50,art:7,enemy:true,hit:{weak:3}},
+  swift:{id:'SWIFT_POTION',name:'迅捷药水',rarity:'普通',text:'抽 3 张牌，手牌上限 10',price:50,art:9,draw:3},
+  SPEED_POTION:{id:'SPEED_POTION',name:'速度药水',rarity:'普通',text:'立刻加 5 敏捷，回合末扣回 5 点',price:50,art:24},
+  FOCUS_POTION:{id:'FOCUS_POTION',name:'集中药水',rarity:'普通',text:'集中 +2',price:50,art:24,role:'defect'},
+  BLOOD_POTION:{id:'BLOOD_POTION',name:'鲜血药水',rarity:'普通',text:'回复生命上限的 20%',price:50,art:24,role:'iron'},
+  REGEN_POTION:{id:'REGEN_POTION',name:'再生药水',rarity:'罕见',text:'再生 +5 层',price:75,art:24},
+  FORTIFIER:{id:'FORTIFIER',name:'固化药水',rarity:'罕见',text:'当前格挡变为原来的 3 倍',price:75,art:24},
+  DUPLICATOR:{id:'DUPLICATOR',name:'复制药水',rarity:'罕见',text:'本回合下一张牌多打 1 次',price:75,art:24},
+  FYSH_OIL:{id:'FYSH_OIL',name:'异鱼之油',rarity:'罕见',text:'本场力量和敏捷各 +1',price:90,art:24,power:1,dex:1},
+  POTION_OF_CAPACITY:{id:'POTION_OF_CAPACITY',name:'扩容药水',rarity:'罕见',text:'充能球栏位 +2',price:75,art:24,role:'defect'},
+  CLARITY:{id:'CLARITY',name:'明晰提取物',rarity:'罕见',text:'现在抽 1 张，接下来 3 个回合开始时各多抽 1 张',price:75,art:24,draw:1},
+  RADIANT_TINCTURE:{id:'RADIANT_TINCTURE',name:'明耀酊剂',rarity:'罕见',text:'现在加 1 能量，接下来 3 个回合开始时各再加 1 能量',price:75,art:24,energy:1},
+  LIQUID_BRONZE:{id:'LIQUID_BRONZE',name:'流动铜液',rarity:'罕见',text:'荆棘 +3',price:75,art:24},
+  POWDERED_DEMISE:{id:'POWDERED_DEMISE',name:'消亡粉末',rarity:'罕见',text:'在目标每次结束回合时扣它 9 点生命',price:75,art:7,enemy:true,hit:{demise:9}},
+  ASHWATER:{id:'ASHWATER',name:'灰水',rarity:'罕见',text:'自选任意数量的手牌消耗',price:75,art:24,role:'iron'},
+  BLESSING_OF_THE_FORGE:{id:'BLESSING_OF_THE_FORGE',name:'熔炉的祝福',rarity:'罕见',text:'将当前全部手牌升级，持续到战斗结束',price:75,art:24},
+  CUNNING_POTION:{id:'CUNNING_POTION',name:'狡诈药水',rarity:'罕见',text:'将 3 张未附魔的升级小刀加入手牌',price:75,art:24,role:'silent'},
+  KINGS_COURAGE:{id:'KINGS_COURAGE',name:'王之勇气',rarity:'罕见',text:'铸造 15，生成或强化「君王之剑」',price:75,art:24,role:'regent'},
+  BOTTLED_SONG:{id:'BOTTLED_SONG',name:'瓶装歌曲',rarity:'罕见',text:'从「哇」「啾」「叽」各随机抽取 1 张加入手牌，本回合免费',price:75,art:24,role:'fool'},
+  CURE_ALL:{id:'CURE_ALL',name:'痊愈药水',rarity:'罕见',text:'获得 1 能量，抽 2 张牌',price:80,art:10,energy:1,draw:2},
+  TOUCH_OF_INSANITY:{id:'TOUCH_OF_INSANITY',name:'癫狂之触',rarity:'罕见',text:'指定 1 张手牌，本场战斗内免费',price:75,art:24},
+  STABLE_SERUM:{id:'STABLE_SERUM',name:'稳定血清',rarity:'罕见',text:'连续 2 回合保留整手牌',price:75,art:24},
+  POTION_OF_BINDING:{id:'POTION_OF_BINDING',name:'缚魂药水',rarity:'罕见',text:'每名敌人各受 1 层虚弱和 1 层易伤',price:75,art:7,hit:{weak:1,vulnerable:1}},
+  GAMBLERS_BREW:{id:'GAMBLERS_BREW',name:'赌徒特酿',rarity:'罕见',text:'弃掉自选的任意张牌，再抽回同样的张数',price:75,art:24},
+  HEART_OF_IRON:{id:'HEART_OF_IRON',name:'铁心药水',rarity:'罕见',text:'覆甲 +7 层',price:75,art:24},
+  BONE_BREW:{id:'BONE_BREW',name:'骨头酿',rarity:'罕见',text:'召唤 15',price:75,art:24,role:'necro'},
+  SOLDIERS_STEW:{id:'SOLDIERS_STEW',name:'士兵炖汤',rarity:'稀有',text:'本场战斗，名称含「打击」的牌都多 1 次重放',price:100,art:24,role:'iron'},
+  COSMIC_CONCOCTION:{id:'COSMIC_CONCOCTION',name:'宇宙药剂',rarity:'稀有',text:'入手 3 张已升级的无色牌',price:100,art:24,role:'regent'},
+  POT_OF_GHOULS:{id:'POT_OF_GHOULS',name:'尸鬼瓮',rarity:'稀有',text:'入手 2 张「灵魂」',price:100,art:24,role:'necro'},
+  CRYSTALLINE_EUPHORIA:{id:'CRYSTALLINE_EUPHORIA',name:'幸福结晶',rarity:'稀有',text:'先加入 3 张「喜悦」，剩余手牌空位用「悲伤」补满',price:100,art:24,role:'fool'},
+  LUCKY_TONIC:{id:'LUCKY_TONIC',name:'幸运补剂',rarity:'稀有',text:'缓冲 +1 层',price:100,art:24},
+  SNECKO_OIL:{id:'SNECKO_OIL',name:'异蛇之油',rarity:'稀有',text:'先抽 7 张，再把所有手牌的能量费用随机化，持续本回合',price:100,art:24},
+  fruit:{id:'FRUIT_JUICE',name:'果汁',rarity:'稀有',text:'生命上限 +5，并回复 5 生命',price:80,art:27,max:5},
+  OROBIC_ACID:{id:'OROBIC_ACID',name:'欧洛巴斯之酸',rarity:'稀有',text:'随机生成攻击、技能、能力各 1 张入手，本回合免费',price:100,art:24},
+  LIQUID_MEMORIES:{id:'LIQUID_MEMORIES',name:'液态记忆',rarity:'稀有',text:'从弃牌堆取回 1 张，本回合免费',price:100,art:24},
+  ENTROPIC_BREW:{id:'ENTROPIC_BREW',name:'混沌药水',rarity:'稀有',text:'用随机药水填满所有空药水栏',price:100,art:24},
+  FAIRY_IN_A_BOTTLE:{id:'FAIRY_IN_A_BOTTLE',name:'瓶中精灵',rarity:'稀有',text:'生命即将降到 0 或更低时自动消耗，恢复至生命上限的 30%',price:100,art:24,passive:true},
+  SHIP_IN_A_BOTTLE:{id:'SHIP_IN_A_BOTTLE',name:'瓶中船',rarity:'稀有',text:'现在和下一回合开始时分别获得 10 格挡',price:100,art:24,guard:10},
+  BOTTLED_POTENTIAL:{id:'BOTTLED_POTENTIAL',name:'瓶装潜能',rarity:'稀有',text:'全部牌洗回抽牌堆，然后抽 5 张',price:100,art:24},
+  BEETLE_JUICE:{id:'BEETLE_JUICE',name:'甲虫汁',rarity:'稀有',text:'使目标接下来 4 回合的攻击伤害降低 30%',price:100,art:7,enemy:true,hit:{beetle:4}},
+  DISTILLED_CHAOS:{id:'DISTILLED_CHAOS',name:'精炼混沌',rarity:'稀有',text:'自动打出抽牌堆最上面的 3 张',price:100,art:24},
+  GHOST_IN_A_JAR:{id:'GHOST_IN_A_JAR',name:'罐装幽灵',rarity:'稀有',text:'无实体 +1 层',price:100,art:24,role:'silent'},
+  GIGANTIFICATION_POTION:{id:'GIGANTIFICATION_POTION',name:'超巨化药水',rarity:'稀有',text:'下一张攻击牌的伤害变为 3 倍',price:100,art:24},
+  SHACKLING_POTION:{id:'SHACKLING_POTION',name:'镣铐药水',rarity:'稀有',text:'本回合每名敌人力量 −7',price:100,art:7,hit:{sap:7}},
+  DROPLET_OF_PRECOGNITION:{id:'DROPLET_OF_PRECOGNITION',name:'预知之滴',rarity:'稀有',text:'在抽牌堆里选 1 张拿到手中',price:100,art:24},
+  MAZALETHS_GIFT:{id:'MAZALETHS_GIFT',name:'马萨雷斯的赠礼',rarity:'稀有',text:'仪式 +1 层',price:100,art:24},
+  ESSENCE_OF_DARKNESS:{id:'ESSENCE_OF_DARKNESS',name:'黑暗精华',rarity:'稀有',text:'每个充能球栏位对应生成 1 个黑暗球',price:100,art:24,role:'defect'}
+}
+const regularVials=Object.keys(potionBook)
+for(const id of regularVials)potionBook[id].potion=true
+function rollPotion(p,roll,exclude=[],tier){
+  const eligible=regularVials.filter(id=>!potionBook[id].role||potionBook[id].role===p.kit.role)
+  const rollValue=roll(100)
+  const rarity=tier&&tier!=='任意'?tier:rollValue<55?'普通':rollValue<87?'罕见':'稀有'
+  const pool=eligible.filter(id=>potionBook[id].rarity===rarity)
+  let candidates=pool.filter(id=>!exclude.includes(id))
+  if(!candidates.length)candidates=pool
+  const signature=candidates.filter(id=>potionBook[id].role),common=candidates.filter(id=>!potionBook[id].role)
+  const preferRole=roll(100)<20&&signature.length>0
+  const options=preferRole||!common.length?signature:common
+  return options[roll(options.length)]
+}
+function shopBottles(p,roll){
+  const one=rollPotion(p,roll,p.trip.potions)
+  return [one,rollPotion(p,roll,[...p.trip.potions,one])]
+}
+function bottleReason(p,b){
+  if(b.passive)return '受到致命伤害时自动触发'
+  if(b.guard&&p.kit.noBlock)return '当前无法获得格挡'
+  if((b.choose||['LIQUID_MEMORIES','DROPLET_OF_PRECOGNITION'].includes(b.id))&&p.hand.length>=10)return '手牌已满'
+  switch(b.id){
+    case 'FORTIFIER':if(p.kit.noBlock||!p.guard)return '需要已有格挡且可以获得格挡';break
+    case 'POTION_OF_CAPACITY':if(p.kit.slots>=12)return '球位已满';break
+    case 'ESSENCE_OF_DARKNESS':if(!p.kit.slots)return '没有可用球位';break
+    case 'LIQUID_MEMORIES':if(!p.bin.length)return '弃牌堆为空';break
+    case 'DROPLET_OF_PRECOGNITION':if(!p.pile.length)return '抽牌堆为空';break
+    case 'TOUCH_OF_INSANITY':case 'GAMBLERS_BREW':case 'ASHWATER':case 'BLESSING_OF_THE_FORGE':
+      if(!p.hand.length)return '没有手牌'
+      break
+  }
+  return ''
+}
+
+;
+// core/relic-gifts
+
+
+
+
+
+
+const giftCheck=(ok,msg)=>{if(!ok)throw Error(msg)}
+const engraving={GNARLED_HAMMER:'锋利',KIFUDA:'伶俐',PUNCH_DAGGER:'动量',ROYAL_STAMP:'王室认证'}
+const eggsForCard={攻击:'MOLTEN_EGG',技能:'TOXIC_EGG',能力:'FROZEN_EGG'}
+const fruitHeals={STRAWBERRY:7,PEAR:10,MANGO:14,LEES_WAFFLE:7}
+function relicHeal(p,n){
+  if(!p.hp)return 0
+  const gain=Math.max(0,Math.min(p.max-p.hp,n))
+  p.hp+=gain;p.stats.healed+=gain
+  return gain
+}
+function permanentCard(p,key){
+  const c=roster.cards[key]
+  return c&&eggsForCard[c.type]&&hasRelic(p,eggsForCard[c.type])?c.upgrade||key:key
+}
+function acquireCard(p,key){
+  const copies=p.trip?.items.includes('BING_BONG')?2:1
+  key=permanentCard(p,key)
+  for(let i=0;i<copies;i++){
+    p.deck.push(key);p.pile.push(key)
+    if(p.trip?.items.includes('DARKSTONE_PERIAPT')&&roster.cards[key]?.pool==='诅咒'){
+      p.max+=6;relicHeal(p,6)
+    }
+    if(hasRelic(p,'BOOK_OF_FIVE_RINGS')&&advanceRelic(p,'BOOK_OF_FIVE_RINGS',1,5))relicHeal(p,20)
+    if(hasRelic(p,'LUCKY_FYSH'))collectGold(p,15)
+  }
+  return copies
+}
+// Never return a spent card to play. Change exactly one matching physical
+// copy, even when there is a temporary upgrade or no copy left this bout.
+function changeDeckCard(p,index,id){
+  const old=p.deck[index]
+  p.deck[index]=id
+  for(const zone of [p.hand,p.pile,p.bin,p.spent]){
+    const i=zone.findIndex(k=>withoutGem(k)===old)
+    if(i<0)continue
+    const copy=roster.cards[zone[i]]
+    zone[i]=id===roster.cards[old]?.upgrade&&copy?.upgrade?copy.upgrade:gemKey(id,copy?.gemReplay)
+    break
+  }
+}
+function prizeSource(id){
+  if(relicBook[id])return relicBook[id]
+  const source=encounterGoods[id]||encounters.find(event=>event.id===id)
+  return {name:source?.name||'旅途奖励',desc:source?.text&&source?.event?source.text:'药水可逐瓶捡起，也可以放弃。',event:true}
+}
+function addPrize(p,prize){(p.prizes??=[]).push(prize)}
+function offerBottles(g,p,count,source){
+  p.trip??={items:[],potions:[],purged:0,swings:0,rooms:0,blessed:0,rested:0}
+  const roll=roadRoll(g,1467+(p.prizes?.length||0)+(g.series?.bout||1)*31,p.id+1)
+  const ids=[]
+  for(let i=0;i<count;i++)ids.push(rollPotion(p,roll,[...(p.trip?.potions||[]),...ids]))
+  addPrize(p,{kind:'bottles',source,ids})
+}
+function validReward(g,p,c){
+  return c.buildable&&!c.unplayable&&(!c.multi||g.players.some(q=>q.team===p.team&&q.id!==p.id))
+}
+function improveOffer(g,p,list,roll,tier){
+  const pack=g.catalog,cards=pack.cards
+  const options=list.slice()
+  if(hasRelic(p,'DINGY_RUG')&&options.length&&roll(100)<35){
+    const pool=pack.neutral.filter(id=>validReward(g,p,cards[id])&&(!tier||cards[id].rarity===tier)&&!options.includes(id))
+    if(pool.length)options[roll(options.length)]=pool[roll(pool.length)]
+  }
+  if(p.relicState?.candy&&hasRelic(p,'LASTING_CANDY')){
+    const pool=pack.schools[p.school].pool.filter(id=>cards[id].type==='能力'&&(!tier||cards[id].rarity===tier)&&validReward(g,p,cards[id])&&
+      !options.some(k=>cards[k].base===cards[id].base))
+    if(pool.length)options.push(pool[roll(pool.length)])
+  }
+  if(hasRelic(p,'WING_CHARM')){
+    const eligible=options.flatMap((id,i)=>enchantKey(id,'迅速')?[i]:[])
+    if(eligible.length){
+      const pos=eligible[roll(eligible.length)]
+      options[pos]=enchantKey(options[pos],'迅速')
+    }
+  }
+  return options.map(id=>g.rules.upgraded||p.relicState?.flawless?cards[id].upgrade||id:permanentCard(p,id))
+}
+function consumeRewardBonus(p){
+  if(!p.relicState)return
+  delete p.relicState.candy
+  delete p.relicState.flawless
+}
+function queueCards(g,p,source,tier){
+  const roll=roadRoll(g,1506+(p.prizes?.length||0)+g.round*7+(g.series?.bout||1)*31,p.id+1)
+  const pack=g.catalog
+  const pool=pack.schools[p.school].pool.filter(id=>{
+    const c=pack.cards[id]
+    return validReward(g,p,c)&&(!tier||c.rarity===tier)
+  })
+  const cards=improveOffer(g,p,roadSample(pool,3,roll),roll,tier)
+  if(cards.length){addPrize(p,{kind:'cards',source,ids:cards});consumeRewardBonus(p)}
+}
+function relicTargets(p,id){
+  const kind=engraving[id]
+  return p.deck.filter(key=>kind?enchantKey(key,kind):!roster.cards[key]?.eternal&&roster.cards[key]?.pool!=='任务')
+}
+function relicRequirement(p,id){
+  if((engraving[id]||id==='DOLLYS_MIRROR')&&!relicTargets(p,id).length)return '牌组中没有适用的牌'
+  return ''
+}
+function grantRelic(g,p,id){
+  if(!id){
+    if(!hasRelic(p,'CIRCLET'))p.relics.push('CIRCLET')
+    return '遗物池已空 · 头环'
+  }
+  const relic=relicBook[id]
+  giftCheck(relic&&(!relic.role||p.kit?.role===relic.role),'该角色不能获取此遗物')
+  giftCheck(!hasRelic(p,id),'已经拥有该遗物')
+  const details=['遗物「'+relic.name+'」']
+  p.relics.push(id)
+  const n=fruitHeals[id]
+  if(n){
+    p.max+=n
+    relicHeal(p,id==='LEES_WAFFLE'?p.max:n)
+    details.push('生命上限 +'+n)
+  }
+  if(id==='WHETSTONE'||id==='WAR_PAINT'){
+    const type=id==='WHETSTONE'?'攻击':'技能',cards=g.catalog.cards
+    const valid=p.deck.flatMap((key,i)=>{
+      const c=cards[key]
+      return c.type===type&&c.upgrade&&c.upgrade!==key&&!c.up&&c.code!=='凋萎'?[i]:[]
+    })
+    const chosen=roadSample(valid,2,roadRoll(g,1440+p.relics.length,p.id+1))
+    for(const i of chosen){
+      const upgraded=cards[p.deck[i]].upgrade
+      changeDeckCard(p,i,upgraded)
+      details.push(cards[upgraded].name)
+    }
+    if(!chosen.length)details.push('没有可升级的'+type+'牌')
+  }
+  if(id==='OLD_COIN')details.push('金币 +'+collectGold(p,300))
+  if(id==='DOLLYS_MIRROR'||engraving[id]){
+    const ids=relicTargets(p,id)
+    const left=Math.min(ids.length,['GNARLED_HAMMER','KIFUDA'].includes(id)?3:1)
+    if(left)addPrize(p,{source:id,kind:'modify',ids,left,enchant:engraving[id]})
+  }
+  if(id==='GHOST_SEED')p.kit.counters.ghostSeed=true
+  if(id==='CAULDRON')offerBottles(g,p,5,id)
+  if(id==='ORRERY')for(let i=0;i<5;i++)queueCards(g,p,id)
+  if(id==='BELT_BUCKLE'&&emptyBelt(p))p.dex+=2
+  return details.join(' · ')
+}
+function battleRewards(g){
+  if(!g.catalog?.handbook)return
+  for(const p of g.players){
+    const kind=battleType(g,p)
+    if(p.hp&&p.hp<=p.max/2&&hasRelic(p,'MEAT_ON_THE_BONE'))relicHeal(p,12)
+    if(hasRelic(p,'LASTING_CANDY')&&advanceRelic(p,'LASTING_CANDY',1,2))p.relicState.candy=true
+    if(hasRelic(p,'LAVA_LAMP')&&!p.kit.counters.hurt&&!p.kit.counters.tookDamage)(p.relicState??={}).flawless=true
+    if(g.phase!=='break')continue
+    if(hasRelic(p,'WHITE_BEAST_STATUE'))offerBottles(g,p,1,'WHITE_BEAST_STATUE')
+    if(kind==='elite'&&hasRelic(p,'WHITE_STAR'))queueCards(g,p,'WHITE_STAR','稀有')
+    if(kind==='normal'&&hasRelic(p,'PRAYER_WHEEL'))queueCards(g,p,'PRAYER_WHEEL')
+    // A PvP elite bout rewards every participating seat, including defeated
+    // players. Roll rarity once per table, then filter for the owner's class.
+    // Grant it last so a new relic cannot pay for the fight just completed.
+    if(g.rules.journey&&kind==='elite'){
+      const [id]=pickRelics(g,p,'reward',1,roadRoll(g,2310+g.series.bout*17))
+      ;(g.last.eliteLoot??={})[p.id]=grantRelic(g,p,id)
+    }
+  }
+}
+function refreshTargets(p){
+  while(p.prizes?.[0]?.kind==='modify'){
+    const next=p.prizes[0]
+    next.ids=relicTargets(p,next.source)
+    next.left=Math.min(next.left,next.ids.length)
+    if(next.left)break
+    p.prizes.shift()
+  }
+  if(!p.prizes?.length)delete p.prizes
+}
+function primePrizes(g){
+  for(const p of g.players)refreshTargets(p)
+  if(!g.players.some(p=>p.hp&&p.prizes?.length))return false
+  g.phase='journey';g.active=null;g.epoch++
+  const stop=g.last.stop||g.history.findLast(f=>f.stop)?.stop
+  g.stop={gifts:true,number:stop?.number||1,act:stop?.act||1,title:'旅途奖励'}
+  for(const p of g.players)p.lock=!p.hp||!p.prizes?.length
+  return true
+}
+function prizeAction(g,p,a){
+  const item=p.prizes?.[0],index=a.index
+  giftCheck(item&&!p.lock,'没有待领取的遗物奖励')
+  const source=prizeSource(item.source).name
+  if(a.type==='drop-vial'&&item.kind==='bottles'){
+    giftCheck(Number.isInteger(index)&&vialIds(p)[index],'请选择已有药水')
+    const empty=emptyBelt(p)
+    p.trip=withoutVial(p,index);adjustBelt(p,empty)
+    return ''
+  }
+  giftCheck(a.type==='prize'&&Number.isInteger(index)&&(index===-1||item.ids[index]),'请选择有效奖励')
+  let detail='跳过剩余奖励'
+  if(index===-1)p.prizes.shift()
+  else{
+    const key=item.ids[index]
+    if(item.kind==='bottles'){
+      giftCheck(p.trip.potions.length<potionLimit(p),'药水栏已满，请先丢弃一瓶')
+      const empty=emptyBelt(p)
+      p.trip.potions.push(key)
+      adjustBelt(p,empty)
+      detail='捡起「'+potionBook[key].name+'」'
+      item.ids.splice(index,1)
+      if(!item.ids.length)p.prizes.shift()
+    }else if(item.kind==='modify'&&item.enchant){
+      const next=enchantKey(key,item.enchant),pos=p.deck.indexOf(key)
+      giftCheck(next&&pos>=0,'请选择可附魔的牌')
+      changeDeckCard(p,pos,next)
+      detail=g.catalog.cards[next].name
+      item.ids.splice(index,1)
+      if(!--item.left||!item.ids.length)p.prizes.shift()
+    }else{
+      const copies=acquireCard(p,key)
+      detail='获得「'+g.catalog.cards[permanentCard(p,key)].name+'」'+(copies===2?' ×2':'')
+      p.prizes.shift()
+    }
+  }
+  refreshTargets(p)
+  return p.name+' · '+source+' · '+detail
+}
+
+;
 // core/journey
 
 
@@ -2456,15 +3065,13 @@ function crystalTile(g,p,index,goods,tier){
 
 
 
+
+
 const travelGoods={
-  flower:{name:'开心小花',text:'从购入起每 3 轮多 1 能量',price:165,art:21},
-  vajra:{name:'金刚杵',text:'本场力量 +1',price:165,power:1,art:5},
-  berry:{name:'草莓',text:'生命上限 +7，并回复 7 生命',price:149,max:7,art:30},
-  pear:{name:'梨子',text:'生命上限 +10，并回复 10 生命',price:195,max:10,art:31},
-  mango:{name:'芒果',text:'生命上限 +14，并回复 14 生命',price:240,max:14,art:32},
-  pass:{name:'会员卡',text:'后续到站时，商店所有商品及删牌服务半价',price:175,art:23},
+  ...relics,
   ...encounterGoods,
-  ...potionBook
+  ...potionBook,
+  POTION_SHAPED_ROCK:{id:'POTION_SHAPED_ROCK',name:'药水形状的石头',rarity:'衍生',potion:true,event:true,enemy:true,art:24,text:'对单个敌人造成 15 点伤害。',hit:{dmg:15,times:1,pure:true}}
 }
 const roadNames={event:'问号事件',fire:'火堆',shop:'商店',ancient:'先古赐福'}
 // Public per-stop bonuses use their own shuffle. They cannot perturb hands,
@@ -2491,14 +3098,12 @@ function upcomingBonus(g){
   return bag[(number-1)%n]
 }
 const travelEvents=new Map(encounters.map(e=>[e.id,e]))
-const roadItems=Object.keys(travelGoods).filter(k=>!travelGoods[k].event)
 const journeyCheck=(ok,msg)=>{if(!ok)throw Error(msg)}
 function startJourney(p){
   p.trip={items:[],potions:[],purged:0,swings:0,rooms:0,blessed:0,rested:0}
 }
 function travelOpening(g,p){
   const t=p.trip
-  if(t.flower!=null&&(g.round-t.flower)%3===0)p.energy++
   if(t.imitationFlower!=null&&(g.round-t.imitationFlower)%5===0)p.energy++
   if(t.vial===g.round)roadHeal(p,1)
 }
@@ -2515,12 +3120,24 @@ function travelDraw(g,p,kind,roll){
   const list=journeyTier(g,p,kind)
   return list[roll(list.length)]
 }
+function normalChallenge(p,event){
+  return hasRelic(p,'JUZU_BRACELET')&&event.options.some(o=>o.challenge)
+}
+function arriveWithRelics(p,path){
+  if(path==='shop'&&hasRelic(p,'MEAL_TICKET'))return roadHeal(p,15)
+  if(path==='event'&&hasRelic(p,'PLANISPHERE'))return roadHeal(p,5)
+  if(path==='fire'){
+    if(hasRelic(p,'VENERABLE_TEA_SET'))(p.relicState??={}).VENERABLE_TEA_SET=1
+    if(hasRelic(p,'ETERNAL_FEATHER'))return roadHeal(p,Math.floor(p.deck.length/5)*3)
+  }
+  return 0
+}
 function roadEvent(g,ancient,seat){
   const {act}=g.stop
   const roll=roadRoll(g,ancient?27:23,seat?seat.id+1:0)
   const living=(seat?[seat]:g.players.filter(p=>p.hp)).map(p=>[p,travelActive(p)])
   const pool=encounters.filter(e=>!!e.ancient===ancient&&e.id!=='WAR_HISTORIAN_REPY'&&
-    living.some(([p,active])=>eligibleEncounter(g,p,e,active))&&
+    living.some(([p,active])=>!normalChallenge(p,e)&&eligibleEncounter(g,p,e,active))&&
     (e.act===0||e.act===act||e.acts?.includes(act)))
   let choices=pool.filter(e=>!g.visited.includes(e.id))
   if(!choices.length)choices=pool.filter(e=>e.id!==g.visited.at(-2))
@@ -2559,11 +3176,7 @@ function roadSwap(p,old,id,top=false){
     else zone[j]=id
   }else{p.deck.splice(at,1);zone.splice(j,1)}
 }
-function roadAdd(p,key){
-  const copies=p.trip?.items.includes('BING_BONG')?2:1
-  for(let i=0;i<copies;i++){p.deck.push(key);p.pile.push(key)}
-  return copies
-}
+function roadAdd(p,key){return acquireCard(p,key)}
 function roadHeal(p,amount){
   const delta=Math.min(p.max-p.hp,amount)
   p.hp+=delta
@@ -2668,7 +3281,7 @@ function draftTargets(g,p,prior=[]){
     const id=options[roll(options.length)]
     picks.push(g.rules.upgraded?cards[id].upgrade:id)
   }
-  return picks
+  return improveOffer(g,p,picks,roll)
 }
 // The same schedule and rarity roll for each seat, using only its own
 // inventory to avoid duplicates. Rolling, refreshing or rejoining never
@@ -2682,15 +3295,17 @@ function offerFind(g,p){
   p.lock=false
 }
 function chestReward(g,p){
-  const pool=[...Object.keys(relics),...roadItems.filter(id=>!travelGoods[id].potion)]
-  const id=roadSample(pool,pool.length,roadRoll(g,957)).find(key=>!p.relics.includes(key)&&!p.trip.items.includes(key))
-  if(!id){p.kit.gold+=50;return '遗物已集齐，改得 50 金币'}
-  return roadGrant(g,p,relics[id]?{relic:id}:{item:id}).join(' · ')
+  return grantRelic(g,p,pickRelics(g,p,'chest',1,roadRoll(g,957))[0])
+}
+function checkoutCapacity(p,v=p.visit?.side||p.visit){
+  return v&&shoppingFor(v,'POTION_BELT')?4:potionLimit(p)
 }
 function vialSpace(p){
   const s=p.visit?.side
   const reserved=s?.basket.filter(i=>s.options[i].item!=='FOUL_POTION'&&travelGoods[s.options[i].item]?.potion).length||0
-  return 2-p.trip.potions.length-reserved
+  // Pickups are immediate. Buying a belt can free a reservation, but cannot
+  // grant extra permanent slots before payment or after a cancelled purchase.
+  return Math.min(potionLimit(p),checkoutCapacity(p)-reserved)-p.trip.potions.length
 }
 function automaticOption(g,p){
   const {kind,title,text}=g.stop
@@ -2706,7 +3321,7 @@ function automaticOption(g,p){
   if(kind==='draft')option.targets=draftTargets(g,p)
   return option
 }
-function travelOptions(g,p,side){
+function travelOptions(g,p,side,eventId){
   const pack=g.catalog,cards=pack.cards,trip=p.trip,available=travelActive(p)
   const options=[]
   const add=(path,op)=>{
@@ -2719,6 +3334,7 @@ function travelOptions(g,p,side){
     if(o.allGold){o.gold=-p.kit.gold;o.text+='（当前 '+p.kit.gold+' 金币）'}
     if(o.healRatio){o.heal=Math.ceil(p.max*o.healRatio);o.text+='（最多 '+o.heal+' 点）'}
     const block=reason=>o.disabled??=reason
+    if(special==='oldRelic'&&oldRelicIds.every(id=>trip.items.includes(id)))block('旧日遗物已集齐')
     if(o.hp<0&&p.hp<=-o.hp)block('生命不足')
     if(o.max<0&&p.max<=-o.max)block('生命上限不足')
     if(o.gold<0&&p.kit.gold< -o.gold)block('金币不足')
@@ -2727,8 +3343,8 @@ function travelOptions(g,p,side){
     if(o.relic&&p.relics.includes(o.relic))block('已经拥有')
     if(path==='ancient'&&trip.blessed===g.stop.act)block('本幕已领赐福')
     if(o.challenge&&trip.challenge)block('尚有挑战进行中')
-    if((o.randomBottle||o.item&&travelGoods[o.item].potion&&o.item!=='FOUL_POTION')&&trip.potions.length>=2)block('药水栏已满')
-    if(o.item&&trip.items.includes(o.item))block('已经拥有')
+    if((o.randomBottle||o.item&&travelGoods[o.item].potion&&o.item!=='FOUL_POTION')&&trip.potions.length>=potionLimit(p))block('药水栏已满')
+    if(o.item&&(trip.items.includes(o.item)||hasRelic(p,o.item)))block('已经拥有')
     if(o.payBottle&&!bottlesForTrade(p).includes(o.payBottle))block('缺少所需药水')
     if(special==='enchant'){
       o.targets=available.filter(id=>enchantKey(id,o.enchant))
@@ -2770,20 +3386,12 @@ function travelOptions(g,p,side){
     options.push(o)
   }
   if(side==='event'){
-    const event=travelEvents.get(g.stop.event)
+    const event=travelEvents.get(eventId||g.stop.event)
     for(const op of expandEvent(g,p,event,available,travelGoods,(owner,kind)=>journeyTier(g,owner,kind)))add('event',op)
     return options
   }
   if(side==='shop'){
-    // Only a small shelf here. Keep one lower-priced relic in stock while
-    // there are any left. The full shop uses the same prices and discounts.
-    const roll=roadRoll(g,958)
-    const available=roadItems.filter(id=>!travelGoods[id].potion&&!trip.items.includes(id))
-    const cheap=available.filter(id=>travelGoods[id].price<=165)
-    const [first]=roadSample(cheap.length?cheap:available,1,roll)
-    const gear=first?[first,...roadSample(available.filter(id=>id!==first),1,roll)]:[]
-    const drinks=shopBottles(p,roadRoll(g,959))
-    addShopStock(add,trip,gear,drinks)
+    addShopStock(add,p,shopStock(g,p,true),shopBottles(p,roadRoll(g,959)))
     return options
   }
   if(g.stop.auto&&g.stop.kind!=='upgrade'){
@@ -2797,11 +3405,17 @@ function travelOptions(g,p,side){
   }
   // A random camp is a single opportunity. Only the freely revisitable
   // camp on the manual route has a once-per-act rest allowance.
-  const rest=Math.ceil(p.max*.3),gain=Math.min(p.max-p.hp,rest)
+  const rest=Math.ceil(p.max*.3)+(hasRelic(p,'REGAL_PILLOW')?15:0),gain=Math.min(p.max-p.hp,rest)
   const recovery=gain?'回复 '+gain+' 生命 · '+p.hp+' → '+(p.hp+gain):'回复生命上限的 30%'
-  add('fire',{label:'休息',text:recovery+(g.stop.auto?'':'（每幕一次）'),heal:rest,special:'rest',
-    disabled:!g.stop.auto&&trip.rested===g.stop.act?'本幕已休息':p.hp===p.max?'生命已满':undefined})
+  const mail=hasRelic(p,'TINY_MAILBOX'),dream=trip.items.includes('DREAM_CATCHER')
+  add('fire',{label:'休息',text:recovery+(mail?' · 挑选 2 瓶随机药水':'')+(dream?' · 额外选牌':'')+(g.stop.auto?'':'（每幕一次）'),heal:rest,special:'rest',
+    disabled:!g.stop.auto&&trip.rested===g.stop.act?'本幕已休息':p.hp===p.max&&!mail&&!dream?'生命已满':undefined})
   add('fire',{label:'锻造',text:'永久升级 1 张牌，位置不变',special:'upgrade'})
+  if(hasRelic(p,'GIRYA')){
+    const n=p.relicState?.GIRYA||0
+    add('fire',{label:'锻炼',text:'今后开战时力量 +1 · '+n+' / 3',special:'train',disabled:n>=3?'锻炼已达上限':undefined})
+  }
+  if(hasRelic(p,'SHOVEL'))add('fire',{label:'挖掘',text:'获得 1 件随机遗物',special:'dig'})
   if(g.stop.auto)return options
   const egg=available.find(k=>withoutGem(k)==='BYRDONIS_EGG')
   if(egg)add('fire',{label:'孵化异鸟蛋',text:'获得异鸟宝宝，蛋变为异鸟扑击',replace:[egg,'BYRD_SWOOP'],special:'hatch'})
@@ -2811,28 +3425,63 @@ function travelOptions(g,p,side){
   const discount=g.stop.bonus==='market'
   for(const [kind,price] of [['普通',45],['罕见',75],['稀有',125],['无色',85]]){
     const key=travelDraw(g,p,kind,roll)
-    if(key)add('shop',{label:cards[key].name,text:cards[key].desc,add:[key],kind:kind+'牌',price:stockPrice(trip,price,discount)})
+    if(key)add('shop',{label:cards[key].name,text:cards[key].desc,add:[key],kind:kind+'牌',price:stockPrice(p,price,discount)})
   }
-  const stock=roadRoll(g,89)
-  const merchandise=roadSample(roadItems.filter(k=>!travelGoods[k].potion&&!trip.items.includes(k)),2,stock)
-  const drinks=shopBottles(p,roadRoll(g,90))
-  addShopStock(add,trip,merchandise,drinks,discount)
+  addShopStock(add,p,shopStock(g,p),shopBottles(p,roadRoll(g,90)),discount)
   for(const op of travelEvents.get(g.stop.ancient).options)add('ancient',op)
   return options
 }
-function stockPrice(trip,price,discount){
-  return Math.ceil(price*(discount?4:5)/(trip.items.includes('pass')?10:5))
+function stockPrice(p,price,discount){
+  const member=hasRelic(p,'MEMBERSHIP_CARD'),courier=hasRelic(p,'THE_COURIER')
+  return Math.ceil(price*(discount?4:5)*(courier?4:5)/(member?50:25))
 }
-function addShopStock(add,trip,merchandise,drinks,discount=false){
-  const shop=o=>add('shop',{...o,price:stockPrice(trip,o.price,discount)})
-  for(const id of [...merchandise,...drinks]){
-    const item=travelGoods[id]
-    shop({label:item.name,kind:item.potion?'药水':'遗物',item:id,price:item.price,text:item.text,disabled:item.potion&&trip.potions.length>=2?'药水栏已满':undefined})
-  }
+function shopStock(g,p,quick=false,exclude=[],cycle=0){
+  const stock=roadRoll(g,(quick?958:89)+cycle*71)
+  const available=eligibleRelics(g,p,'shop',exclude)
+  // Quicker PvP visits always keep one affordable regular relic while
+  // possible. Merchant-only stock never spills into either normal slot.
+  const low=available.filter(id=>relics[id].rarity==='普通')
+  const [first]=roadSample(low.length?low:available,1,stock)
+  const rest=pickRelics(g,p,'shop',1,stock,[first,...exclude])
+  const exclusive=pickRelics(g,p,'exclusive',1,stock,exclude)
+  return [first,...rest,...exclusive].filter(Boolean)
+}
+function shopItem(p,id){
+  const item=travelGoods[id]
+  const kind=item.potion?'药水':'遗物'
+  const disabled=item.potion?p.trip.potions.length>=potionLimit(p)?'药水栏已满':undefined:relicRequirement(p,id)||undefined
+  return {label:item.name,kind,item:id,price:item.price,text:item.text,exclusive:item.shopOnly,disabled}
+}
+function addShopStock(add,p,merchandise,drinks,discount=false){
+  const trip=p.trip
+  const shop=o=>add('shop',{...o,price:stockPrice(p,o.price,discount)})
+  for(const id of [...merchandise,...drinks])shop(shopItem(p,id))
   shop({label:'移除一张牌',text:'从牌组和牌堆移除。下次原价 +25 金币',price:75+25*trip.purged,special:'remove',kind:'服务'})
   if(trip.foul>0)shop({label:'向商人投掷污浊药水',text:'消耗 1 瓶污浊药水，获得 100 金币，可在本次购物使用。',price:0,kind:'交换',gold:100,special:'cash',payBottle:'FOUL_POTION'})
 }
-
+// A replenished slot is tied to its parent purchase. Deselecting the parent
+// removes the dependent items from checkout, and reselecting never rerolls.
+function replenishShop(g,p,v,index){
+  if(v.path!=='shop'||!hasRelic(p,'THE_COURIER')&&!shoppingFor(v,'THE_COURIER')||v.options.some(o=>o.requires===index))return
+  const prior=v.options[index],roll=roadRoll(g,1975+index*23)
+  if(prior.special)return
+  let next
+  if(prior.item){
+    const used=v.options.map(o=>o.item)
+    const id=travelGoods[prior.item].potion?rollPotion(p,roll,[...used,...p.trip.potions]):
+      pickRelics(g,p,prior.exclusive?'exclusive':'shop',1,roll,used)[0]
+    if(!id)return
+    next=shopItem(p,id)
+    if(next.disabled==='药水栏已满'&&shoppingFor(v,'POTION_BELT'))delete next.disabled
+    next.price=stockPrice(p,next.price,g.stop.bonus==='market')
+  }else if(prior.add){
+    const id=travelDraw(g,p,prior.kind.slice(0,-1),roll)
+    if(!id)return
+    const c=g.catalog.cards[id]
+    next={label:c.name,text:c.desc,add:[id],kind:prior.kind,price:prior.price}
+  }
+  if(next)v.options.push({...next,path:'shop',requires:index})
+}
 function openRandomCamp(g,p,previous){
   const options=travelOptions(g,p)
   const available=options.filter(o=>!o.disabled)
@@ -2848,6 +3497,25 @@ function openRandomCamp(g,p,previous){
 // Older single-player saves stored an upgrade-only event. Preserve already
 // confirmed choices, and carry any pending card across by its actual key.
 function restoreRandomCamp(g){
+  for(const p of [...g.players,...(g.undo||[]).flat()]){
+    if(!p)continue
+    migrateInventory(p,g.round)
+    if(g.phase==='boon'&&p.choices?.some(id=>!relics[id]))
+      p.choices=pickRelics(g,p,'reward',3,roadRoll(g,1833+g.round,p.id+1))
+    const v=p.visit
+    if(!v||!g.stop)continue
+    for(const menu of [v,v.side]){
+      if(!menu?.options)continue
+      const legacy=menu.options.some(o=>o.item&&!travelGoods[o.item]||o.trade&&!travelGoods[o.trade]||
+        o.receive&&!relics[o.receive]||o.relic&&!relics[o.relic]||o.challenge?.reward.relic&&!relics[o.challenge.reward.relic])
+      if(!legacy)continue
+      // Old prices and exchanges were provisional. Rebuild the affected
+      // menu only, keeping the concurrent draft and the owner's inventory.
+      menu.options=travelOptions(g,p,menu===v?undefined:menu.path,menu.event)
+      menu.basket=[];menu.targets=[]
+      if(!v.auto||menu===v.side)p.lock=false
+    }
+  }
   if(g.phase!=='journey'||!g.stop?.auto||g.stop.kind!=='upgrade')return
   Object.assign(g.stop,automaticChoices.upgrade)
   for(const p of g.players){
@@ -2862,6 +3530,13 @@ function openJourney(g){
   const number=(g.journeyCount||0)+g.round/g.rules.journey
   g.stop={number,act:Math.min(3,Math.ceil(number/2))}
   g.epoch++;g.phase='journey';g.active=null
+  for(const p of g.players){
+    const t=p.trip
+    if(!p.hp||!t?.items.includes('MAW_BANK')||t.bankSpent||t.bankAt===number)continue
+    t.bankAt=number
+    const gain=collectGold(p,12)
+    ;(g.last.bankGold??={})[p.id]=gain
+  }
   const practice=number===1&&travelEvents.get(g.practice)
   if(g.rules.autoRoad&&!practice){
     Object.assign(g.stop,autoStop(g,number))
@@ -2869,12 +3544,19 @@ function openJourney(g){
     if(path==='event')g.stop.event=quickRoom(g)
     for(const p of g.players){
       if(!p.hp)continue
-      if(g.stop.kind==='upgrade'){openRandomCamp(g,p);offerFind(g,p);continue}
+      const arrival=arriveWithRelics(p,g.stop.kind==='upgrade'?'fire':path)
+      if(g.stop.kind==='upgrade'){openRandomCamp(g,p);p.visit.arrival=arrival;offerFind(g,p);continue}
       const options=travelOptions(g,p),o=options[0]
       p.visit={auto:true,path:'event',options,basket:o.disabled?[]:[0],targets:[],treasure:0}
+      if(arrival)p.visit.arrival=arrival
       if(path){
-        const side={path,options:travelOptions(g,p,path),basket:[],targets:[],treasure:0}
-        if(path==='event')side.event=g.stop.event
+        let event=g.stop.event
+        if(path==='event'&&normalChallenge(p,travelEvents.get(event))){
+          const peaceful=quickRooms.filter(id=>!normalChallenge(p,travelEvents.get(id)))
+          event=peaceful[roadRoll(g,1526)(peaceful.length)]
+        }
+        const side={path,options:travelOptions(g,p,path,event),basket:[],targets:[],treasure:0}
+        if(path==='event')side.event=event
         else side.quickShop=true
         p.visit.side=side
       }
@@ -2896,7 +3578,7 @@ function openJourney(g){
     if(practice)practiceSupplies(g,p,practice)
     const available=travelActive(p)
     const key=g.stop.act===3&&available.some(k=>withoutGem(k)==='LANTERN_KEY')
-    const personal=practice||eligibleEncounter(g,p,event,available)?event:roadEvent(g,false,p)
+    const personal=practice||!normalChallenge(p,event)&&eligibleEncounter(g,p,event,available)?event:roadEvent(g,false,p)
     p.visit={event:key?'WAR_HISTORIAN_REPY':personal.id,path:'event',basket:[],targets:[],
       treasure:g.stop.act>1&&available.some(k=>withoutGem(k)==='SPOILS_MAP')?600:0}
     p.visit.options=travelOptions(g,p)
@@ -2913,8 +3595,8 @@ function practiceSupplies(g,p,event){
     if(!bottlesForTrade(p).length)t.potions.push('block')
     if(bottlesForTrade(p).length<count)t.potions.push('fruit')
   }
-  if(id==='RANWID_THE_ELDER'&&!p.relics.length&&!t.items.length)p.relics.push('shroud')
-  if(id==='RELIC_TRADER')for(const key of Object.keys(relics)){
+  if(id==='RANWID_THE_ELDER'&&!p.relics.length&&!t.items.length)p.relics.push('ANCHOR')
+  if(id==='RELIC_TRADER')for(const key of eligibleRelics(g,p)){
     if(p.relics.length+t.items.length>=5)break
     if(!p.relics.includes(key))p.relics.push(key)
   }
@@ -2928,17 +3610,35 @@ function practiceSupplies(g,p,event){
       roadSwap(p,k,g.catalog.cards[k].upgrade)
   }
 }
-function journeyPrice(v){return v.basket.reduce((n,i)=>n+(v.options[i].price||0),0)}
+// Apply newly bought discounts only to the items picked afterwards.
+// Keeping the original price makes undo, AI and the server use the same bill.
+function shoppingFor(v,id){
+  return v.path==='shop'&&v.basket.some(i=>v.options[i]?.item===id)
+}
+function shelfPrice(v,index){
+  const o=v.options[index]
+  if(!o?.price||v.path!=='shop')return o?.price||0
+  const at=v.basket.indexOf(index),before=at<0?v.basket:v.basket.slice(0,at)
+  let rate=100
+  for(const i of before){
+    if(v.options[i].item==='MEMBERSHIP_CARD')rate/=2
+    if(v.options[i].item==='THE_COURIER')rate=rate*4/5
+  }
+  return Math.ceil(o.price*rate/100)
+}
+function journeyPrice(v){return v.basket.reduce((n,i)=>n+shelfPrice(v,i),0)}
 function journeyFunds(p,v=p.visit){
-  return p.kit.gold+(v.path==='shop'?v.treasure+(v.basket.some(i=>v.options[i].special==='cash')?100:0):0)
+  return p.kit.gold+(v.path==='shop'?incomeAmount(p,v.treasure)+(v.basket.some(i=>v.options[i].special==='cash')?incomeAmount(p,100):0):0)
 }
 function journeyTarget(v){return v.basket.map(i=>v.options[i]).find(o=>o.targets)}
 function validateBasket(p,v){
   const list=v.basket.map(i=>v.options[i])
   if(list.some(o=>!o||o.path!==v.path||o.disabled))return '该选项无法使用'
   if(journeyPrice(v)>journeyFunds(p,v))return '金币不足'
-  if(v.quickShop&&list.filter(o=>o.item&&!travelGoods[o.item].potion).length>1)return '每站限购一件遗物'
-  if(p.trip.potions.length+list.filter(o=>o.item!=='FOUL_POTION'&&travelGoods[o.item]?.potion).length>2)return '最多携带两瓶药水'
+  if(list.some(o=>o.requires!=null)&&!hasRelic(p,'THE_COURIER')&&!shoppingFor(v,'THE_COURIER'))return '需要送货员'
+  if(list.some(o=>o.requires!=null&&!v.basket.includes(o.requires)))return '请先选择原商品'
+  const capacity=checkoutCapacity(p,v)
+  if(p.trip.potions.length+list.filter(o=>o.item!=='FOUL_POTION'&&travelGoods[o.item]?.potion).length>capacity)return capacity===2?'最多携带两瓶药水':'最多携带四瓶药水'
   return ''
 }
 function journeyReason(p,v=p.visit){
@@ -2958,34 +3658,38 @@ function journeyReason(p,v=p.visit){
   return ''
 }
 function relinquish(g,p,id,details){
-  const list=travelGoods[id]?p.trip.items:p.relics
+  const list=p.relics.includes(id)?p.relics:p.trip.items
   const index=list.indexOf(id)
   journeyCheck(index>=0,'缺少交换的遗物')
+  const buckle=emptyBelt(p)
   list.splice(index,1)
+  if(id==='BELT_BUCKLE'&&buckle)p.dex-=2
+  if(relics[id]){
+    const state=p.relicState??={}
+    state.retired=[...(state.retired||[]),id]
+  }
   const item=travelGoods[id]||relics[id]
   // Trigger-on-acquisition rewards (healing, max HP, etc.) have already
   // resolved. Continuous effects stop when the relic leaves the inventory.
-  if(id==='flower')delete p.trip.flower
   if(id==='FAKE_HAPPY_FLOWER')delete p.trip.imitationFlower
-  if(id==='vajra'){
-    p.power--
-    if(g.series)p.trip.power=(p.trip.power||0)-1
-  }
+  if(id==='GHOST_SEED')delete p.kit.counters.ghostSeed
   details.push('交出「'+item.name+'」')
 }
 function tradeVial(p,id,details){
+  const wasEmpty=emptyBelt(p)
   if(id==='FOUL_POTION'){journeyCheck(p.trip.foul>0,'没有污浊药水');p.trip.foul--}
   else{
     const at=p.trip.potions.indexOf(id)
     journeyCheck(at>=0,'没有这瓶药水')
     p.trip.potions.splice(at,1)
   }
+  adjustBelt(p,wasEmpty)
   details.push('交出「'+travelGoods[id].name+'」')
 }
 function roadGrant(g,p,o,targets=[],salt=0){
   const {cards}=g.catalog,t=p.trip,s=o.special,details=[]
   const roll=roadRoll(g,31+salt+g.round,p.id+1)
-  const give=id=>{const n=roadAdd(p,id);details.push('获得「'+cards[id].name+'」'+(n===2?' ×2（宾邦）':''))}
+  const give=id=>{const n=roadAdd(p,id);details.push('获得「'+cards[permanentCard(p,id)].name+'」'+(n===2?' ×2（宾邦）':''))}
   const replace=(old,id,top=true)=>{
     roadSwap(p,old,id,top)
     details.push(cards[old].name+' → '+cards[id].name)
@@ -3020,7 +3724,7 @@ function roadGrant(g,p,o,targets=[],salt=0){
   }
   if(o.hp){p.hp+=o.hp;details.push('生命 '+sign(o.hp))}
   if(o.heal||o.healRatio)details.push('回复 '+roadHeal(p,o.heal||Math.ceil(p.max*o.healRatio)))
-  if(o.gold){p.kit.gold+=o.gold;details.push('金币 '+sign(o.gold))}
+  if(o.gold)details.push('金币 '+sign(collectGold(p,o.gold)))
   for(const [field,label] of [['dex','敏捷'],['power','力量'],['energy','下轮能量'],['draw','下轮抽牌'],['guard','下轮格挡']]){
     const n=o[field]
     if(!n)continue
@@ -3035,14 +3739,15 @@ function roadGrant(g,p,o,targets=[],salt=0){
   if(o.items)for(const id of o.items)if(!t.items.includes(id))details.push(...roadGrant(g,p,{item:id}))
   if(o.item){
     const item=travelGoods[o.item]
-    if(o.item==='FOUL_POTION'){t.foul=(t.foul||0)+o.count;details.push('污浊药水 ×'+o.count)}
+    const wasEmpty=emptyBelt(p)
+    if(relics[o.item])details.push(grantRelic(g,p,o.item))
+    else if(o.item==='FOUL_POTION'){t.foul=(t.foul||0)+o.count;details.push('污浊药水 ×'+o.count)}
     else if(item.potion){
-      if(t.potions.length>=2)details.push('药水栏已满，未领取「'+item.name+'」')
+      if(t.potions.length>=potionLimit(p))details.push('药水栏已满，未领取「'+item.name+'」')
       else{t.potions.push(o.item);if(o.path!=='shop')details.push('收下「'+item.name+'」')}
     }
     else{
       t.items.push(o.item)
-      if(o.item==='flower')t.flower=g.round
       if(o.item==='WUPPY')p.kit.wuppy=o.pet
       if(o.item==='TORMENTOUS_COLLAR')t.collar=g.round+1
       if(o.item==='FAKE_HAPPY_FLOWER')t.imitationFlower=g.round
@@ -3050,6 +3755,7 @@ function roadGrant(g,p,o,targets=[],salt=0){
       if(!o.path||o.item==='WUPPY')details.push('获得「'+item.name+'」'+(o.pet?' '+o.pet+' 生命':''))
       details.push(...roadGrant(g,p,item))
     }
+    if(item.potion)adjustBelt(p,wasEmpty)
   }
   if(s==='doll'){
     const id=o.dolls?o.targets[targets[0]]:roadSample(dollIds.filter(k=>!t.items.includes(k)),1,roll)[0]
@@ -3063,20 +3769,30 @@ function roadGrant(g,p,o,targets=[],salt=0){
   for(const key of o.remove||[]){roadSwap(p,key);details.push('移除「'+cards[key].name+'」')}
   if(o.replace)replace(...o.replace)
   for(const id of o.add||[])give(id)
-  if(s==='rest'&&!g.stop.auto)t.rested=g.stop.act
+  if(s==='rest'){
+    if(!g.stop.auto)t.rested=g.stop.act
+    if(hasRelic(p,'TINY_MAILBOX'))offerBottles(g,p,2,'TINY_MAILBOX')
+    if(t.items.includes('DREAM_CATCHER'))queueCards(g,p,'DREAM_CATCHER')
+  }
+  if(s==='train')details.push('壶铃 · 力量 +'+advanceRelic(p,'GIRYA'))
+  if(s==='dig')details.push(grantRelic(g,p,pickRelics(g,p,'reward',1,roll)[0]))
   if(s==='trash')give(oldCards[roll(oldCards.length)])
+  if(s==='oldRelic'){
+    const [item]=roadSample(oldRelicIds.filter(id=>!t.items.includes(id)),1,roll)
+    if(item)details.push(...roadGrant(g,p,{item}))
+  }
   if(s==='curses')for(const id of roadSample(g.catalog.curses.filter(id=>!cards[id].eternal),2,roll))give(id)
   if(s==='rare'||s==='colorless')give(travelDraw(g,p,s==='rare'?'稀有':'无色',roll))
-  const count=s==='offerrelic'?2:['offerpotion','offergold','trade','relic'].includes(s)||o.relic?1:0
+  if(s==='polish'){
+    const pool=travelActive(p).filter(k=>cards[k].upgrade&&cards[k].upgrade!==k)
+    for(const k of roadSample(pool,2,roll))replace(k,roadUpgrade(g.catalog,k),false)
+  }
+  if(o.bottles)offerBottles(g,p,o.bottles,o.origin)
+  const count=o.loot?o.loot:s==='offerrelic'?2:['offerpotion','offergold','trade','relic'].includes(s)||o.relic?1:0
   for(let i=0;i<count;i++){
-    const pool=Object.keys(relics).filter(id=>!p.relics.includes(id)&&id!==o.trade)
-    const id=o.receive||(o.relic&&!p.relics.includes(o.relic)?o.relic:pool[roll(pool.length)])
-    if(travelGoods[id])details.push(...roadGrant(g,p,{item:id}))
-    else if(id){
-      p.relics.push(id)
-      if(id==='heart'){p.max+=16;roadHeal(p,16)}
-      details.push('遗物「'+relics[id].name+'」')
-    }else{p.kit.gold+=50;details.push('遗物已集齐，改得 50 金币')}
+    const id=o.receive||(o.relic&&!hasRelic(p,o.relic)?o.relic:o.tier?
+      roadSample(eligibleRelics(g,p).filter(key=>relics[key].rarity===o.tier),1,roll)[0]:pickRelics(g,p,'reward',1,roll,[o.trade])[0])
+    details.push(grantRelic(g,p,id))
   }
   for(const idx of targets){
     const old=o.targets[idx]
@@ -3096,6 +3812,7 @@ function roadGrant(g,p,o,targets=[],salt=0){
 function roadFinish(g,p){
   const v=p.visit
   if(v.auto&&v.path!=='fire'){
+    if(g.stop.kind==='draft')consumeRewardBonus(p)
     const o=v.options[0]
     const chosen=v.basket.length&&(!o.targets||v.targets.length)
     const result=[],extra=v.side?.basket.length
@@ -3122,11 +3839,14 @@ function finishRoute(g,p,v){
   if(path==='fire'&&t.items.includes('FAKE_VENERABLE_TEA_SET')){p.next++;summary.push('古茶具套装？？？ · 下轮能量 +1')}
   if(path==='shop'||v.basket.some(i=>v.options[i].special==='fake')){
     if(path==='shop'&&v.treasure){
-      roadSwap(p,travelActive(p).find(k=>withoutGem(k)==='SPOILS_MAP'));p.kit.gold+=v.treasure
+      roadSwap(p,travelActive(p).find(k=>withoutGem(k)==='SPOILS_MAP'));collectGold(p,v.treasure)
       summary.push('交付藏宝图 +600 金币')
     }
     const total=journeyPrice(v)
     p.kit.gold-=total;summary.push('花费 '+total+' 金币')
+    if(total>0&&path==='shop'&&t.items.includes('MAW_BANK')&&!t.bankSpent){
+      t.bankSpent=true;summary.push('巨口储蓄罐失效')
+    }
   }
   if(path==='event'&&p.deck.includes('DOWSING')){
     const count=p.deck.filter(k=>k==='DOWSING').length
@@ -3148,10 +3868,14 @@ function finishRoute(g,p,v){
     }
     if(t.dowsing.length)t.rooms=t.dowsing[0]
   }
-  for(const i of v.basket){
+  // A simultaneous purchase can include removal and a Whetstone / War
+  // Paint. Resolve explicit deck targets before any random upgrades change
+  // the selected keys. Keep the original purchase order for prices.
+  const ordered=v.basket.slice().sort((a,b)=>Number(!!v.options[b].targets)-Number(!!v.options[a].targets))
+  for(const i of ordered){
     const o=v.options[i]
     const granted=roadGrant(g,p,o,o.targets?v.targets:[],i)
-    if(path!=='shop'||o.item)summary.push(o.label)
+    if(path!=='shop'||o.item&&!relics[o.item])summary.push(o.label)
     summary.push(...granted)
   }
   if(v.tiles){
@@ -3167,8 +3891,13 @@ function finishVisit(g,note){
   const summary=[],recoveries=[],bonusGold={},drops={}
   for(const p of g.players){
     if(!p.visit)continue
-    const hp=p.hp,gold=p.kit.gold
+    // Only the final manual destination counts. Browsing tabs never heals
+    // repeatedly. With a meal ticket, visiting the shop does not require buying.
+    const arrival=p.visit.auto?p.visit.arrival||0:p.visit.basket.length||p.visit.entered?arriveWithRelics(p,p.visit.path):0
+    const hp=p.hp-arrival,gold=p.kit.gold
     let line=p.name+' · '+roadFinish(g,p)
+    if(g.last.bankGold?.[p.id])line+=' · 巨口储蓄罐 +'+g.last.bankGold[p.id]+' 金币'
+    if(arrival)line+=' · 到站回复 '+arrival
     const v=p.visit
     if(v.bottle){
       const t=p.trip
@@ -3220,8 +3949,8 @@ function settleJourney(g,frame,endRound,note){
     }
     if(endRound){
       const income=25
-      p.kit.gold+=income
-      ;(frame.roundGold??={})[p.id]=income
+      const received=collectGold(p,income)
+      ;(frame.roundGold??={})[p.id]=received
       if(t.items.includes('CHOSEN_CHEESE'))p.max++
     }
   }
@@ -3239,7 +3968,9 @@ function journeyAction(g,p,a){
     if(a.type==='take-vial'){
       journeyCheck(vialSpace(p)>0,'药水栏已满，请先丢弃一瓶或取消购买')
       v.previousTrip??=p.trip
+      const wasEmpty=emptyBelt(p)
       p.trip={...p.trip,potions:[...p.trip.potions,v.bottle]}
+      adjustBelt(p,wasEmpty)
       v.picked=true
     }else v.left=true
     if(g.stop.kind==='potion')p.lock=true
@@ -3253,12 +3984,13 @@ function journeyAction(g,p,a){
     const source=v.side||v
     const options=source.options.map(o=>{
       if(o.payBottle&&!left.includes(o.payBottle)||o.special==='lift'&&!left.length)return {...o,disabled:'缺少所需药水'}
-      if(o.disabled==='药水栏已满'&&trip.potions.length<2)return {...o,disabled:undefined}
+      if(o.disabled==='药水栏已满'&&trip.potions.length<potionLimit(p))return {...o,disabled:undefined}
       return o
     })
     journeyCheck(!source.basket.some(i=>options[i].disabled),'请先取消需要这瓶药水的选项')
     v.previousTrip??=p.trip
-    p.trip=trip
+    const wasEmpty=emptyBelt(p)
+    p.trip=trip;adjustBelt(p,wasEmpty)
     source.options=options
     return
   }
@@ -3281,19 +4013,35 @@ function journeyAction(g,p,a){
   if(v.committed)journeyCheck(['target','end','reveal','reroll'].includes(a.type),'已揭晓随机结果，请完成本次事件')
   if(a.type==='path'){
     journeyCheck(typeof a.path==='string'&&Object.hasOwn(roadNames,a.path),'未知路线')
-    if(v.path!==a.path){v.path=a.path;v.basket=[];v.targets=[];delete v.passed}
+    v.entered=true
+    if(v.path!==a.path){
+      v.path=a.path;v.basket=[];v.targets=[];delete v.passed
+      if(p.trip.potions.length>=potionLimit(p))for(const o of v.options){
+        if(o.path==='shop'&&o.item!=='FOUL_POTION'&&travelGoods[o.item]?.potion)o.disabled='药水栏已满'
+      }
+    }
   }else if(a.type==='pick'){
     const o=v.options[idx]
     journeyCheck(Number.isInteger(idx)&&o&&o.path===v.path,'请选择当前地点的选项')
     journeyCheck(!o.disabled,o.disabled)
     const selected=v.basket.includes(idx)
-    if(v.auto&&selected)return
-    const multi=v.path==='shop'||o.special==='fake'&&main?.special==='fake'
-    const basket=selected?v.basket.filter(i=>i!==idx):multi?[...v.basket,idx]:[idx]
-    const next={...v,basket,targets:v.path!=='shop'||o.targets?[]:v.targets}
+    const tent=v.path==='fire'&&hasRelic(p,'MINIATURE_TENT')
+    if(v.auto&&selected&&!tent)return
+    const multi=tent||v.path==='shop'||o.special==='fake'&&main?.special==='fake'
+    const removed=new Set([idx])
+    if(selected)for(const [i,other] of v.options.entries()){
+      if(removed.has(other.requires)||o.item==='THE_COURIER'&&other.requires!=null)removed.add(i)
+    }
+    const basket=selected?v.basket.filter(i=>!removed.has(i)):multi?[...v.basket,idx]:[idx]
+    const next={...v,basket,targets:!multi||o.targets?[]:v.targets}
     const msg=validateBasket(p,next)
     journeyCheck(!msg,msg)
     Object.assign(v,next);delete v.passed
+    if(!selected)replenishShop(g,p,v,idx)
+    if(v.path==='shop'&&o.item==='POTION_BELT'){
+      for(const entry of v.options)if(travelGoods[entry.item]?.potion)
+        entry.disabled=selected&&p.trip.potions.length>=potionLimit(p)?'药水栏已满':undefined
+    }
   }else if(a.type==='pass-tier'){
     journeyCheck(main?.grouped&&Number.isInteger(idx)&&idx>=0&&idx<3,'请选择奖励档位')
     v.targets=v.targets.filter(i=>Math.floor(i/3)!==idx)
@@ -3348,6 +4096,7 @@ function journeyAction(g,p,a){
 
 ;
 // core/series
+
 // One score per opposing knockout. Simultaneous casualties are all counted
 // before deciding the match, independently of iteration and network order.
 function beginSeries(g){
@@ -3373,7 +4122,7 @@ function scoringFrame(g,frame){
   }
   function record(target,e){
     for(const hit of e.hits){
-      credit(g.players[hit.id],target,hit.value-hit.blocked-(hit.pet||0)-(hit.wuppy||0)-(hit.buffered||0),true)
+      credit(g.players[hit.id],target,hit.value-hit.blocked-(hit.pet||0)-(hit.wuppy||0)-(hit.buffered||0)-(hit.rod||0),true)
     }
     const otherBuffer=(e.buffered||0)-(e.bufferedDirect||0)-e.hits.reduce((n,h)=>n+(h.buffered||0),0)
     if(e.poison){
@@ -3388,12 +4137,12 @@ function scoringFrame(g,frame){
       // Coated attacks add poison only for hits that penetrated defenses.
       for(const h of e.hits)if(h.coated)sources[h.id]+=h.coated
       const total=sources.reduce((a,b)=>a+b,0)
-      const damage=Math.max(0,e.poison-otherBuffer)
+      const damage=e.poisonLoss??Math.max(0,e.poison-otherBuffer)
       if(total)for(const p of g.players)credit(p,target,damage*sources[p.id]/total,true)
       ledger[target.id]=sources
     }
     for(const m of target.incoming){
-      if(m.direct&&!e.bufferedDirect)credit(g.players[m.from],target,target.kit?.intangible?1:m.direct)
+      if(m.direct&&!e.bufferedDirect)credit(g.players[m.from],target,(target.kit?.intangible?1:m.direct)*(1-(e.rodDirect||0)/(e.direct||1)))
       if(e.executed&&(m.doom||m.immediateDoom||m.execute&&target.hp<=m.execute)){
         credit(g.players[m.from],target,m.doom||target.hp)
       }
@@ -3427,9 +4176,7 @@ function scoringFrame(g,frame){
       }
       // Fatigue resolves after attacks. It can score a point, but has no killer.
       if(!killer||event?.fatigue)continue
-      const wallet=killer.kit||killer
-      const gold=25
-      wallet.gold=(wallet.gold||0)+gold
+      const gold=collectGold(killer,25+(hasRelic(killer,'AMETHYST_AUBERGINE')?15:0))
       // Resolve all deaths first. A mutual knockout must never revive a player.
       const heal=killer.hp>0?Math.min(Math.ceil(killer.max/10),Math.max(0,killer.max-killer.hp)):0
       killer.hp+=heal
@@ -3498,6 +4245,7 @@ function carryFighter(fresh,old,rounds){
   // powers. Redraw it in full, including any upgrades and enchantments.
   Object.assign(fresh,{max:old.max,hp:old.max,rev:old.rev,relics:old.relics,deck:old.deck,stats:old.stats,offers:[]})
   fresh.boutStartPlays=old.stats.played
+  if(old.relicState)fresh.relicState={...old.relicState}
   if(old.guiltyAges?.length)fresh.guiltyAges=old.guiltyAges.slice()
   if(old.kit){
     fresh.kit.gold=old.kit.gold
@@ -3515,6 +4263,7 @@ function carryFighter(fresh,old,rounds){
 
 ;
 // core/combat
+
 
 
 
@@ -3557,7 +4306,7 @@ const sumKey=(list,key)=>list.reduce((n,x)=>n+(x[key]||0),0)
 const pendingDoom=(p,t)=>(t.kit?.doom||0)+sumKey(p.moves.filter(m=>m.to===t.id),'doom')
 const attackHits=(moves,to)=>moves.reduce((n,m)=>n+(m.to===to&&m.dmg&&!m.pure?(m.times||1):0),0)
 function possessions(p){return [...p.pile,...p.bin,...p.hand,...p.spent]}
-function markCount(k,c,key){return (k.round[key+c.id]||0)+(k.counters[key+c.id]||0)}
+function markCount(k,c,key){return Number(!!k.counters.ghostSeed&&key==='ghost'&&['打击','防御'].includes(c.code))+(k.round[key+c.id]||0)+(k.counters[key+c.id]||0)}
 // A pending effect survives the end of a turn, but never a new bout. Keep
 // round-only effects in the short-lived store, even when they share a trigger.
 function triggerStore(s,c){return c.timing==='pending'?s.o:s.r}
@@ -3670,7 +4419,7 @@ function singleEffect(g,p,c,t,repeatX,auto=false,copy=false){
   const cost=cardExpense(p,c),starCost=c.xStars?k.stars:c.starCost||0
   const exposed=orderBonus(p,t.id),pierced=stick(k,t.id)
   const weak=hasStatus(t,'weak',p),vul=Math.min(24,landingVulnerability(g,t)+sumKey(p.moves.filter(m=>m.to===t.id),'vulnerable'))
-  const x=repeatX??(c.xStars?starCost:cost)
+  const x=repeatX??((c.xStars?starCost:cost)+(c.xCost&&hasRelic(p,'CHEMICAL_X')?2:0))
   const other=p.hand.length-(p.hand.includes(c.id)?1:0)
   let unit=(c.hit||0)+kitHit(p,c),times=c.times||1,guard=c.guard||0,blocks=c.blocks||1
   let count=c.draw||0,heal=c.heal||0,energy=c.energy||0,venom=c.venom||0,doom=c.doom||0
@@ -3722,7 +4471,7 @@ function singleEffect(g,p,c,t,repeatX,auto=false,copy=false){
   if((c.xCost||c.xStars)&&attack(c))times=x
   switch(c.code){
     case '全身撞击':unit=p.guard;break
-    case '跃跃欲试':if(!c.beta)guard+=p.power*c.modifier;break
+    case '跃跃欲试':if(!c.beta)guard+=(p.power+skullPower(p))*c.modifier;break
     case '邪眼':if(r.exhausted)blocks++;break
     case '恶魔之焰':times=other;break
     case '扯碎':times=1+(o.hurt||0);break
@@ -3765,11 +4514,17 @@ function singleEffect(g,p,c,t,repeatX,auto=false,copy=false){
   let perPower=1,powerBase,guardScale
   if(scaled){
     if(c.code.includes('打击')&&hasGear(p,'FAKE_STRIKE_DUMMY'))unit++
-    unit+=p.power+k.vigor
+    unit+=p.power+skullPower(p)+k.vigor
+    if(c.code.includes('打击')&&hasRelic(p,'STRIKE_DUMMY'))unit+=3
+    if(c.up&&hasRelic(p,'MINIATURE_CANNON'))unit+=3
+    if(c.enchant==='锋利')unit+=3
+    if(c.enchant==='动量')unit+=c.charged||0
+    if((c.enchant||c.shiv&&o.ink)&&hasRelic(p,'MYSTIC_LIGHTER'))unit+=9
     if(c.osty)unit+=w.钙化||0
     if(c.shiv&&!r.shivs)unit+=w.幻影之刃||0
     if((!cost||auto)&&!c.xCost)unit+=w.一心化万||0
-    if(!p.struck&&p.relics.includes('whet'))unit+=4
+    if(hasRelic(p,'PEN_NIB')&&p.relicState?.PEN_NIB===9)perPower*=2
+    if(c.code.includes('仆从')&&hasRelic(p,'VITRUVIAN_MINION'))perPower*=2
     powerBase=unit
     if(c.code==='哇 战锤'&&pierced)perPower*=2
     if(c.shoot){
@@ -3784,34 +4539,37 @@ function singleEffect(g,p,c,t,repeatX,auto=false,copy=false){
     if(r.doubleAttack)perPower*=2
     if(o.triple&&attack(c))perPower*=3
     if(k.beetle&&attack(c))perPower*=.7
-    if(weakAtLaunch(g,p))perPower*=k.amplify?.5:.75
+    if(weakAtLaunch(g,p))perPower*=k.amplify?.5:hasRelic(t,'PAPER_KRANE')?.6:.75
     unit=capInt(unit*perPower)
   }
+  const vambrace=hasRelic(p,'VAMBRACE')&&!o.vambrace
+  const blockMult=(vambrace?2:1)*(c.code.includes('仆从')&&hasRelic(p,'VITRUVIAN_MINION')?2:1)
   if(guard>0){
     if(!['巩固','拟态'].includes(c.code)){
       guard+=p.dex+(c.code==='防御'?w.勒紧||0:0)
-      if(!k.noBlock&&g.players.length>2)guardScale=[guard,(p.frail?.75:1)*(w.坚定不移&&!r.firstGuard?2:1),blocks*(r.doubleGuard?2:1)]
+      if(!k.noBlock&&g.players.length>2)guardScale=[guard,(p.frail?.75:1)*(w.坚定不移&&!r.firstGuard?2:1),blocks*blockMult*(r.doubleGuard?2:1)]
     }
     if(p.frail)guard*=.75
     if(w.坚定不移&&!r.firstGuard)guard*=2
     guard=capInt(guard)*blocks+(c.code==='巩固'?0:k.stretch)
+    guard*=blockMult
     if(r.doubleGuard)guard*=2
     if(k.noBlock)guard=0
   }
   const wind=Number(attack(c)&&!k.noBlock&&hasGear(p,'DAUGHTER_OF_THE_WIND'))
-  if(p.played.length===2&&p.relics.includes('wing'))energy++
-  if(p.played.length===3&&p.relics.includes('lens'))heal+=3
+  const clever=c.enchant==='伶俐'&&!k.noBlock?capInt((3+p.dex)*(p.frail?.75:1))*(r.doubleGuard?2:1)*(vambrace&&!guard?2:1):0
+  if(cost>=3&&hasRelic(p,'IVORY_TILE'))energy++
   // Covering Fire triggers on the attempt, without granting this arrow's
   // damage, draw or on-hit effects when the quiver is empty.
   if(c.shoot&&!k.arrows){unit=0;count=0}
   if(r.noDraw)count=0
   times=capInt(times,64)
-  return {unit,hit:unit*times,times,guard:guard+wind,wind,blocks,count,heal,energy,cost,starCost,exposed,vul,venom,doom,x,
-    powerBase,perPower,guardScale,strength:scaled?p.power:0,vigor:scaled?k.vigor:0,weakened:scaled&&weakAtLaunch(g,p)}
+  return {unit,hit:unit*times,times,guard:guard+wind+clever,clever,wind,blocks,count,heal,energy,cost,starCost,exposed,vul,venom,doom,x,
+    powerBase,perPower,guardScale,strength:scaled?p.power+skullPower(p):0,vigor:scaled?k.vigor:0,weakened:scaled&&weakAtLaunch(g,p)}
 }
 
 function actorCopy(p){
-  return {...p,kit:copyKit(p.kit),hand:p.hand.slice(),bin:p.bin.slice(),pile:p.pile.slice(),spent:p.spent.slice(),
+  return {...p,relicState:{...p.relicState},kit:copyKit(p.kit),hand:p.hand.slice(),bin:p.bin.slice(),pile:p.pile.slice(),spent:p.spent.slice(),
     moves:p.moves.slice(),played:p.played.slice(),stats:{...p.stats}}
 }
 function scene(g,p,forecast=false){
@@ -3858,10 +4616,15 @@ function pickRandom(s,kind,up=false,n=1,exclude=[]){
 }
 function emit(s,t,obj){
   if(!t||s.p.moves.length>=192)return
+  if(obj.poison&&hasRelic(s.p,'SNECKO_SKULL'))obj={...obj,poison:obj.poison+1}
+  if(obj.coat&&hasRelic(s.p,'SNECKO_SKULL'))obj={...obj,coat:obj.coat+1}
   s.p.moves.push({from:s.p.id,to:t.id,...obj})
 }
 function gearHit(s,gear,t=s.foes[roll(s,s.foes.length)],dmg=1){
   emit(s,t,{gear,dmg,pure:true,times:1,round:s.g.round})
+}
+function relicWave(s,name,n){
+  for(const t of s.foes)gearHit(s,name,t,n)
 }
 function aoe(s,amount,direct=false){
   if(!amount)return
@@ -3889,26 +4652,48 @@ function vital(s,n){
   const v=Math.max(0,Math.min(n,s.p.max-s.p.hp))
   s.p.hp+=v;s.p.stats.healed+=v
 }
-function recordLifeLoss(p,duringTurn){
+function lossRelics(p,amount,count=1,s){
+  if(!p.kit||!amount)return
+  const {round,counters,next}=p.kit
+  addNum(round,'lostLife',amount)
+  if(hasRelic(p,'SELF_FORMING_CLAY'))addNum(next,'guard',3*count)
+  if(hasRelic(p,'EMOTION_CHIP'))next.emotion=true
+  if(hasRelic(p,'CENTENNIAL_PUZZLE')&&!counters.puzzle){
+    counters.puzzle=true
+    if(s)deal(s,3)
+    else addNum(next,'draw',3)
+  }
+}
+function recordLifeLoss(p,duringTurn,amount=0,s){
   if(!p.kit)return
+  lossRelics(p,amount,1,s)
   if(duringTurn)addNum(p.kit.round,'hurt')
   addNum(p.kit.counters,'hurt')
 }
 function hurt(s,n,nonlethal=false){
   if(!n||s.p.hp<=0)return
   if(s.k.buffer>0){s.k.buffer--;return}
-  const loss=Math.min(s.p.hp-Number(nonlethal),s.k.intangible?1:n)
+  const loss=Math.min(s.p.hp-Number(nonlethal),reduceLoss(s.p,s.k.intangible?1:n))
   if(loss<=0)return
   s.p.hp-=loss
-  recordLifeLoss(s.p,true)
-  s.p.power+=s.w.撕裂||0
+  recordLifeLoss(s.p,true,loss,s)
+  if(hasRelic(s.p,'DEMON_TONGUE')&&!s.r.tongue){
+    s.r.tongue=true;vital(s,loss)
+  }
+  gainPower(s.p,s.w.撕裂)
   if(s.w.狱火)aoe(s,s.w.狱火)
 }
 function changeStars(s,n){
   if(!n)return
   s.k.stars=capInt(s.k.stars+n,99)
   if(n>0)addNum(s.r,'stars',n)
-  else if(s.w.群星之子)block(s,-n*s.w.群星之子)
+  else{
+    if(s.w.群星之子)block(s,-n*s.w.群星之子)
+    if(hasRelic(s.p,'GALACTIC_DUST'))block(s,10*advanceRelic(s.p,'GALACTIC_DUST',-n,10),true)
+    if(hasRelic(s.p,'MINI_REGENT')&&!s.r.miniRegent){
+      s.r.miniRegent=true;gainPower(s.p,1)
+    }
+  }
   if(s.w.黑洞)aoe(s,s.w.黑洞)
 }
 function discountRockets(s){
@@ -3932,7 +4717,8 @@ function make(s,key,n=1,to='hand',fromBond=false){
     else p[dest].push(key)
     addNum(o,'created')
     if(w.创世之柱)block(s,w.创世之柱)
-    if(w.武器库)p.power+=w.武器库
+    if(w.武器库)gainPower(p,w.武器库)
+    if(hasRelic(p,'REGALITE')&&!r.regalite){r.regalite=true;block(s,4,true)}
     if(c.type==='状态'){
       discountRockets(s)
       if(w.烟囱)aoe(s,w.烟囱)
@@ -3940,6 +4726,7 @@ function make(s,key,n=1,to='hand',fromBond=false){
     }
     if(c.code==='悲伤'){
       addNum(o,'sadness')
+      if(hasRelic(p,'FERTILIZER'))gainPower(p,1)
       if(w.万事无忧)block(s,w.万事无忧)
     }
     if(c.code==='灵魂'&&!fromBond){
@@ -3970,6 +4757,12 @@ function exileCard(s,id){
   const {o,r,w,p,cards}=s
   if(p.spent.length<300)p.spent.push(id)
   addNum(r,'exhausted');addNum(o,'teamExhaust')
+  if(!s.cycling&&hasRelic(p,'CHARONS_ASHES'))relicWave(s,'卡戎之灰',3)
+  if(hasRelic(p,'JOSS_PAPER')&&advanceRelic(p,'JOSS_PAPER',1,5))deal(s,1)
+  if(hasRelic(p,'BURNING_STICKS')&&skill(cards[id])&&!o.burningSticks){
+    o.burningSticks=true
+    make(s,id)
+  }
   if(!s.cycling&&hasGear(p,'FORGOTTEN_SOUL'))gearHit(s,'遗忘之魂')
   if(w.无惧疼痛)block(s,w.无惧疼痛)
   if(cards[id].onExileEnergy)p.energy+=cards[id].onExileEnergy
@@ -3978,7 +4771,11 @@ function exileCard(s,id){
 function discardCard(s,id,manual=true){
   if(!id)return
   const {p,cards,o,r}=s,c=cards[id]
-  if(manual)addNum(r,'discarded')
+  if(manual){
+    addNum(r,'discarded')
+    if(hasRelic(p,'TINGSHA'))gearHit(s,'铜钹',undefined,3)
+    if(hasRelic(p,'TOUGH_BANDAGES'))block(s,3,true)
+  }
   if(manual&&(c.sly||markCount(s.k,c,'sly'))&&!c.unplayable&&s.depth<5&&s.steps<32){
     autoCard(s,id)
   }else p.bin.push(id)
@@ -3994,6 +4791,8 @@ function restock(s){
     const i=Math.floor(((a^(a>>>14))>>>0)/4294967296*(j+1))
     ;[p.pile[i],p.pile[j]]=[p.pile[j],p.pile[i]]
   }
+  if(hasRelic(p,'THE_ABACUS'))block(s,6,true)
+  if(hasRelic(p,'WHITTLING_KNIFE'))s.k.aim+=5
   if(w.计策)request(s,'pile','take',w.计策)
 }
 function deal(s,n,opening=false,flags={}){
@@ -4085,7 +4884,7 @@ function lab(s,id,source=id){
     if(i===3)p.energy+=2
     if(i===4)deal(s,3)
     if(i===5)randomFree(s,'任意')
-  }else if(i===6){p.power+=2;p.dex+=2}
+  }else if(i===6){gainPower(p,2);p.dex+=2}
   else if(i===7)addNum(o,'curiosity')
   else addNum(o,'labUpgrades')
 }
@@ -4191,7 +4990,9 @@ function normalizeRequests(s){
 }
 function chooseCombat(g,actor,i){
   const p=actorCopy(actor)
-  applySelection(scene(g,p),i)
+  const s=scene(g,p)
+  applySelection(s,i)
+  checkTop(s)
   return p
 }
 function autoChoice(g,p,preference){
@@ -4305,6 +5106,7 @@ function hitOne(s,c,t,v){
     doom:v.doom,direct:c.direct||0,strDown,sap:c.sap||0}
   // Effects triggered by the same play (orbs, gear, powers) are separate hits.
   if(attack(c))m.attack=true
+  if(v.hit&&hasRelic(p,'PAPER_PHROG'))m.phrog=true
   // A strength gain on this card only changes subsequent attacks. Keep the
   // modifiers from targeting, even when an echo lands several actions later.
   if(v.hit&&v.strength)m.strength=v.strength
@@ -4313,7 +5115,7 @@ function hitOne(s,c,t,v){
     if(v.perPower!==1)m.perPower=v.perPower
   }
   if(v.hit&&v.vigor)m.vigor=v.vigor
-  if(v.hit&&v.weakened){m.weakened=true;if(k.amplify)m.weakFactor=.5}
+  if(v.hit&&v.weakened){m.weakened=true;if(k.amplify)m.weakFactor=.5;else if(hasRelic(t,'PAPER_KRANE'))m.weakFactor=.6}
   if(w.王之凝视&&attack(c))m.sap+=w.王之凝视
   if(exposed)m.exposed=true
   if(w.残酷)m.severity=w.残酷
@@ -4367,6 +5169,7 @@ function hitOne(s,c,t,v){
     if(g.rules.mode!=='clash')p.moves[shotIndex].arrowCredited=true
   }
   if(c.retrieve)dislodge(k,t.id,Infinity)
+  if(prior<k.arrows&&hasRelic(p,'TWINE'))block(s,4*(k.arrows-prior),true)
   if(prior<k.arrows)p.energy+=(c.releaseEnergy||0)+(w['呀！']||0)*(k.arrows-prior)
   if(c.shoot){
     k.arrows=Math.max(0,k.arrows-1);k.aim=0;r.nextShot=0
@@ -4378,7 +5181,7 @@ function hitOne(s,c,t,v){
   if(c.hunt)addNum(r,'hunt'+t.id,c.hunt)
   if(name==='吊杀')addNum(o,'hang'+t.id)
   if(name==='征服者')r['sword'+t.id]=true
-  if(name==='主宰')p.power+=Math.min(24,v.vul+m.vulnerable)
+  if(name==='主宰')gainPower(p,Math.min(24,v.vul+m.vulnerable))
   if(c.tesla){
     for(const orb of k.orbs)if(orb.type==='lightning')
       emit(s,t,{dmg:orbValue(k,orb)*c.tesla,times:c.tesla,pure:true})
@@ -4388,8 +5191,8 @@ function receiveSupport(s,gift,now=false){
   if(!gift)return
   const {p,k,r,n,o}=s
   const extra=now?r:n
-  if(gift.power)p.power+=gift.power
-  if(gift.tempPower){addNum(extra,'tempPower',gift.tempPower);if(now)p.power+=gift.tempPower}
+  if(gift.power)gainPower(p,gift.power)
+  if(gift.tempPower){if(now)gainPower(p,gift.tempPower,true);else addNum(extra,'tempPower',gift.tempPower)}
   if(gift.dex){addNum(extra,'tempDex',gift.dex);if(now)p.dex+=gift.dex}
   if(gift.energy){if(now)p.energy+=gift.energy;else p.next+=gift.energy}
   if(gift.draw){if(now)deal(s,gift.draw);else addNum(n,'draw',gift.draw)}
@@ -4490,6 +5293,7 @@ function melody(s,c){
     if(tone==='哇'&&w.暴力和弦)spell(g,p,w.暴力和弦,'song')
     if(tone==='啾'&&w.歌之道)block(s,w.歌之道)
     if(tone==='叽'&&w.调音)k.aim+=w.调音
+    if(k.melody.length===3&&hasRelic(p,'CONDUCTORS_BATON'))r.conductor=true
     if(k.melody.length===3&&w.摇篮曲)block(s,w.摇篮曲)
     if(w.曲中意)deal(s,w.曲中意)
     if(w.失落鲁特琴)usePile(s,'pile',w.失落鲁特琴,()=>true,{top:true})
@@ -4719,9 +5523,11 @@ function special(s,c,t,v){
       break
     case '炼制药水':{
       if(!p.trip)startJourney(p)
-      if(p.trip.potions.length>=2)break
+      if(p.trip.potions.length>=potionLimit(p))break
+      const wasEmpty=emptyBelt(p)
       const id=rollPotion(p,n=>roll(s,n),p.trip.potions)
       p.trip={...p.trip,potions:[...p.trip.potions,id]}
+      adjustBelt(p,wasEmpty)
       break
     }
     case '潦草急就':deal(s,10);break
@@ -4767,6 +5573,51 @@ function growHandCard(id,c,play){
   if(!gain)return id
   return id.replace(/^((?:FREE:)?THRASH|RAMPAGE|UP_MY_SLEEVE)(?:@(\d+))?/,(_,kind,n)=>kind+'@'+Math.min(9990,Number(n||0)+gain))
 }
+function checkTop(s){
+  if(!s.p.hand.length&&!s.k.requests.length&&!s.cycling&&s.draws<60&&hasRelic(s.p,'UNCEASING_TOP'))deal(s,1)
+}
+function playRelics(s,c,v){
+  const {p,r,o,cards}=s
+  if(!p.relics.length)return
+  if(attack(c)){
+    if(hasRelic(p,'PEN_NIB'))advanceRelic(p,'PEN_NIB',1,10)
+    if(hasRelic(p,'NUNCHAKU')&&advanceRelic(p,'NUNCHAKU',1,10))p.energy++
+    if(r.attacks%3===0){
+      if(hasRelic(p,'ORNAMENTAL_FAN'))block(s,4,true)
+      if(hasRelic(p,'KUSARIGAMA'))gearHit(s,'锁镰',undefined,6)
+      if(hasRelic(p,'SHURIKEN'))gainPower(p,1)
+      if(hasRelic(p,'KUNAI'))p.dex++
+    }
+    if(c.osty&&hasRelic(p,'BONE_FLUTE'))block(s,2,true)
+    if(c.shiv&&hasRelic(p,'HELICAL_DART')){p.dex++;addNum(r,'tempDex')}
+  }
+  if(skill(c)){
+    if(hasRelic(p,'TUNING_FORK')&&advanceRelic(p,'TUNING_FORK',1,10))block(s,7,true)
+    if(hasRelic(p,'LETTER_OPENER')&&r.skills%3===0)relicWave(s,'开信刀',5)
+  }
+  if(c.ability){
+    r.playedPower=true
+    if(hasRelic(p,'PERMAFROST')&&!o.permafrost){o.permafrost=true;block(s,7,true)}
+    if(hasRelic(p,'MUMMIFIED_HAND')){
+      const options=p.hand.filter(id=>!cards[id].unplayable&&!cards[id].xCost&&cardExpense(p,cards[id])>0)
+      if(options.length)addNum(r,'free'+options[roll(s,options.length)])
+    }
+    if(hasRelic(p,'GAME_PIECE'))deal(s,1)
+  }
+  if(hasRelic(p,'RAINBOW_RING')&&r.playedPower&&r.attacks&&r.skills&&!r.rainbow){
+    r.rainbow=true;gainPower(p,1);p.dex++
+  }
+  if(hasRelic(p,'INTIMIDATING_HELMET')&&v.cost>=2)block(s,4,true)
+}
+function amplifyFirstDebuff(s,start){
+  if(s.o.lamp||!hasRelic(s.p,'UNSETTLING_LAMP'))return
+  for(const m of s.p.moves.slice(start)){
+    if(m.card||m.gear||s.g.players[m.to]?.team===s.p.team)continue
+    for(const key of ['weak','vulnerable','frail','poison','doom','strDown','sap','stun','amplify','coat','doomOnHit']){
+      if(m[key]>0){m[key]*=2;s.o.lamp=true}
+    }
+  }
+}
 function cast(s,c,t,opts={}){
   const {p,g,k,r,o,n,w,cards}=s
   if(++s.steps>32)return
@@ -4809,6 +5660,7 @@ function cast(s,c,t,opts={}){
     c={...c,weak:(c.weak||0)+1}
   }
   aimPackets(s,c,t,v,effects)
+  amplifyFirstDebuff(s,moveStart)
   if(attack(c)&&o.triple)o.triple--
   const tagged=opts.copy?0:takeTags(s,c,t,moveStart)
   if(name==='双打组合'){
@@ -4870,6 +5722,7 @@ function cast(s,c,t,opts={}){
   if(skill(c)){
     if(addNum(r,'skills')%3===0)recoverNamed(s,'如此甚好')
   }
+  playRelics(s,c,v)
   if(wasGhost){
     addNum(o,'ghosts')
     if(w.灰烬之灵)block(s,w.灰烬之灵)
@@ -4887,19 +5740,21 @@ function cast(s,c,t,opts={}){
   if(w.余像)block(s,w.余像)
   if(w.群蛇形态)spell(g,p,w.群蛇形态,'power')
   if(w.封印王座)changeStars(s,w.封印王座)
-  if(r.onPlayPower){p.power+=r.onPlayPower;addNum(r,'tempPower',r.onPlayPower)}
+  if(r.onPlayPower)gainPower(p,r.onPlayPower,true)
   if(r.strangle)emit(s,g.players[r.strangleTarget],{direct:r.strangle})
   for(const [id,amount] of Object.entries(r.strangles||{}))emit(s,g.players[id],{direct:amount})
   if(r.oblivion)applyExtraDebuff(s,g.players[r.oblivionTarget],{doom:r.oblivion}) // Older saves
   if(r.oblivions)for(const [id,doom] of Object.entries(r.oblivions))applyExtraDebuff(s,g.players[id],{doom})
   if(v.wind)block(s,v.wind)
-  const cardGuard=v.guard-v.wind
+  const cardGuard=v.guard-v.wind-v.clever
   if(cardGuard){
     const each=Math.floor(cardGuard/v.blocks)
     for(let i=0;i<v.blocks;i++)block(s,each+(i===0?cardGuard%v.blocks:0),false,true)
     r.firstGuard=true
+    o.vambrace=true
     if(name!=='啾 叽')k.stretch=0
   }
+  if(v.clever){block(s,v.clever,false,true);o.vambrace=true}
   if(v.heal)vital(s,v.heal)
   p.energy+=v.energy
   p.next+=c.next||0
@@ -4923,11 +5778,11 @@ function cast(s,c,t,opts={}){
     addNum(w,name,c.aura||1)
     if(w.幽魂形态&&name==='幽魂形态')o.wraith=true
   }
-  p.power+=(c.power||0)+(c.tempPower||0)-(c.losePower||0)
+  gainPower(p,c.power);gainPower(p,c.tempPower,true)
+  if(c.losePower)p.power-=c.losePower
   p.dex+=(c.dex||0)+(c.tempDex||0)
-  if(c.tempPower)addNum(r,'tempPower',c.tempPower)
   if(c.tempDex)addNum(r,'tempDex',c.tempDex)
-  if(c.gold)k.gold+=c.gold
+  if(c.gold)collectGold(p,c.gold)
   if(c.plated)k.plated+=c.plated
   if(c.vigor)k.vigor+=c.vigor
   if(c.buffer)k.buffer+=c.buffer
@@ -4971,6 +5826,7 @@ function cast(s,c,t,opts={}){
   // play record, and the spent one in every subsequent zone and replay.
   const learned=skill(c)&&w.谋划专家&&(!c.sly||c.turnSly)
   const returned=learned?slyKey(c.id):c.afterCast||c.id
+  if(c.enchant==='迅速'&&!c.charged)deal(s,1)
   if(c.afterCast){
     const index=p.deck.indexOf(withoutGem(c.id))
     if(index>=0){
@@ -4981,24 +5837,28 @@ function cast(s,c,t,opts={}){
   }
   const individual=name==='痛殴'||name==='暴走'||name==='袖里乾坤'||name==='模组改造'||name==='趁势打击'||name==='火箭飞拳'||name==='狂乱逃离'||name==='巨镰'||c.growBlock
   function putBack(key){
+    if(hasRelic(p,'RAZOR_TOOTH')&&(skill(c)||attack(c)))key=refine(s,key)
     if(opts.exile||c.exile||skill(c)&&w.腐化)exileCard(s,key)
     else if(useNostalgia||forcedTop||name==='明耀打击')p.pile.push(key)
     else if((r.bounce===c.id||bounceZero)&&p.hand.length<10){p.hand.push(key);r.bounce=''}
     else p.bin.push(key)
   }
   if(!opts.copy&&['流星锤','弹跳','无休手斧'].includes(name))addNum(n,'return'+expireTurnSly(returned))
-  if(!opts.copy&&!individual&&(!c.ability||opts.exile)&&name!=='悲痛一击'&&name!=='魔球')putBack(returned)
+  const enchanted=c.enchant==='迅速'||c.enchant==='动量'
+  if(!opts.copy&&!individual&&!enchanted&&(!c.ability||opts.exile)&&name!=='悲痛一击'&&name!=='魔球')putBack(returned)
   // Each replay sees the previous cast's growth. Only the final face of
   // the one physical card goes back into a pile or changes hands.
-  let replay=returned
+  let replay=enchanted?chargeEnchant(returned):returned
   if(individual&&!opts.copy)replay=growHandCard(replay,c,play)
   if(name==='魔球'&&!opts.copy)replay=raisedBall(replay,c.grow)
   for(let j=0;j<Math.min(8,copies);j++){
     const before=p.played.length
     autoCard(s,replay,{copy:true,to:t.id,tagged:j<tagged,repeatX:c.xCost||c.xStars?v.x:undefined})
+    if(enchanted&&p.played.length>before)replay=chargeEnchant(replay)
     if(name==='魔球'&&p.played.length>before)replay=raisedBall(replay,c.grow)
     if(individual&&p.played.length>before)replay=growHandCard(replay,cards[replay],p.played[before])
   }
+  if(enchanted&&!individual&&!opts.copy&&(!c.ability||opts.exile)&&name!=='悲痛一击'&&name!=='魔球')putBack(replay)
   if(individual&&!opts.copy){
     putBack(replay)
     if(c.growBlock||name==='巨镰'){
@@ -5013,6 +5873,7 @@ function cast(s,c,t,opts={}){
     if(s.team.length)support(s,s.team[roll(s,s.team.length)],{ball:replay})
     else p.bin.push(replay)
   }
+  if(s.depth===1)checkTop(s)
   p.energy=capInt(p.energy,99)
   limitStat(p,r,'power','tempPower','powerOverflow')
   limitStat(p,r,'dex','tempDex','dexOverflow')
@@ -5055,7 +5916,7 @@ function drinkBottle(g,actor,index,bottle,target){
     for(const target of g.players)if(target.hp>0)emit(s,target,{dmg:12,times:1,pure:true,foul:true,round:g.round})
   }
   if(bottle.max){p.max+=bottle.max;vital(s,bottle.max)}
-  if(bottle.power)p.power+=bottle.power
+  if(bottle.power)gainPower(p,bottle.power)
   if(bottle.dex)p.dex+=bottle.dex
   if(bottle.energy)p.energy+=bottle.energy
   if(bottle.guard){
@@ -5067,7 +5928,7 @@ function drinkBottle(g,actor,index,bottle,target){
   if(bottle.choose)request(s,null,'free',1,{label:bottle.name+' · 选一张本轮免费',options:pickRandom(s,bottle.choose,false,3)})
   switch(bottle.id){
     case 'PRECISION_POTION':k.aim+=21;break
-    case 'FLEX_POTION':p.power+=5;addNum(r,'tempPower',5);break
+    case 'FLEX_POTION':gainPower(p,5,true);break
     case 'SPEED_POTION':p.dex+=5;addNum(r,'tempDex',5);break
     case 'FOCUS_POTION':k.focus+=2;break
     case 'BLOOD_POTION':vital(s,Math.ceil(p.max*.2));break
@@ -5109,7 +5970,7 @@ function drinkBottle(g,actor,index,bottle,target){
     case 'LIQUID_MEMORIES':request(s,'bin','take',1,{freeTake:true,label:'液态记忆 · 取回一张，本轮免费'});break
     case 'DROPLET_OF_PRECOGNITION':request(s,'pile','take',1,{label:'预知之滴 · 选择一张牌入手'});break
     case 'ENTROPIC_BREW':
-      while(p.trip.potions.length<2)p.trip.potions.push(rollPotion(p,x=>roll(s,x),[...p.trip.potions,bottle.id]))
+      while(p.trip.potions.length<potionLimit(p))p.trip.potions.push(rollPotion(p,x=>roll(s,x),[...p.trip.potions,bottle.id]))
       break
     case 'SHIP_IN_A_BOTTLE':addNum(n,'guard',10);break
     case 'BOTTLED_POTENTIAL':{
@@ -5123,11 +5984,79 @@ function drinkBottle(g,actor,index,bottle,target){
     case 'MAZALETHS_GIFT':addNum(o,'ritualStrength');break
     case 'ESSENCE_OF_DARKNESS':channel(g,p,'dark',k.slots,s.onFrost);break
   }
+  if(hasRelic(p,'REPTILE_TRINKET'))gainPower(p,3,true)
+  adjustBelt(p,emptyBelt(actor))
   normalizeRequests(s)
   p.kit.round.drinks=[...(p.kit.round.drinks||[]),bottle.name]
   return p
 }
 
+function openingRelics(s,previous){
+  const {p,g,k,o,r,cards}=s
+  const held=id=>hasRelic(p,id)
+  o.ghostSeed=held('GHOST_SEED')
+  if(g.round===1){
+    if(held('EXERCISE_MAT'))k.stretch=6
+    if(held('FENCING_MANUAL'))forge(s,10)
+    if(held('GORGET'))k.plated+=4
+    if(held('DATA_DISK'))k.focus++
+    if(held('BRONZE_SCALES'))addNum(o,'thornAura',3)
+    if(held('RUNIC_CAPACITOR'))k.slots=Math.min(12,k.slots+3)
+    if(held('METRONOME')&&k.role==='defect')o.metronome=1
+    if(held('SYMBIOTIC_VIRUS'))channel(g,p,'dark',1,s.onFrost)
+    if(held('FESTIVE_POPPER'))relicWave(s,'节日拉炮',9)
+    if(held('AKABEKO'))k.vigor+=8
+    if(held('RINGING_TRIANGLE'))r.retain=true
+    if(held('STONE_CRACKER')){
+      const options=p.pile.flatMap((id,i)=>!cards[id].up&&refine(s,id)!==id?[i]:[])
+      for(const i of takeSome(s,options,2))p.pile[i]=refine(s,p.pile[i])
+    }
+    if(held('FUNERARY_MASK'))make(s,cardNamed(s,'灵魂'),3,'pile')
+    if(held('PETRIFIED_TOAD')){
+      if(!p.trip)startJourney(p)
+      if(p.trip.potions.length<potionLimit(p)){
+        const wasEmpty=emptyBelt(p)
+        p.trip={...p.trip,potions:[...p.trip.potions,'POTION_SHAPED_ROCK']}
+        adjustBelt(p,wasEmpty)
+      }
+    }
+  }
+  if(g.round===2){
+    if(held('CANDELABRA'))p.energy+=2
+    if(held('HORN_CLEAT'))block(s,14,true)
+  }
+  if(g.round===3){
+    if(held('CHANDELIER'))p.energy+=3
+    if(held('SPARKLING_ROUGE')){gainPower(p,1);p.dex++}
+    if(held('CAPTAINS_WHEEL'))block(s,18,true)
+  }
+  if(held('MERCURY_HOURGLASS'))relicWave(s,'水银沙漏',3)
+  if(previous.emotion&&held('EMOTION_CHIP'))for(const orb of k.orbs){
+    if(orb.type==='plasma')p.energy++
+    else pulse(g,p,orb,false,s.onFrost)
+  }
+}
+function startingHandRelics(s){
+  const {p,cards,pack}=s,held=id=>hasRelic(p,id)
+  if(held('BELLOWS'))p.hand=p.hand.map(id=>refine(s,id))
+  if(held('POWER_CELL')){
+    const zero=p.pile.filter(id=>isZeroCard(p,cards[id])&&!cards[id].unplayable&&!cards[id].xCost)
+    for(const id of takeSome(s,zero,Math.min(2,10-p.hand.length))){
+      p.pile.splice(p.pile.indexOf(id),1);p.hand.push(id)
+    }
+  }
+  if(held('ORANGE_DOUGH'))for(const id of pickRandom(s,'无色',false,2))make(s,id)
+  for(const [id,count,filter] of [['BIG_HAT',2,c=>c.ethereal],['OCARINA',1,c=>songs(c.code).length]]){
+    if(!held(id))continue
+    const options=pack.schools[p.school].pool.filter(key=>filter(cards[key])&&(!cards[key].multi||s.team.length))
+    for(const key of takeSome(s,options,count))make(s,key)
+  }
+  if(held('VEXING_PUZZLEBOX'))randomFree(s,'任意')
+  if(held('BIZARRE_LAMP'))for(const name of ['喜悦','悲伤'])make(s,cardNamed(s,name))
+  if(held('NINJA_SCROLL'))make(s,cardNamed(s,'小刀'),3)
+  if(held('GAMBLING_CHIP'))request(s,'hand','discard',p.hand.length,{optional:true,redraw:true,label:'赌博筹码 · 弃几张抽几张'})
+  if(held('TOOLBOX'))request(s,null,'create',1,{label:'工具箱 · 选一张无色牌',options:pickRandom(s,'无色',false,3)})
+}
 function combatStart(g,p,base){
   const {kit:k}=p
   // Spend one layer at the next opening, after the previous round's full
@@ -5141,14 +6070,15 @@ function combatStart(g,p,base){
     else p.energy+=o[key].length
     o[key]=o[key].map(left=>left-1).filter(Boolean)
   }
+  openingRelics(s,n)
   if(n.retain)r.retain=true
-  if(o.ritualStrength)p.power+=o.ritualStrength
+  if(o.ritualStrength)gainPower(p,o.ritualStrength)
   if(n.guard)block(s,n.guard,true)
   for(const foe of s.foes)if(foe.trip?.collar===g.round)p.weak=Math.min(24,p.weak+2)
   if(hasGear(p,'MR_STRUGGLES'))for(const foe of s.foes)gearHit(s,'抱抱先生',foe,g.round)
   if(g.round===1&&k.role==='regent')r.stars=k.stars
   if(g.round===1&&k.role==='defect')o.lightning=1
-  if(n.tempPower){p.power+=n.tempPower;r.tempPower=n.tempPower}
+  if(n.tempPower)gainPower(p,n.tempPower,true)
   if(n.tempDex){p.dex+=n.tempDex;r.tempDex=n.tempDex}
   if(n.doubleAttack)r.doubleAttack=true
   if(w.虚空形态)r.firstFree=w.虚空形态
@@ -5156,7 +6086,7 @@ function combatStart(g,p,base){
     if(w.绯红披风){hurt(s,1,true);block(s,w.绯红披风)}
     if(w.狱火)hurt(s,1,true)
   }
-  if(w.恶魔形态)p.power+=w.恶魔形态
+  if(w.恶魔形态)gainPower(p,w.恶魔形态)
   if(w.幽魂形态)p.dex-=w.幽魂形态
   if(w.偏差认知)k.focus-=w.偏差认知
   if(w.潜伏根系)k.stretch+=w.潜伏根系
@@ -5191,6 +6121,7 @@ function combatStart(g,p,base){
   p.energy=Math.max(0,p.energy+(w.薪火之源||0)+(w.友谊||0)+(w.领域||0)-(o.waste||0))
   if(n.stun)p.energy=Math.max(1,p.energy-n.stun)
   deal(s,Math.max(0,base+extra+(w.机器学习||0)+(w.领域||0)-(o.rot||0)-(n.reserved?1:0)),true)
+  if(g.round===1)startingHandRelics(s)
   if(n.joys)make(s,cardNamed(s,'喜悦'),n.joys)
   if(n.shivs)make(s,cardNamed(s,'小刀'),n.shivs)
   if(n.gift)make(s,n.gift)
@@ -5308,7 +6239,7 @@ function turnAttack(g,m,stats,sending=false){
   const base=m.powerBase??m.dmg/n
   const extra=m.dmg/n-capInt(base*scale)
   const powerBase=base+change
-  const factor=weaken?(source?.kit?.amplify?.5:.75):1
+  const factor=weaken?(source?.kit?.amplify?.5:hasRelic(g.players[m.to],'PAPER_KRANE')?.6:.75):1
   const perPower=scale*factor
   const dmg=capInt(capInt(powerBase*perPower)+extra)*n
   const adjusted={...m,dmg,powerBase,perPower,strength:strength+change}
@@ -5332,13 +6263,24 @@ function teamAttack(g,m){
 
 // Sacrifice updates its owner immediately and everyone else at commitment.
 // This keeps a partner's energy and costs reversible until the sacrifice locks.
-function deathTriggers(g,actors,total){
+function deathTriggers(g,actors,total,events=[]){
   const sacrifices=actors.filter(p=>p.kit.round.petDeaths)
   const count=total+sacrifices.reduce((sum,p)=>sum+p.kit.round.petDeaths,0)
   if(!count)return
   for(const q of g.players){
     const n=count-(sacrifices.includes(q)?q.kit.round.petDeaths:0)
     if(n)addNum(q.kit.counters,'deaths',n)
+    if(q.hp&&(hasRelic(q,'GREMLIN_HORN')||hasRelic(q,'BOOK_REPAIR_KNIFE'))){
+      const fallen=events.filter(e=>!e.hp&&g.players[e.id].team!==q.team)
+      if(fallen.length){
+        const s=scene(g,q)
+        if(hasRelic(q,'GREMLIN_HORN')){
+          if(q.lock){q.next+=fallen.length;addNum(s.n,'draw',fallen.length)}
+          else{q.energy+=fallen.length;deal(s,fallen.length)}
+        }
+        if(hasRelic(q,'BOOK_REPAIR_KNIFE'))vital(s,3*fallen.filter(e=>e.execution?.cause==='doom').length)
+      }
+    }
     const payout=(q.kit.powers.堆肥||0)*n
     const delayed=sacrifices.includes(q)?q.kit.round.petCompost||0:0
     if(payout||delayed)for(const friend of g.players){
@@ -5418,13 +6360,27 @@ function combatEnd(g,actor){
   if(k.plated)block(s,k.plated,true)
   if(p.hp&&o.regen)vital(s,o.regen--)
   closeRequests(s)
+  if(hasRelic(p,'CLOAK_CLASP'))block(s,p.hand.length,true)
+  if(!r.attacks){
+    if(hasRelic(p,'RIPPLE_BASIN'))block(s,4,true)
+    if(hasRelic(p,'ART_OF_WAR'))p.next++
+  }
+  if(hasRelic(p,'POCKETWATCH')&&p.played.length<=3)addNum(s.n,'draw',3)
+  if(hasRelic(p,'LUNAR_PASTRY'))changeStars(s,1)
+  if(g.round===7&&hasRelic(p,'STONE_CALENDAR'))relicWave(s,'历石',52)
+  if(!p.hand.length&&hasRelic(p,'SCREAMING_FLAGON'))relicWave(s,'尖叫酒壶',20)
+  if(p.guard>=10&&hasRelic(p,'PARRYING_SHIELD'))gearHit(s,'招架盾',undefined,6)
+  if(!p.guard&&hasRelic(p,'ORICHALCUM'))block(s,6,true)
   if(!p.guard&&hasGear(p,'FAKE_ORICHALCUM'))block(s,3,true)
   if(hasGear(p,'OBSIDIAN_VICE'))for(const id of p.hand)gearHit(s,'黑曜石钳子')
   // cycleHand moves ethereal cards after damage has settled and the move
   // queue has closed. Queue their exhaust effects before committing instead.
-  if(hasGear(p,'FORGOTTEN_SOUL'))for(const id of p.hand){
+  if(hasGear(p,'FORGOTTEN_SOUL')||hasRelic(p,'CHARONS_ASHES'))for(const id of p.hand){
     const c=cards[id]
-    if(c.ethereal||markCount(k,c,'ghost'))gearHit(s,'遗忘之魂')
+    if(c.ethereal||markCount(k,c,'ghost')){
+      if(hasGear(p,'FORGOTTEN_SOUL'))gearHit(s,'遗忘之魂')
+      if(hasRelic(p,'CHARONS_ASHES'))relicWave(s,'卡戎之灰',3)
+    }
   }
   return p
 }
@@ -5474,6 +6430,13 @@ function cycleHand(g,p,rec){
     }
     else discardCard(s,id,false)
   }
+  if(hasRelic(p,'BOOKMARK')){
+    const keeps=p.hand.filter(id=>naturalKeep(k,cards[id])&&cardExpense(p,cards[id])>0&&!cards[id].xCost)
+    if(keeps.length){
+      const key='untilPlayed'+keeps[roll(s,keeps.length)]
+      o[key]=[1+(o[key]?.[0]||0),...(o[key]||[]).slice(1)]
+    }
+  }
   if(p.hand.length>10)p.bin.push(...p.hand.splice(10))
   closeRequests(s)
   if(r.turnSly)for(const zone of ['hand','bin','pile','spent'])p[zone]=p[zone].map(expireTurnSly)
@@ -5490,8 +6453,8 @@ function kitView(p,own=false){
   const {rng,requests,round,counters,next,...open}=p.kit
   open.stuck=open.stuck.map(({to,left})=>({to,left}))
   if(own)return {...open,round,counters,next,requests:requests.slice(0,1)}
-  const {barrier,colossus,mirror,nether,potionGuard,drinks,tempPower,shareFrost}=round
-  return {...open,round:{barrier,colossus,mirror,nether,potionGuard,drinks,tempPower,shareFrost},counters:{thornAura:counters.thornAura,suddenDeath:counters.suddenDeath},next:{},requests:[]}
+  const {barrier,colossus,mirror,nether,potionGuard,drinks,tempPower,shareFrost,attacks,conductor,lostLife,doubleGuard}=round
+  return {...open,round:{barrier,colossus,mirror,nether,potionGuard,drinks,tempPower,shareFrost,attacks,conductor,lostLife,doubleGuard},counters:{thornAura:counters.thornAura,suddenDeath:counters.suddenDeath},next:{},requests:[]}
 }
 
 ;
@@ -5634,6 +6597,7 @@ function restoreAssists(g,id){
 
 
 
+
 // pos links to an inbound packet for the live breakdown. Keep a small source
 // label on settled hits too, so older rounds don't need the original queue.
 function hitRecord(m,pos,value,blocked=0,pet=0,buffered=0,wuppy=0){
@@ -5656,9 +6620,7 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
   const {kit:k}=p,r=k.round,w=k.powers,o=k.counters
   const stripped=inbound.some(m=>m.strip)
   // Ally aid arrives after combatEnd checks the owner's own remaining guard.
-  const passive=passiveGuard(p)+(p.lock?0:k.plated)
-  const extra=!p.lock&&!p.guard&&!passive&&p.trip?.items?.includes('FAKE_ORICHALCUM')?3:0
-  shield=stripped?0:shield+(passive+extra)*(r.doubleGuard?2:1)
+  shield=stripped?0:shield+endGuard(p,passiveGuard(p))
   const result={shield,penalty,damage:0,poison:0,lose:0,pet:0,wuppy:0,blocked:0,buffered:0,bufferedDirect:0,
     direct:p.passiveLoss??handLoss(g,p),blockedHits:0,stacks:p.venom,doom:k.doom,buffer:k.buffer,
     power:0,stun:0,amplify:0,hits:[],effects:[],sources:new Set()}
@@ -5667,7 +6629,14 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
   // Health loss is independent of guard, and starts on the first landing.
   result.demise=k.demise||0
   result.beetle=0
-  const cap=g.rules.cap?Math.ceil(p.max*g.rules.cap/100):Infinity
+  const budget=lifeBudget(p)
+  const cap=Math.min(budget,g.rules.cap?Math.ceil(p.max*g.rules.cap/100):Infinity)
+  const tungsten=hasRelic(p,'TUNGSTEN_ROD')
+  const reduced=n=>{
+    if(!tungsten||n<=0)return n
+    result.rod=(result.rod||0)+1
+    return n-1
+  }
   const available=Math.min(p.hp,cap)
   result.lossInstances=0
   const catalyst=id=>g.players[id]?.kit?.powers?.触媒||0
@@ -5709,9 +6678,12 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
     result.stun+=m.stun||0
     result.amplify=Math.max(result.amplify,m.amplify||0)
     const n=m.times||1
-    let per=packetDamage(p,m)/n
+    const exposed=result.drilled?.has(m.from)&&!p.vulnerable
+    let per=packetDamage(exposed?{...p,vulnerable:1}:p,m)/n
     if(!per)continue
     if(r.colossus&&from?.vulnerable)per*=.5
+    if(r.conductor)per*=.75
+    if(hasRelic(p,'UNDYING_SIGIL')&&from?.hp&&from.kit?.doom>=from.hp)per*=.5
     if(protectedByAlly)per*=.5
     if(w.肉盾)per*=1.5
     if(groups.length&&isAttackPacket(g,m)){
@@ -5726,26 +6698,43 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
     if(!per)continue
     const value=per*n
     result.damage+=value
+    const rodBefore=result.rod||0
     const beforePet=pet,beforeWuppy=wuppy
-    let dealt=0,blocked=0,coated=0
+    const boot=from?.trip?.items.includes('THE_BOOT')&&isAttackPacket(g,m)
+    const drill=from?.trip?.items.includes('HAND_DRILL')&&isAttackPacket(g,m)
+    let dealt=0,blocked=0,coated=0,raised=0,broke=false
     for(let j=0;j<n;j++){
-      const damage=blockHit(per,m.from)
+      let damage=blockHit(per,m.from)
+      blocked+=per-damage
+      if(drill&&damage<per&&(split?split.get(m.from):left)===0){
+        broke=true
+        ;(result.drilled??=new Set()).add(m.from)
+        result.drill=(result.drill||0)+2
+      }
+      if(boot&&damage>0&&damage<5&&!k.intangible){
+        raised+=5-damage
+        damage=5
+      }
       const intercepted=m.pure?0:Math.min(wuppy,damage)
       wuppy-=intercepted;result.wuppy+=intercepted
       const absorb=m.pure?0:Math.min(pet,damage-intercepted)
       pet-=absorb;result.pet+=absorb
       let net=damage-intercepted-absorb
       if(net&&result.buffer>0){result.buffer--;net=0}
+      net=reduced(net)
       if(net&&result.lose+dealt<available)result.lossInstances++
-      blocked+=per-damage
       if(net&&m.coat)coated+=m.coat
       if(net&&o.suddenDeath&&isAttackPacket(g,m))execute??='suddenDeath'
       dealt+=net
     }
     const byPet=beforePet-pet,byWuppy=beforeWuppy-wuppy
-    const buffered=value-dealt-blocked-byPet-byWuppy
+    const saved=(result.rod||0)-rodBefore
+    const buffered=value+raised-dealt-blocked-byPet-byWuppy-saved
     result.buffered+=buffered
     const hit=hitRecord(m,pos,value,blocked,byPet,buffered,byWuppy)
+    if(raised){hit.boot=raised;hit.value+=raised;result.damage+=raised}
+    if(broke)hit.drill=2
+    if(saved)hit.rod=saved
     if(coated){
       result.stacks+=coated;hit.coated=coated
       poisonRate=Math.max(poisonRate,m.catalyst||0,catalyst(m.from))
@@ -5776,14 +6765,18 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
   if(k.intangible&&result.poison)result.poison=1
   // Poison ticks bypass guard, including plated and allied guard. Burdens
   // still use the remaining guard. Both keep their buffer and cap rules.
-  let residual=result.poison+blockHit(penalty)
+  const burdenLoss=blockHit(penalty)
+  let residual=result.poison+burdenLoss
   if(residual&&result.buffer){result.buffer--;result.buffered+=residual;residual=0}
+  const poisonLoss=residual?reduced(result.poison):0
+  if(result.poison)result.poisonLoss=poisonLoss
+  if(residual)residual=poisonLoss+reduced(burdenLoss)
   if(residual&&result.lose<available)result.lossInstances++
   // Record this stage before direct loss, execution and remaining HP can
   // change the final total. Later rounds can also change maximum health.
-  result.capLimit=g.rules.cap?cap:0
+  result.capLimit=Number.isFinite(cap)?cap:0
   result.capSaved=Math.max(0,result.lose+residual-cap)
-  result.credit=Math.min(cap,result.lose+(residual?result.poison:0))
+  result.credit=Math.min(cap,result.lose+poisonLoss)
   result.lose=Math.min(cap,result.lose+residual)
   if(result.demise)result.direct+=k.intangible?1:result.demise
   if(result.direct&&result.buffer){
@@ -5792,8 +6785,11 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
     result.buffered+=result.direct
     result.direct=0
   }
-  if(result.direct&&result.lose<p.hp)result.lossInstances++
-  result.lose=Math.min(p.hp,result.lose+result.direct)
+  const directLost=reduced(result.direct)
+  if(result.direct>directLost)result.rodDirect=result.direct-directLost
+  if(directLost&&result.lose<Math.min(p.hp,budget))result.lossInstances++
+  result.capSaved+=Math.max(0,result.lose+directLost-budget)
+  result.lose=Math.min(p.hp,budget,result.lose+directLost)
   if(execute||result.doom>0&&result.doom>=p.hp-result.lose){
     result.executed=result.lose<p.hp
     // This is the remaining life removed by the trigger, not another hit.
@@ -5816,7 +6812,7 @@ function receiveImpact(p,x){
   if(x.beetle)k.beetle=(k.beetle||0)+x.beetle+1
   if(x.stun)k.next.stun=x.stun
   if(x.amplify)k.amplify=x.amplify+1
-  p.power+=x.power
+  gainPower(p,x.power)
   p.venom=Math.max(0,x.stacks-1)
   k.counters.toxin=p.venom?x.toxin:0
 }
@@ -5861,7 +6857,7 @@ function impactRewards(g,owner,x,reflect,points,scoring){
       for(const entry of z.tricks||[])rewardShowOff(source,entry)
       if(z.trick)k.counters.trickBonus=(k.counters.trickBonus||0)+z.trick
       if(z.energy)source.next+=z.energy
-      if(z.coins)k.gold+=z.coins
+      if(z.coins)collectGold(source,z.coins)
       if(z.reward){
         const hasPartner=g.players.some(p=>p.id!==source.id&&p.team===source.team&&p.hp>0)
         const pool=g.catalog.schools[source.school].pool.filter(id=>hasPartner||!g.catalog.cards[id].multi)
@@ -5874,6 +6870,8 @@ function impactRewards(g,owner,x,reflect,points,scoring){
 
 ;
 // core/engine
+
+
 
 
 
@@ -6100,24 +7098,55 @@ function beginRound(g){
   // Preserve the turn cycle, including in resumed games. Reordering at a
   // round boundary lets an opponent attack twice between two defenses.
   g.active=g.rules.mode==='relay'?g.order.find(id=>g.players[id].hp>0):null
+  // Opening auras are resolved for the whole table before the first seat
+  // draws or auto-casts anything. Their order cannot favour the host.
+  for(const p of g.players)if(p.hp){
+    const first=g.round===1
+    if(first){
+      if(hasRelic(p,'VAJRA'))gainPower(p,1)
+      if(hasRelic(p,'GIRYA'))gainPower(p,p.relicState?.GIRYA)
+      p.dex+=Number(hasRelic(p,'ODDLY_SMOOTH_STONE'))+(emptyBelt(p)?2:0)
+      if(hasRelic(p,'SLING_OF_COURAGE')&&battleType(g,p)==='elite')gainPower(p,2)
+      if(hasRelic(p,'PANTOGRAPH')&&battleType(g,p)==='boss')heal(p,25)
+      if(hasRelic(p,'BLOOD_VIAL'))heal(p,2)
+    }
+    for(const foe of g.players){
+      if(!foe.hp||foe.team===p.team)continue
+      if(first){
+        if(hasRelic(foe,'BAG_OF_MARBLES'))p.vulnerable++
+        if(hasRelic(foe,'RED_MASK'))p.weak++
+        if(hasRelic(foe,'TWISTED_FUNNEL')){
+          p.venom+=hasRelic(foe,'SNECKO_SKULL')?5:4
+          p.poisoner=foe.id
+        }
+      }
+      if(hasRelic(foe,'BRIMSTONE'))gainPower(p,1)
+    }
+    if(hasRelic(p,'BRIMSTONE'))gainPower(p,2)
+  }
   for(const p of g.players){
     if(p.hp<=0)continue
     const bonus=p.boss?(g.players.length-2):0
     p.lock=false;p.struck=false;p.paid=false;p.moves=[];p.played=[]
     p.carriedGuard=p.guard
+    if(g.round===1&&hasRelic(p,'ANCHOR'))p.guard+=10
     if(g.round===1&&g.active!==null&&p.id!==g.active)p.guard+=secondGuard(g.rules,gamePack(g),p.boss,g.order.indexOf(p.id))
-    p.thorns=p.relics.includes('briar')?3:0
-    if(p.relics.includes('shroud'))p.guard+=4
-    if(p.relics.includes('core')){
-      p.venom=Math.max(0,p.venom-2)
-      heal(p,3)
-    }
+    p.thorns=0
     p.energy=g.rules.energy+bonus+p.next-Number(g.round===1&&p.id===g.active)
+    if(g.round===1&&hasRelic(p,'LANTERN'))p.energy++
+    if(hasRelic(p,'BREAD'))p.energy=Math.max(0,p.energy+(g.round===1?-2:1))
+    if(g.round===1&&p.relicState?.VENERABLE_TEA_SET){
+      if(hasRelic(p,'VENERABLE_TEA_SET'))p.energy+=2
+      delete p.relicState.VENERABLE_TEA_SET
+    }
+    if(hasRelic(p,'HAPPY_FLOWER')&&advanceRelic(p,'HAPPY_FLOWER',1,3))p.energy++
     if(p.trip)travelOpening(g,p)
     p.next=0
     if(p.trait==='charge')p.charge=Math.min(6,p.charge+1)
     if(p.trait==='soul')p.soul=Math.min(6,p.soul+1)
-    const base=g.rules.draw+bonus+Number(p.trait==='draw')+Number(p.relics.includes('lens'))
+    let base=g.rules.draw+bonus+Number(p.trait==='draw')
+    if(g.round===1&&hasRelic(p,'BAG_OF_PREPARATION'))base+=2
+    if(hasRelic(p,'PENDULUM')&&advanceRelic(p,'PENDULUM',1,3))base++
     if(p.kit)combatStart(g,p,base)
     else draw(p,base)
     p.startGuard=p.guard-p.carriedGuard-p.played.reduce((n,a)=>n+(a.guard||0),0)
@@ -6150,14 +7179,11 @@ function effect(g,p,c,t=p) {
   if(c.hit){
     if(c.soloHit&&enemies(g,p).length===1)hit+=c.soloHit
     hit+=p.power
-    if(p.relics.includes('whet')&&!p.struck)hit+=4
     if(weakAtLaunch(g,p))hit=Math.floor(hit*.75)
     hit*=c.times||1
   }
   if(guard){guard+=p.dex||0;if(p.frail)guard=Math.floor(guard*.75)}
   if(c.pay&&!p.paid&&p.trait==='blood')energy++
-  if(p.played.length===2&&p.relics.includes('wing'))energy++
-  if(p.played.length===3&&p.relics.includes('lens'))heal+=3
   const count=(c.draw||0)+Number(p.played.length===2&&p.trait==='combo')
   const exposed=!!c.hit&&p.moves.some(m=>m.to===t.id&&m.vulnerable)
   return {hit,guard,heal,energy,count,exposed}
@@ -6222,7 +7248,7 @@ function packetDamage(p,m) {
   const n=m.times||1
   if(!m.dmg)return 0
   if(m.pure||!(m.exposed||p.vulnerable))return m.dmg
-  return Math.floor(m.dmg/n*((p.kit?.amplify?2:1.5)+(m.severity||0)/100))*n
+  return Math.floor(m.dmg/n*((p.kit?.amplify?2:m.phrog?1.75:1.5)+(m.severity||0)/100))*n
 }
 // Only delayed attacks wait for the current defense step to age debuffs.
 // No prediction of future cleanse cards or unrevealed plays is needed.
@@ -6289,7 +7315,7 @@ function preview(g,p,detailed=false) {
     const a=impact(g,p,inbound,shield,penalty,packetDamage)
     if(detailed===true)return {...a,inbound,next}
     return {inbound,next,damage:a.damage+a.direct+penalty,poison:a.poison,shield:a.shield,hits:a.hits,blocked:a.blocked,
-      capLimit:a.capLimit,capSaved:a.capSaved,extraBlocked:a.extraBlocked,buffered:a.buffered,bufferedDirect:a.bufferedDirect,
+      capLimit:a.capLimit,capSaved:a.capSaved,extraBlocked:a.extraBlocked,buffered:a.buffered,bufferedDirect:a.bufferedDirect,...(a.rod?{rod:a.rod}:{}),
       lose:a.lose,penalty,pet:a.pet,wuppy:a.wuppy,direct:a.direct,doom:a.doom,executed:a.executed,execution:a.execution}
   }
   const poison=Math.min(24,inbound.reduce((s,m)=>s+(m.poison||0),p.venom))
@@ -6304,7 +7330,7 @@ function cap(g,p){
 function claim(g,record,amount,points){
   const t=g.players[record.id]
   // A fully blocked hit must not take credit for another player's poison.
-  const net=h=>h.value-h.blocked-(h.pet||0)-(h.wuppy||0)-(h.buffered||0)
+  const net=h=>h.value-h.blocked-(h.pet||0)-(h.wuppy||0)-(h.buffered||0)-(h.rod||0)
   const dmg=record.hits.reduce((s,h)=>s+net(h),0)
   let count=Math.min(amount,dmg)
   for(let i=0,left=dmg;i<record.hits.length;i++){
@@ -6326,6 +7352,10 @@ function releaseAtSettlement(p,target,hits,order=Infinity,bonus=0){
   const k=p.kit,before=k.arrows
   dislodge(k,target,hits,order)
   if(before===k.arrows)return
+  if(hasRelic(p,'TWINE')){
+    if(p.lock)k.next.guard=(k.next.guard||0)+4*(k.arrows-before)
+    else p.guard+=4*(k.arrows-before)
+  }
   const energy=(k.arrows-before)*(k.powers['呀！']||0)+bonus
   if(!energy)return
   // In relay the archer may still have an action this round.
@@ -6343,10 +7373,17 @@ function remainingWeak(p,delta){
   return (delta?.weak||0)-Number(!!delta?.spentWeak&&!p.weak)
 }
 function rescueBottle(p,rec){
-  if(p.hp||!p.trip)return
+  if(p.hp)return
+  if(tailReady(p)){
+    advanceRelic(p,'LIZARD_TAIL')
+    p.hp=rec.hp=rec.tail=Math.ceil(p.max*.5)
+    p.stats.healed+=p.hp
+    return
+  }
+  if(!p.trip)return
   const at=p.trip.potions.indexOf('FAIRY_IN_A_BOTTLE')
   if(at<0)return
-  p.trip=withoutVial(p,at)
+  p.trip=withoutVial(p,at);adjustBelt(p,false)
   p.hp=rec.hp=Math.ceil(p.max*.3)
   rec.fairy=(rec.fairy||0)+p.hp
   p.stats.healed+=p.hp
@@ -6439,6 +7476,7 @@ function resolve(g,actors,project=false) {
       vulnerable+=m.vulnerable||0
       frail+=m.frail||0
     }
+    vulnerable+=x?.drill||0
     weak+=remainingWeak(p,stats[p.id])
     for(const [key,applied] of Object.entries({weak,vulnerable,frail}))
       p[key]=Math.min(24,Math.max(0,(p[key]||0)-1)+applied)
@@ -6449,9 +7487,14 @@ function resolve(g,actors,project=false) {
     const rec={id:p.id,hits,damage,poison,penalty,blocked,lost,reflect:0,fatigue:0,plays:p.played.slice(),hp:p.hp-lost}
     rec.shield=x?.shield??p.guard
     if(x?.extraBlocked)rec.extraBlocked=x.extraBlocked
-    if(g.rules.cap){
+    if(g.rules.cap||hasRelic(p,'BEATING_REMNANT')){
       rec.capLimit=x?.capLimit??cap(g,p)
       rec.capSaved=x?.capSaved??Math.max(0,damage+poison+penalty-blocked-rec.capLimit)
+    }
+    if(x?.rod){
+      rec.rod=x.rod
+      if(x.poison)rec.poisonLoss=x.poisonLoss
+      if(x.rodDirect)rec.rodDirect=x.rodDirect
     }
     if(x?.buffered)rec.buffered=x.buffered
     if(x?.bufferedDirect)rec.bufferedDirect=x.bufferedDirect
@@ -6470,16 +7513,16 @@ function resolve(g,actors,project=false) {
     p.stats.blocked+=blocked
     p.hp-=lost
     if(lost)rescueBottle(p,rec)
-    if(x)receiveImpact(p,x)
+    if(x){receiveImpact(p,x);lossRelics(p,lost,x.lossInstances||1)}
     else p.venom=Math.max(0,poison-2)
     p.thorns=0
-    const retain=(p.trait==='retain'?5:0)+(p.relics.includes('tower')?8:0)
+    const retain=(p.trait==='retain'?5:0)+(hasRelic(p,'STURDY_CLAMP')?10:0)
     const hold=mode==='echo'&&g.round===1||p.kit?.powers.壁垒||p.kit?.round.holdGuard
     p.guard=Math.min(x?.left??(p.guard-blocked),hold?Infinity:retain)
     rec.carried=p.guard
     p.incoming=[]
     p.moves=[]
-    if(p.relics.includes('bell')&&p.energy>0)p.next++
+    if(hasRelic(p,'ICE_CREAM')&&p.energy>0)p.next+=p.energy
     if(p.kit){
       const before=p.kit.round.exhausted||0
       if(x?.lossInstances>1)rec.lossInstances=x.lossInstances
@@ -6508,21 +7551,23 @@ function resolve(g,actors,project=false) {
     const p=g.players[id]
     if(!p.hp)continue
     const rec=eventFor(id)
-    rec.reflect=Math.min(p.hp,n)
+    if(n&&hasRelic(p,'TUNGSTEN_ROD'))rec.rod=(rec.rod||0)+1
+    rec.reflect=Math.min(p.hp,reduceLoss(p,n))
     p.hp-=rec.reflect;rec.hp=p.hp
     if(rec.reflect)rescueBottle(p,rec)
     // In relay a pending player can already have lost HP to a counterattack.
-    if(rec.reflect)recordLifeLoss(p,!p.lock)
+    if(rec.reflect)recordLifeLoss(p,!p.lock,rec.reflect)
   }
   const next=mode==='relay'?g.order.find(i=>isWaiting(g.players[i])):undefined
   if(next===undefined&&hpLoss(g)){
     for(const p of g.players){
       if(p.hp===0)continue
       const rec=eventFor(p.id)
-      rec.fatigue=Math.min(p.hp,hpLoss(g))
+      if(hasRelic(p,'TUNGSTEN_ROD'))rec.rod=(rec.rod||0)+1
+      rec.fatigue=Math.min(p.hp,reduceLoss(p,hpLoss(g)))
       p.hp-=rec.fatigue;rec.hp=p.hp
       if(rec.fatigue)rescueBottle(p,rec)
-      if(rec.fatigue)recordLifeLoss(p,false)
+      if(rec.fatigue)recordLifeLoss(p,false,rec.fatigue)
     }
   }
   const scoredOut=scoring.finish()
@@ -6545,7 +7590,7 @@ function resolve(g,actors,project=false) {
     })
     note(g,g.players[e.id].name+' · '+(route.join(' / ')||'休整')+
       ' · 挡下 '+e.blocked+(e.pet?' · 奥斯提承受 '+e.pet:'')+(e.executed?' · 灾厄或处决触发':'')+' · 失去 '+(e.lost+e.reflect+e.fatigue)+' 生命'+(e.reflect?'（反震 '+e.reflect+'）':'')+
-      (e.fatigue?'（疲劳 '+e.fatigue+'）':'')+(e.fairy?' · 瓶中精灵回复 '+e.fairy:'')+(e.hp?'':' · 倒下'),frame.seq)
+      (e.fatigue?'（疲劳 '+e.fatigue+'）':'')+ (e.tail?' · 蜥蜴尾巴回复 '+e.tail:'')+(e.fairy?' · 瓶中精灵回复 '+e.fairy:'')+(e.hp?'':' · 倒下'),frame.seq)
   }
   g.history.push(frame);g.last=frame
   settleJourney(g,frame,next===undefined,note)
@@ -6555,7 +7600,7 @@ function resolve(g,actors,project=false) {
       deaths++
       for(const q of g.players)releaseAtSettlement(q,e.id,Infinity)
     }
-    deathTriggers(g,actors,deaths)
+    deathTriggers(g,actors,deaths,frame.events)
   }
   for(const [team,id] of Object.entries(g.focus||{}))if(!g.players[id].hp)delete g.focus[team]
   const teams=new Set(g.players.filter(p=>p.hp>0).map(p=>p.team))
@@ -6573,7 +7618,8 @@ function resolve(g,actors,project=false) {
       }
       delete counter.labUpgrades
     }
-    if(g.series)return endBout(g)
+    if(g.series){endBout(g);battleRewards(g);return}
+    battleRewards(g)
     g.phase='done';g.active=null;g.epoch++
     let winner=teams.size===1?[...teams][0]:null
     if(teams.size===0){
@@ -6594,7 +7640,7 @@ function resolve(g,actors,project=false) {
     g.phase='boon';g.epoch++;g.active=null
     for(const p of g.players){
       if(p.hp<=0)continue
-      p.choices=shuffled(Object.keys(relics).filter(k=>!p.relics.includes(k)),p).slice(0,3)
+      p.choices=pickRelics(g,p,'reward',3,roadRoll(g,1833+g.round+31*(g.series?.bout||0),p.id+1))
       p.lock=!p.choices.length
     }
     if(!g.players.some(isWaiting))rewardOrBegin(g)
@@ -6617,6 +7663,7 @@ function visitOrBegin(g){
     if(g.players.some(isWaiting))return
     finishVisit(g,note)
   }
+  if(g.players.some(p=>p.prizes?.length)&&primePrizes(g))return
   beginRound(g)
 }
 function rewardOrBegin(g){
@@ -6642,6 +7689,7 @@ function rewardOrBegin(g){
       available.splice(available.indexOf(id),1)
       p.choices.push(g.rules.upgraded?pack.cards[id].upgrade:id)
     }
+    p.choices=improveOffer(g,p,p.choices,roadRoll(g,1551+g.round,p.id+1))
   }
 }
 function isWaiting(p){return p.hp>0&&!p.lock}
@@ -6680,13 +7728,26 @@ function doAction(g,id,a){
     return
   }
   check(isActive(g,p),'请等待其他玩家')
-  if(g.phase==='break'){
+  if((g.stop?.gifts||g.phase==='break')&&p.prizes?.length){
+    const line=prizeAction(g,p,a)
+    if(line){
+      note(g,line,g.last.seq)
+      if(g.stop?.gifts){
+        if(g.last.stop)g.last.stop.summary.push(line)
+        else (g.last.tasks??=[]).push(line)
+      }
+    }
+    if(g.stop?.gifts&&!p.prizes){
+      p.lock=true
+      if(!g.players.some(isWaiting)){delete g.stop;beginRound(g)}
+    }
+  }else if(g.phase==='break'){
     check(a.type==='end','请确认准备下一局')
     p.lock=true
     if(g.players.every(q=>q.lock))nextBout(g)
   }else if(g.phase==='journey'){
     journeyAction(g,p,a)
-    if(!g.players.some(isWaiting)){finishVisit(g,note);beginRound(g)}
+    if(!g.players.some(isWaiting)){finishVisit(g,note);if(!primePrizes(g))beginRound(g)}
   }else if(g.phase==='pick'){
     const opts=offer(g,p),draft=g.rules.build==='draft'
     if(a.type==='load-deck'&&g.rules.build==='open'){
@@ -6726,10 +7787,9 @@ function doAction(g,id,a){
   }else if(g.phase==='boon'){
     const key=p.choices[a.index]
     check(a.type==='pick'&&Number.isInteger(a.index)&&key,'请选择一件遗物')
-    p.relics.push(key)
-    if(key==='heart'){p.max+=16;heal(p,16)}
+    const result=grantRelic(g,p,key)
     p.choices=[];p.lock=true
-    note(g,p.name+' 获得了「'+relics[key].name+'」')
+    note(g,p.name+' · '+result)
     if(!g.players.some(isWaiting))rewardOrBegin(g)
   }else if(g.phase==='reward'){
     if(a.type==='pick'){
@@ -6741,6 +7801,7 @@ function doAction(g,id,a){
       check(a.type==='end'||a.type==='skip','请选择一张牌或跳过')
       const key=a.type==='end'&&p.choices[p.picks[0]]
       if(key)roadAdd(p,key)
+      consumeRewardBonus(p)
       p.picks=[];p.choices=[];p.lock=true
       if(!g.players.some(isWaiting))visitOrBegin(g)
     }
@@ -6749,7 +7810,9 @@ function doAction(g,id,a){
   }else if(a.type==='drop-vial'){
     check(g.phase==='play'&&p.trip&&Number.isInteger(a.index)&&vialIds(p)[a.index],'请选择已有药水')
     check(!p.owing&&!hasChoice(p),'请先完成选牌')
-    publishPlay(g,p,{...p,trip:withoutVial(p,a.index)})
+    const next={...p,trip:withoutVial(p,a.index)}
+    adjustBelt(next,emptyBelt(p))
+    publishPlay(g,p,next)
   }else if(a.type==='drink'){
     check(p.trip&&Number.isInteger(a.index)&&vialIds(p)[a.index],'请选择已有药水')
     check(!p.owing&&!hasChoice(p),'请先完成选牌')
@@ -6843,6 +7906,8 @@ function projectOutcome(g,viewer){
       inbound:publicPackets(e.inbound),hits:e.hits,carried:e.carried}
     if(e.execution)Object.assign(byId[e.id],{execution:e.execution,doom:e.doom})
     if(e.fairy)byId[e.id].fairy=e.fairy
+    if(e.tail)byId[e.id].tail=e.tail
+    if(e.rod)byId[e.id].rod=e.rod
     if(frame.sent){
       byId[e.id].next=publicPackets(frame.sent.filter(m=>m.to===e.id))
       const t=players[e.id]
@@ -6901,7 +7966,7 @@ function viewOf(g,viewer){
         if(waitingForLead(g,p))out.waitingForLead=true
         out.handCount=hand.length
       }
-      delete out.visit
+      delete out.visit;delete out.prizes
       if(p.visit?.previousTrip)out.trip=p.visit.previousTrip
       if(g.rules.mode==='relay'&&g.phase==='play'){
         const last=g.history.findLast(f=>f.bout===g.series?.bout&&f.by.includes(p.id))
@@ -6913,6 +7978,8 @@ function viewOf(g,viewer){
         const first=g.undo[p.id][0]||p
         if(p.kit)out.kit=kitView(first)
         if(p.trip)out.trip=first.trip
+        if(first.relicState)out.relicState=first.relicState
+        else delete out.relicState
         for(const prop of ['hp','max','power','charge','soul','guard','paid','thorns','struck','weak','venom','stats','energy','next','dex','frail','vulnerable','owing'])out[prop]=first[prop]
         out.moves=[];out.played=[]
       }
@@ -6947,6 +8014,7 @@ function settledPlays(g,id){
 
 ;
 // ui
+
 
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -7034,13 +8102,13 @@ function faceText(c){
     /有箭时发射1箭，伤害(\d+)。无箭时本牌的射击和附带效果均无效/,'发射1箭，伤害$1。无箭则整张牌无效')
   return briefEffect(c)
 }
-function card(key,act='',extra='',cls='',label='',live='',expense=null){
+function card(key,act='',extra='',cls='',label='',live='',expense=null,ghost=false){
   const c=cards[key],color=c.color||schools[Math.floor(c.art/6)].color
   const glyph=c.unplayable?'lock':c.all?'swords':c.hit?'sword':c.guard||c.aid?'shield':c.heal?'heart':c.energy?'bolt':c.draw?'deck':'flame'
   const face=c.image?`<img class="card-image" alt="" src="${c.image}">`:c.art!=null?art(c.art):`<span class="paint paint-${glyph}">${icon(glyph)}</span>`
   const price=c.unplayable?'–':c.xCost?'X':expense??c.cost
   const stars=c.xStars?'X':c.starCost||''
-  const brief=faceText(c)
+  const brief=faceText(c)+(ghost?' · 虚无':'')
   // Inline simple damage and guard changes. Conditional, multi-hit and
   // area previews need their own badge and the complete effect text.
   const stat=/^(伤害|格挡) (\d+)$/.exec(live)
@@ -7058,7 +8126,7 @@ function card(key,act='',extra='',cls='',label='',live='',expense=null){
     <div class="illustration">${face}${replay?'<span class="gem-replay">'+replay+'</span>':''}</div><span class="card-type${badge?' live':''}">${badge||c.type+(c.all?' · 群体':'')}</span>
     <div class="desc${brief.length>39?' very-long':brief.length>26?' long':''}">${body}</div>
     ${label?`<small class="card-label">${label}</small>`:''}</div>`
-  const attrs=`style="--accent:${color}" data-ref="${esc(key)}" aria-label="${title}，${price}能量${stars?'，'+stars+'辉星':''}，${esc(c.desc)}${replay?'，'+replay:''}${live?' 当前'+esc(live):''}" ${extra}`
+  const attrs=`style="--accent:${color}" data-ref="${esc(key)}" aria-label="${title}，${price}能量${stars?'，'+stars+'辉星':''}，${esc(c.desc)}${ghost?'，虚无，回合结束时未打出会消耗':''}${replay?'，'+replay:''}${live?' 当前'+esc(live):''}" ${extra}`
   if(!act&&c.base)act='inspect'
   return act?btn(act,content,'card '+cls,attrs):`<div class="card ${cls}" ${attrs}>${content}</div>`
 }
@@ -7445,7 +8513,8 @@ function guide(web=false){
 function codex(page,filter){
   if(activePack.handbook){
     const groups=activePack.sections
-    const tabs=[[-1,'全部'],...groups.map((s,i)=>[i,s.name])]
+    const tabs=[[-1,'全部'],...groups.map((s,i)=>[i,s.name]),[-2,'遗物']]
+    if(page===-2)return `<div class="codex-tabs source-tabs">${pills('page',tabs,page)}</div>`+relicLibrary()
     const description=schools[page]?schools[page].perk+' '+schools[page].tip:'点击卡牌查看升级效果、来源和对战规则。'
     return `<div class="codex-tabs source-tabs">${pills('page',tabs,page)}</div><p class="desc-text">${esc(description)}</p>${searchCards(indexKeys(page),filter)}`
   }
@@ -7454,13 +8523,33 @@ function codex(page,filter){
   if(activePack.neutral.length)tabs.push([count,'通用'])
   tabs.push([count+1,'遗物'])
   return `<div class="codex-tabs">${pills('page',tabs,page)}</div>
-  ${page===count+1?`<div class="relic-library">${Object.keys(relics).map(id=>relicCard(id)).join('')}</div>`:
+  ${page===count+1?relicLibrary():
     `<p class="desc-text">${schools[page]?schools[page].perk+' '+schools[page].tip:'所有角色在构筑模式中均可能获得这些卡牌。'}</p>${searchCards(indexKeys(page),filter)}`}`
 }
-function relicCard(id,act='',i=0){
+function relicLibrary(){
+  const all=Object.keys(relics)
+  return `<div class="relic-guide">
+    <div class="relic-searchbar">
+      <input type="search" id="relic-search" aria-label="查找遗物" placeholder="搜名称、效果或角色" autocomplete="off">
+      <select id="relic-source" aria-label="筛选遗物来源">
+        <option value="">全部来源</option><option value="road">常规掉落</option><option value="store">商店专属</option>
+        <option value="sale">商店也售</option><option value="only">常规掉落 · 不出售</option>
+      </select><span id="relic-count" aria-live="polite">${all.length} 件</span>
+    </div>
+    <p class="desc-text">多人宝箱只出通用遗物。商店有两个常规位和一个专属位，可多选。开战效果从下次开战起生效。计分赛偶数小局算精英战，首领对局优先算首领战。</p>
+    <div class="relic-library">${all.map(id=>relicCard(id,'',0,null,true)).join('')}</div>
+    <p id="relic-none" class="empty" hidden>没有匹配的遗物</p>
+  </div>`
+}
+function relicCard(id,act='',i=0,p=null,library=false,g=null){
   const r=relics[id]
-  const inner=art(r.art)+`<div><h3>${r.name}</h3><p>${r.desc}</p></div>`
-  return act?btn(act,inner,'relic',`data-i="${i}"`):`<div class="relic">${inner}</div>`
+  if(!r)return ''
+  const role=schools.find(s=>s.role===r.role)?.name||'通用'
+  const counter=p?relicCounter(p,id):''
+  const source=r.shopOnly?'商店专属':r.rarity+(library&&r.rarity!=='特殊'?(r.price?' · 商店也售':' · 不出售'):'')
+  const detail=[role,source,library&&r.price?r.price+' 金':'',counter,relicTiming(g,id)].filter(Boolean).join(' · ')
+  const inner=art(r.art)+`<div><h3>${esc(r.name)}</h3><small>${esc(detail)}</small><p>${esc(r.desc)}</p></div>`
+  return act?btn(act,inner,'relic',`data-i="${i}"`):`<div class="relic" data-source="${r.shopOnly?'store':r.price?'sale':'only'}">${inner}</div>`
 }
 function settings(pref){
   const pace=pref.slow?'slow':'steady'
@@ -7784,7 +8873,7 @@ function damageSum(rows){
 function packetLine(g,row){
   const {m,from,to,attack,direct,hit}=row
   const extra=[orderEffects(m),m.redirected!=null?'替'+orderSeatLabel(g,m.redirected)+'承受':'',hit?.nether&&'幽冥之界 · 灾厄 +'+hit.nether].filter(Boolean).join(' · ')
-  const impact=[m.dmg&&'伤害 '+attack,direct&&'直接失血 '+direct,extra,hit?.blocked&&'挡下 '+hit.blocked,hit?.wuppy&&'瓦皮挡 '+hit.wuppy,hit?.pet&&'奥斯提挡 '+hit.pet,hit?.buffered&&'缓冲 '+hit.buffered,hit?.coated&&'附毒 '+hit.coated].filter(Boolean).join(' · ')
+  const impact=[m.dmg&&'伤害 '+attack,direct&&'直接失血 '+direct,extra,hit?.blocked&&'挡下 '+hit.blocked,hit?.wuppy&&'瓦皮挡 '+hit.wuppy,hit?.pet&&'奥斯提挡 '+hit.pet,hit?.buffered&&'缓冲 '+hit.buffered,hit?.rod&&'钨合金棍减免 '+hit.rod,hit?.boot&&'发条靴 +'+hit.boot,hit?.drill&&'手钻 · 易伤 '+hit.drill,hit?.coated&&'附毒 '+hit.coated].filter(Boolean).join(' · ')
   const formula=attackFormula(g,row)
   return `<p class="packet-line"><b>${originLabel(m)}</b>　${orderSeatLabel(g,from)} → ${orderSeatLabel(g,to)}　${impact}${formula&&formula!==String(attack)?'<small>'+formula+'</small>':''}</p>`
 }
@@ -7792,7 +8881,8 @@ function hitReview(hits,recorded,names){
   return (hits||[]).filter(h=>h.value).map(h=>{
     const label=h.card||h.orb||h.gear||h.foul?originLabel(h,recorded):'攻击'
     const actor=names?esc(names[h.id])+' · ':''
-    return actor+label+' '+(h.times>1?h.value/h.times+'×'+h.times+'＝':'')+h.value+(h.blocked?'（挡下 '+h.blocked+'）':'')+(h.wuppy?'（瓦皮挡 '+h.wuppy+'）':'')+(h.coated?'（附毒 '+h.coated+'）':'')+(h.nether?'（幽冥之界 · 灾厄 +'+h.nether+'）':'')
+    const raw=h.value-(h.boot||0)
+    return actor+label+' '+(h.times>1?raw/h.times+'×'+h.times+'＝':'')+raw+(h.boot?'（发条靴 +'+h.boot+'）':'')+(h.drill?'（手钻 · 易伤 '+h.drill+'）':'')+(h.blocked?'（挡下 '+h.blocked+'）':'')+(h.wuppy?'（瓦皮挡 '+h.wuppy+'）':'')+(h.rod?'（钨合金棍减免 '+h.rod+'）':'')+(h.coated?'（附毒 '+h.coated+'）':'')+(h.nether?'（幽冥之界 · 灾厄 +'+h.nether+'）':'')
   }).join('、')
 }
 
@@ -7829,10 +8919,10 @@ function rowEffect(g,row,showTarget){
   const {attack,direct,hit,m}=row
   const title=showTarget?(m.redirected!=null?orderSeatLabel(g,m.redirected)+' → '+orderSeatLabel(g,row.to)+'拦截':orderSeatLabel(g,row.to))+'　':''
   const damage=attackFormula(g,row)
-  const extra=[orderEffects(m),hit?.wuppy&&'瓦皮挡 '+hit.wuppy,direct&&'直接失血 '+direct,hit?.blocked&&'挡下 '+hit.blocked,hit?.pet&&'奥斯提挡 '+hit.pet,hit?.buffered&&'缓冲 '+hit.buffered].filter(Boolean)
+  const extra=[orderEffects(m),hit?.wuppy&&'瓦皮挡 '+hit.wuppy,direct&&'直接失血 '+direct,hit?.blocked&&'挡下 '+hit.blocked,hit?.pet&&'奥斯提挡 '+hit.pet,hit?.buffered&&'缓冲 '+hit.buffered,hit?.rod&&'钨合金棍减免 '+hit.rod,hit?.boot&&'发条靴 +'+hit.boot,hit?.drill&&'手钻 · 易伤 '+hit.drill].filter(Boolean)
   if(hit?.nether)extra.push('幽冥之界 · 灾厄 +'+hit.nether)
-  if(hit?.blocked&&hit.value>hit.blocked+(hit.wuppy||0)+(hit.pet||0)+(hit.buffered||0))
-    extra.push('穿透 '+(hit.value-hit.blocked-(hit.wuppy||0)-(hit.pet||0)-(hit.buffered||0)))
+  if(hit?.blocked&&hit.value>hit.blocked+(hit.wuppy||0)+(hit.pet||0)+(hit.buffered||0)+(hit.rod||0))
+    extra.push('穿透 '+(hit.value-hit.blocked-(hit.wuppy||0)-(hit.pet||0)-(hit.buffered||0)-(hit.rod||0)))
   return `<span class="order-effect">${title}${damage?'<strong>'+(damage===String(attack)?'伤害 ':'')+damage+'</strong>':''}${extra.map(x=>'<span>'+x+'</span>').join('')}</span>`
 }
 function playRows(g,p,plays,rows){
@@ -7954,13 +9044,15 @@ function bindRecordSearch(layers,loadOlder){
 
 
 
+
 function equipment(p){
   const s=schools[p.school],items=[...p.relics,...(p.trip?.items||[])]
   const rows=items.map(id=>{
     const gear=relics[id]||travelGoods[id]
     if(!gear)return ''
+    const progress=relicCounter(p,id)
     const hp=id==='WUPPY'?' · 剩余 '+(p.kit?.wuppy||0)+' 生命':''
-    return '<div>'+art(gear.art)+'<p><b>'+esc(gear.name)+hp+'</b><br>'+esc(gear.desc||gear.text)+'</p></div>'
+    return '<div>'+art(gear.art)+'<p><b>'+esc(gear.name)+hp+(progress?' · '+esc(progress):'')+'</b><br>'+esc(gear.desc||gear.text)+'</p></div>'
   }).join('')
   return `<section class="gear-history"><h4>持有遗物 · ${items.length+Number(!!s.relic)}</h4>
     ${s.relic?'<div>'+icon('trophy',24)+'<p><b>'+esc(s.relic)+' · 起始</b><br>'+esc(s.perk.replace(s.relic+' · ',''))+'</p></div>':''}
@@ -9280,7 +10372,158 @@ function suggestions(pack,p){
 }
 
 ;
+// core/relic-ai
+
+
+
+
+// Scores are in approximate points of useful health or tempo. Do not price
+// a one-off pickup a second time when bidding it away in a trade. This
+// evaluation reads the seat's own deck and public mode, never rivals' hands.
+function relicValue(g,p,id,level=1,loss=false){
+  const x=relicBook[id]
+  if(!x||id==='CIRCLET')return 0
+  const deck=p.deck.map(k=>g.catalog?.cards[k]).filter(Boolean)
+  const n=Math.max(1,deck.length)
+  const count=f=>deck.filter(f).length
+  const hits=count(c=>c.type==='攻击'),skills=count(c=>c.type==='技能'),powers=count(c=>c.ability)
+  const cheap=count(c=>c.cost<=1&&!c.unplayable),guards=count(c=>c.guard)
+  const allies=g.rules.format==='duo',many=['chaos','trio','duo','raid','siege'].includes(g.rules.format)
+  const hp=p.hp||p.max,urgent=hp<p.max*.36||hp<=p.incoming.reduce((n,m)=>n+(m.dmg||0),0)-p.guard+6
+  const pressure=urgent?1.55:1
+  const bottles=p.trip?.potions.length||0
+  const fast=Math.min(1,(cheap+count(c=>c.energy||c.draw))/n)
+  const attacks=Math.min(1,hits*2/n),defense=Math.min(1,guards*2.5/n)
+  const powersPerFight=Math.min(3,powers)
+  const aoe=many?1.4:1
+  const potions=!!g.rules.journey||!!bottles
+  const future=g.series?.bout?1:0
+  const immediate=loss?0:1
+  const nextFight=future*(urgent?.55:1)
+  const shopping=g.rules.journey?(future?1:.55):0
+  const engine=fast*attacks,blockRate=Math.min(1,skills*1.8/n)
+  const newCard=g.rules.journey||g.rules.growth?1:0
+  const repeated=count(c=>c.times>1||c.shiv||c.shivs)
+  const stock=p.visit?.side||p.visit
+  const priceCut=stock?.path==='shop'?Math.min(12,Math.max(0,p.kit.gold-(x.price||0))/32):0
+  const fifth=id=>p.relicState?.[id]||0
+  const strike=count(c=>c.name.includes('打击'))
+  const exhaust=count(c=>c.exile||c.ethereal||c.exhaust||c.shivs)
+  const upgradeable=type=>count(c=>c.type===type&&!c.up&&c.upgrade&&c.upgrade!==c.id)
+  const heal=n=>Math.min(n,p.max-hp)*pressure
+  const oneOff={
+    WAR_PAINT:5*Math.min(2,upgradeable('技能')),WHETSTONE:5*Math.min(2,upgradeable('攻击')),
+    STRAWBERRY:7*pressure+2,PEAR:10*pressure+2,MANGO:14*pressure+2,LEES_WAFFLE:7+heal(40),
+    OLD_COIN:shopping*17,DOLLYS_MIRROR:8+Math.min(8,count(c=>c.enchant||c.up||c.rarity==='稀有')*2),
+    CAULDRON:potions?9+3*(potionLimit(p)-bottles):6,ORRERY:20*newCard+4,
+    GNARLED_HAMMER:Math.min(3,hits)*4+Math.min(repeated,3)*3,PUNCH_DAGGER:hits?7+fast*4+Math.min(5,repeated*3):0,
+    KIFUDA:Math.min(3,cheap+1)*4*pressure,ROYAL_STAMP:(nextFight?8:4)+fast*3
+  }
+  if(Object.hasOwn(oneOff,id))return immediate*oneOff[id]
+  const open={
+    EXERCISE_MAT:6,BAG_OF_PREPARATION:8,FENCING_MANUAL:13,BLOOD_VIAL:0,BAG_OF_MARBLES:10*attacks,
+    ODDLY_SMOOTH_STONE:4+7*defense,GORGET:10,DATA_DISK:12,LANTERN:8,RED_MASK:9*aoe,
+    FESTIVE_POPPER:9*aoe,VAJRA:6*attacks+Math.min(6,repeated*2),BRONZE_SCALES:11,ANCHOR:10,
+    SYMBIOTIC_VIRUS:10,TWISTED_FUNNEL:10*aoe,STONE_CRACKER:7,PETRIFIED_TOAD:12,
+    FUNERARY_MASK:7,AKABEKO:9+(repeated?5:0),OCARINA:6,BIG_HAT:9,ORANGE_DOUGH:9,
+    VEXING_PUZZLEBOX:7,POWER_CELL:Math.min(2,count(c=>c.cost===0))*4,GAMBLING_CHIP:9,BELLOWS:17,
+    RINGING_TRIANGLE:4,SLING_OF_COURAGE:6*attacks,BIZARRE_LAMP:6,TOOLBOX:7,NINJA_SCROLL:12,
+    RUNIC_CAPACITOR:9,VENERABLE_TEA_SET:shopping*7,PANTOGRAPH:0
+  }
+  if(Object.hasOwn(open,id))return nextFight*open[id]
+  const atRound={CANDELABRA:[2,10],HORN_CLEAT:[2,14],CHANDELIER:[3,14],SPARKLING_ROUGE:[3,11],CAPTAINS_WHEEL:[3,18],STONE_CALENDAR:[7,21]}
+  if(atRound[id]){
+    const [round,score]=atRound[id]
+    return score*(g.round<round?(round===7?Math.max(.2,1-(round-g.round)*.14):1):nextFight*.74)
+  }
+  const values={
+    BOOK_OF_FIVE_RINGS:(4+fifth(id)*1.7)*newCard,JUZU_BRACELET:shopping*2,HAPPY_FLOWER:6+fifth(id),
+    SNECKO_SKULL:count(c=>c.venom||c.code==='涂毒')*4,PENDULUM:5+fifth(id)*1.5,STRIKE_DUMMY:Math.min(15,strike*3),
+    CENTENNIAL_PUZZLE:8,REGAL_PILLOW:shopping*9,AMETHYST_AUBERGINE:shopping*(many?3:1),
+    RED_SKULL:attacks*(hp<=p.max/2?16:9),POTION_BELT:shopping*(bottles>=2?10:4),MEAL_TICKET:shopping*6,
+    BONE_FLUTE:count(c=>c.osty)*4,BOOK_REPAIR_KNIFE:many?3:0,WHITTLING_KNIFE:fast*9,NUNCHAKU:attacks*(4+fifth(id)*.5),
+    LASTING_CANDY:future*6,REGALITE:count(c=>c.forge||c.create||c.shivs||c.code?.includes('仆从'))*3,
+    BOWLER_HAT:shopping*10,GREMLIN_HORN:many?7:0,ORICHALCUM:pressure*(14-8*defense),TINY_MAILBOX:shopping*9,
+    LETTER_OPENER:blockRate*fast*11*aoe,MINIATURE_CANNON:Math.min(16,count(c=>c.type==='攻击'&&c.up)*3+(hasRelic(p,'MOLTEN_EGG')?6:0)),
+    PARRYING_SHIELD:defense*11,LUCKY_FYSH:newCard*shopping*7,GALACTIC_DUST:Math.min(12,count(c=>c.starCost||c.xStars)*3+fifth(id)*.4),
+    MERCURY_HOURGLASS:11*aoe,PERMAFROST:powers?7*pressure:1,ETERNAL_FEATHER:shopping*Math.min(12,n*.6),
+    RIPPLE_BASIN:9-6*attacks,PLANISPHERE:shopping*6,REPTILE_TRINKET:potions?attacks*(bottles?10:5):0,
+    ORNAMENTAL_FAN:engine*8*pressure,PAPER_PHROG:attacks*Math.min(15,count(c=>c.vulnerable)*5),
+    VAMBRACE:Math.min(18,Math.max(0,...deck.map(c=>c.guard||0)))*pressure,SELF_FORMING_CLAY:pressure*13,
+    JOSS_PAPER:Math.min(10,exhaust*2),PEN_NIB:attacks*(5+fifth(id)),TINGSHA:Math.min(14,count(c=>c.discard||c.sly)*4),
+    KUSARIGAMA:engine*11,GOLD_PLATED_CABLES:12,TUNING_FORK:blockRate*(4+fifth(id)*.6),UNCEASING_TOP:fast*12,
+    UNSETTLING_LAMP:Math.min(15,count(c=>c.vulnerable||c.weak||c.strDown||c.venom||c.doom)*5),
+    BOOKMARK:Math.min(10,count(c=>c.keep)*4),ICE_CREAM:5+count(c=>c.cost>=2||c.xCost)*1.5,
+    FROZEN_EGG:4*newCard,RAZOR_TOOTH:Math.min(15,(upgradeable('攻击')+upgradeable('技能'))*1.9),
+    CHARONS_ASHES:Math.min(16,exhaust*3)*aoe,TWINE:count(c=>c.shoot)?11:1,STURDY_CLAMP:defense*13,
+    GIRYA:shopping*future*Math.max(0,3-fifth(id))*3,ART_OF_WAR:9-5*attacks,MEAT_ON_THE_BONE:0,
+    MUMMIFIED_HAND:powersPerFight*5,RAINBOW_RING:Math.min(1,powers)*fast*blockRate*attacks*12,
+    BEATING_REMNANT:(many?18:12)*(hp<20?.45:1),POCKETWATCH:15-6*fast,
+    DEMON_TONGUE:4+count(c=>c.pay||c.selfDamage)*4,EMOTION_CHIP:12,SHURIKEN:engine*13,
+    CONDUCTORS_BATON:Math.min(12,count(c=>/[哇啾叽]/.test(c.code))*2),RUINED_HELMET:count(c=>c.power||c.tempPower)?11:2,
+    CLOAK_CLASP:pressure*10,LUNAR_PASTRY:count(c=>c.starCost||c.xStars)?9:2,GAME_PIECE:powersPerFight*4,
+    TOXIC_EGG:8*newCard,MOLTEN_EGG:8*newCard,WHITE_BEAST_STATUE:future*8,WHITE_STAR:future*5,
+    PAPER_KRANE:Math.min(16,count(c=>c.weak)*6),TOUGH_BANDAGES:Math.min(16,count(c=>c.discard||c.sly)*4),
+    FERTILIZER:Math.min(15,count(c=>/悲伤/.test(c.text))*4),METRONOME:count(c=>c.channel||/充能球|生成.*球/.test(c.text))>=2?15:4,
+    KUNAI:engine*defense*13,LIZARD_TAIL:fifth(id)?0:Math.min(32,p.max*.4)*pressure,
+    HELICAL_DART:Math.min(10,count(c=>c.shivs||c.shiv)*4),IVORY_TILE:Math.min(14,count(c=>c.cost>=3)*5),
+    PRAYER_WHEEL:future*7,MINI_REGENT:count(c=>c.starCost||c.xStars)?12:1,
+    THE_COURIER:shopping*8+priceCut*.5,TUNGSTEN_ROD:pressure*(many?16:12),SHOVEL:shopping*10,
+    INTIMIDATING_HELMET:Math.min(16,count(c=>c.cost>=2)*4),UNDYING_SIGIL:count(c=>c.doom)?2:0,
+    MEMBERSHIP_CARD:shopping*12+priceCut,CHEMICAL_X:Math.min(18,count(c=>c.xCost)*9),
+    SCREAMING_FLAGON:fast*fast*13,GHOST_SEED:exhaust>1?6:2,MINIATURE_TENT:shopping*(hasRelic(p,'SHOVEL')?15:8),
+    DRAGON_FRUIT:shopping*9,LAVA_LAMP:future*2,BURNING_STICKS:Math.min(10,count(c=>c.type==='技能'&&c.exile)*4),
+    BRIMSTONE:attacks*(repeated?13:7)-(many&&!allies?7:2),MYSTIC_LIGHTER:Math.min(23,count(c=>c.enchant&&c.type==='攻击'||c.code==='墨影之刃')*10),
+    THE_ABACUS:fast*10,VITRUVIAN_MINION:Math.min(20,count(c=>c.code?.includes('仆从'))*7),
+    WING_CHARM:8*newCard,DINGY_RUG:5*newCard,BELT_BUCKLE:defense*(bottles?5:13),BREAD:future?8:6
+  }
+  return Math.min(40,Math.max(0,values[id]||0))
+}
+
+function prizeVialValue(g,p,key){
+  const b=travelGoods[key],low=p.hp>0&&p.hp<p.max*.4
+  if(b.passive)return 30
+  if(b.id==='BLOOD_POTION')return low?23:9
+  if(b.id==='GHOST_IN_A_JAR')return 17
+  if(b.id==='ESSENCE_OF_DARKNESS'&&!p.kit.slots)return 0
+  if(b.id==='SOLDIERS_STEW')return Math.min(20,p.deck.filter(k=>g.catalog.cards[k].code.includes('打击')).length*4)
+  return (b.power||0)*3+(b.guard||0)*(low?1.4:.8)+(b.draw||0)*2+(b.energy||0)*4+
+    (b.hit?.dmg||0)*.6+(b.rarity==='稀有'?11:b.rarity==='罕见'?7:4)+(b.role?2:0)
+}
+function prizeBot(g,p,level=1){
+  const item=p.prizes[0],cards=g.catalog.cards
+  const roll=roadRoll(g,354+p.prizes.length,p.id+1)
+  const rank=id=>{
+    if(item.kind==='bottles')return prizeVialValue(g,p,id)
+    const c=cards[id]
+    const energy=1+Math.max(0,c.cost||0)
+    if(item.enchant==='动量'||item.enchant==='锋利'){
+      return (c.times||1)*(c.all?1.4:1)*(c.exile&&item.enchant==='动量'?0:10)/energy
+    }
+    if(item.enchant==='伶俐')return (c.unplayable?0:(c.exile?3:8)+(c.draw||0))/energy
+    if(c.unplayable||c.pool==='诅咒')return -50
+    const defend=(c.guard||0)*(p.hp>0&&p.hp<p.max*.4?1.5:.85)
+    const strike=(c.hit||0)*(c.times||1)+(c.venom||0)*2+(c.doom||0)*.9+(c.weak||0)*3
+    return (defend+strike+(c.energy||0)*5+(c.power||0)*5+(c.draw||0)*3+5)/energy+
+      (c.ability?3:0)+(c.up?2:0)+(c.enchant?3:0)+(c.rarity==='稀有'?4:0)
+  }
+  const choices=item.ids.map((id,index)=>({index,rank:rank(id)+roll([5,3,1][level])}))
+    .sort((a,b)=>b.rank-a.rank)
+  const skip={type:'prize',index:-1},best=choices[0]
+  if(!best||best.rank<=0)return skip
+  if(item.kind==='bottles'&&p.trip.potions.length>=potionLimit(p)){
+    const weakest=p.trip.potions.map((id,index)=>({index,rank:rank(id)})).sort((a,b)=>a.rank-b.rank)[0]
+    if(best.rank>weakest.rank+[6,3,1][level])return {type:'drop-vial',index:weakest.index}
+    return skip
+  }
+  if(item.kind==='cards'&&best.rank<4+Number(p.deck.length>=16)*level)return skip
+  return {type:'prize',index:best.index}
+}
+
+;
 // core/journey-ai
+
+
 
 
 
@@ -9311,9 +10554,12 @@ function roadPlanner(g,p,level,assist){
     return Math.min(25,(stats+support+6)/cost+(c.rarity==='稀有'?3:0)+(c.up?2:0)-role+bonus(c)*.75)
   }
   const gear=(id,loss=false)=>{
+    if(relicBook[id])return relicValue(g,p,id,level,loss)
     const item=travelGoods[id]||{}
     const strength=hits.length>=4?8:4
     const scores={
+      THE_BOOT:3+Math.min(8,hits.filter(c=>c.times>1).length*3),HAND_DRILL:7,DREAM_CATCHER:7,
+      MAW_BANK:p.trip.bankSpent?0:5,DARKSTONE_PERIAPT:3,
       WUPPY:0,THUMBSCREW:5+hits.filter(c=>c.times>1).length*5,
       MR_STRUGGLES:Math.min(26,(g.round+2)*pace),DAUGHTER_OF_THE_WIND:Math.min(14,hits.length*2),BING_BONG:pace*1.6,
       TORMENTOUS_COLLAR:loss?0:9,OBSIDIAN_VICE:pace*2,CHOSEN_CHEESE:1,
@@ -9321,8 +10567,7 @@ function roadPlanner(g,p,level,assist){
       FAKE_SNECKO_EYE:deck.reduce((n,c)=>n+c.cost-1.5,0),FAKE_STRIKE_DUMMY:hits.filter(c=>c.name.includes('打击')).length*1.7,
       FAKE_ANCHOR:loss?0:need?6:3,FAKE_HAPPY_FLOWER:pace>=5?3:0,FAKE_VENERABLE_TEA_SET:pace>2?3:0,
       FAKE_ORICHALCUM:7,FAKE_LEES_WAFFLE:loss?0:Math.min(p.max-p.hp,Math.ceil(p.max*.1))*hpWeight,
-      FAKE_BLOOD_VIAL:loss?0:1,FAKE_MERCHANTS_RUG:0,pass:Math.min(14,pace*2),flower:pace>2?5:1,
-      whet:pace*3.5,heart:loss?0:16*hpWeight,shroud:pace*3.6,lens:pace*3,bell:2,briar:pace*2,wing:pace*2,core:pace*3,tower:3,
+      FAKE_BLOOD_VIAL:loss?0:1,FAKE_MERCHANTS_RUG:0,
       FOUL_POTION:4
     }
     if(item?.potion&&!item.foul){
@@ -9373,7 +10618,16 @@ function roadPlanner(g,p,level,assist){
     if(o.hp<0&&p.hp+o.hp<=need+2)return -90
     let value=(gain+(o.hp||0)+(o.max||0))*hpWeight+(o.power||0)*8+(o.dex||0)*6+
       (o.energy||0)*5+(o.guard||0)*.9+(o.draw||0)*2+((o.gold||0)-(o.price||0))*(pace>=3?.05:.025)
+    if(!p.visit?.auto&&!p.visit?.basket.length){
+      const entry=o.path==='shop'&&hasRelic(p,'MEAL_TICKET')?15:
+        o.path==='event'&&hasRelic(p,'PLANISPHERE')?5:o.path==='fire'&&hasRelic(p,'ETERNAL_FEATHER')?3*Math.floor(p.deck.length/5):0
+      value+=Math.min(entry,Math.max(0,p.max-p.hp-gain))*hpWeight
+    }
     if(o.item)value+=gear(o.item)
+    if(o.relic)value+=gear(o.relic)
+    if(o.loot)value+=(o.loot-1)*10
+    if(o.bottles)value+=o.bottles*4
+    if(s==='polish')value+=Math.min(2,deck.filter(c=>!c.up&&c.upgrade).length)*5
     if(o.payBottle)value-=gear(o.payBottle)
     if(o.trade)value-=gear(o.trade,true)
     if(o.receive)value+=gear(o.receive)
@@ -9389,9 +10643,14 @@ function roadPlanner(g,p,level,assist){
     if(s==='divine')value+=o.flips*4.7
     if(s==='reflect')value+=Math.min(4,deck.filter(c=>!c.up).length)*3
     if(s==='shatter')value+=deck.some(c=>c.rarity==='先古')?10:0
+    if(s==='oldRelic')value+=g.series?13:8
     if(s==='offerrelic')value+=23
     if(s==='offerpotion'||s==='offergold')value+=13
     if(s==='courier')value+=10
+    if(s==='dig')value+=g.series?12:7
+    if(s==='train')value+=g.series?7+Math.min(6,hits.length):0
+    if(s==='rest'&&p.trip.items.includes('DREAM_CATCHER'))value+=7
+    if(s==='rest'&&hasRelic(p,'TINY_MAILBOX'))value+=p.trip.potions.length<potionLimit(p)?8:3
     if(s==='torture')value-=5
     if(s==='cash')value+=5
     if(o.challenge)value+=s==='throw'?hits.length>=4&&p.hp>need+8?29:4:12
@@ -9421,28 +10680,31 @@ function extraChoice(g,p,brain,level,roll){
     const basket=[...side.basket,index]
     const reason=journeyReason(p,{...side,basket})
     if(reason&&reason!=='还需选择一张牌')continue
-    let score=brain.rate(o)
+    const price=shelfPrice(side,index)
+    let score=brain.rate({...o,price})
     if(shop){
       if(o.special==='remove'){
         const best=brain.ranked(o)[0]
         if(!best||best.rank<=0)continue
-        score=best.rank-o.price*.025
+        score=best.rank-price*.025
       }else if(o.item){
         const item=travelGoods[o.item]
         const lasting=!item.potion&&g.series
-        const cost=(brain.urgent?.018:p.kit.gold>=300?.02:.03)*o.price
+        const cost=(brain.urgent?.018:p.kit.gold>=300?.02:.03)*price
         score=brain.gear(o.item)*(lasting?1.3:1)-cost
-        if(o.item==='pass')score=g.series&&!brain.urgent?6:0
-        if(o.item==='flower')score=(g.series?10:5)-cost
+        if(o.item==='MEMBERSHIP_CARD'||o.item==='THE_COURIER'){
+          // Prefer buying discounts before the rest of the basket.
+          const saving=o.item==='MEMBERSHIP_CARD'?.5:.2
+          score+=Math.min(7,Math.max(0,p.kit.gold-price)*saving*.03)
+        }
         if(item.guard&&brain.need)score+=3
       }
     }else{
-      if(o.relic)score+=brain.gear(o.relic)
       if(o.special==='colorless')score+=5
       if(o.challenge){
         const payoff=o.challenge.reward
         const attainable=p.deck.filter(k=>g.catalog.cards[k].type==='攻击').length*5+6
-        score=(payoff.relic?13:payoff.power?11:Math.min(p.max-p.hp,payoff.heal||0))*
+        score=(payoff.relic||payoff.special==='relic'?13+(payoff.bottles?5:0):payoff.power?11:Math.min(p.max-p.hp,payoff.heal||0))*
           Math.min(1,attainable/o.challenge.goal)
       }
     }
@@ -9457,7 +10719,7 @@ function travelBot(g,p,level,assist=false){
   if(v.bottle&&!v.picked&&!v.left&&(p.bot||assist)){
     if(vialSpace(p)>0)return {type:'take-vial'}
     const held=p.trip.potions.map((id,index)=>({index,score:brain.gear(id)})).sort((a,b)=>a.score-b.score)
-    if(held.length===2&&brain.gear(v.bottle)>held[0].score+[5,2,1][level])
+    if(held.length===potionLimit(p)&&brain.gear(v.bottle)>held[0].score+[5,2,1][level])
       return {type:'drop-vial',index:held[0].index}
     return {type:'leave-vial'}
   }
@@ -9492,18 +10754,25 @@ function travelBot(g,p,level,assist=false){
       if(v.auto&&(!top||top.rank<=0))return {type:'skip'}
       if(top&&(v.targets.length<(o.need||1)||p.bot&&top.rank>1))return {type:'target',index:top.index}
     }
-    if(p.bot&&level>0&&v.basket.length<3&&(v.path==='shop'||main.special==='fake')){
-      const extras=v.options.map((a,index)=>({a,index})).filter(({a,index})=>a.path===v.path&&!a.disabled&&!v.basket.includes(index)&&
-        (main.special==='fake'?a.special==='fake':travelGoods[a.item]?.potion||main.special==='cash'&&a.item)&&
-        !journeyReason(p,{...v,basket:[...v.basket,index]}))
-        .sort((a,b)=>brain.rate(b.a)-brain.rate(a.a))
-      if(extras.length&&brain.rate(extras[0].a)>1)return {type:'pick',index:extras[0].index}
+    if(p.bot&&(v.path==='shop'||main.special==='fake'||v.path==='fire'&&hasRelic(p,'MINIATURE_TENT'))){
+      const extras=[]
+      for(const [index,a] of v.options.entries()){
+        if(a.path!==v.path||a.disabled||v.basket.includes(index)||a.targets&&o)continue
+        if(main.special==='fake'&&a.special!=='fake')continue
+        const problem=journeyReason(p,{...v,basket:[...v.basket,index]})
+        if(problem&&problem!=='还需选择一张牌')continue
+        const price=shelfPrice(v,index)
+        const score=brain.rate({...a,price})+(v.path==='shop'&&g.series?price*.02:0)
+        if(score>0)extras.push({index,score:score+roll([5,2,1][level])})
+      }
+      extras.sort((a,b)=>b.score-a.score)
+      if(extras.length)return {type:'pick',index:extras[0].index}
     }
     return {type:journeyReason(p)?'skip':'end'}
   }
   const camp=v.auto&&v.path==='fire'
   const scores=v.options.map((o,index)=>{
-    if(o.disabled||o.price>journeyFunds(p,{...v,path:o.path}))return null
+    if(o.disabled||o.requires!=null||o.price>journeyFunds(p,{...v,path:o.path}))return null
     const perk=roadBonuses[g.stop.bonus]
     // Discounts already change the displayed price. Spring benefits every
     // path. Only compare the conditional benefit of the other two routes.
@@ -9581,6 +10850,7 @@ function travelBottle(g,p,danger,forecast){
 
 
 
+
 // Use one public position for targeting and forecasting in every format.
 // Copy only known fields, never spread an opposing fighter with private
 // hands, offers, RNG, requests, pile, discard and reserve into the search.
@@ -9590,9 +10860,9 @@ function botTable(g,me){
     const partner=t.team===me.team,hidden=!partner&&g.rules.mode==='echo'
     const v=hidden?revealedFoe(g,t):t
     const {id,team,hp,max,guard,power,dex,energy,charge,soul,thorns,venom,poisoner,
-      weak,frail,vulnerable,incoming,stats,relics,trait,trip,lock,school}=v
+      weak,frail,vulnerable,incoming,stats,relics,relicState,trait,trip,lock,school}=v
     const open={id,team,hp,max,guard,power,dex,energy,charge,soul,thorns,venom,poisoner,
-      weak,frail,vulnerable,incoming,stats,relics,trait,trip,lock,school,
+      weak,frail,vulnerable,incoming,stats,relics,relicState,trait,trip,lock,school,
       hand:[],pile:[],bin:[],spent:[],deck:[],kit:kitView(v),
       burden:0,passiveLoss:0,played:hidden?[]:v.played,moves:hidden?[]:v.moves}
     if(partner&&g.rules.format==='duo')Object.assign(open,{handCount:t.hand.length,stock:t.pile.length+t.bin.length,
@@ -9624,7 +10894,7 @@ function meleeImpact(g,t,packets,penalty=0){
 
 function keepBlock(t,first){
   if(first||t.kit?.powers.壁垒||t.kit?.round.holdGuard)return Infinity
-  return (t.trait==='retain'?5:0)+(t.relics.includes('tower')?8:0)
+  return (t.trait==='retain'?5:0)+(t.relics.includes('STURDY_CLAMP')?10:0)
 }
 
 // Resolve only the *previous* wave in Echo. A target that can still put
@@ -9636,7 +10906,14 @@ function echoLanding(g,t,inbound,fatigue){
     x=meleeImpact(g,{...t,guard:t.guard+5*Math.min(t.energy,3)},inbound)
     uncertain=true
   }
-  const hp=Math.max(0,t.hp-x.lose-fatigue)
+  const {hp,tail,fairy}=waveHealth(t,x.lose,fatigue)
+  // The next wave must not revive a seat with the resource just consumed.
+  if(tail)t={...t,relicState:{...t.relicState,LIZARD_TAIL:1}}
+  if(fairy){
+    let count=fairy/Math.ceil(t.max*.3)
+    const potions=t.trip.potions.filter(id=>id!=='FAIRY_IN_A_BOTTLE'||count--<=0)
+    t={...t,trip:{...t.trip,potions}}
+  }
   const kit=t.kit&&{...t.kit,round:{},buffer:x.buffer,doom:x.doom,
     osty:t.kit.osty-x.pet,wuppy:(t.kit.wuppy||0)-x.wuppy,
     intangible:Math.max(0,t.kit.intangible-1),amplify:Math.max(x.amplify,t.kit.amplify-1,0)}
@@ -9657,14 +10934,17 @@ function reflectedAt(t,x,id){
 function leadingSource(t,x,packets){
   const damage=new Map()
   const add=(id,n)=>{if(id!=null&&id!==t.id&&n>0)damage.set(id,(damage.get(id)||0)+n)}
-  for(const h of x.hits)add(h.id,h.value-h.blocked-(h.buffered||0)-(h.pet||0)-(h.wuppy||0)+(h.coated||0))
+  for(const h of x.hits)add(h.id,h.value-h.blocked-(h.buffered||0)-(h.pet||0)-(h.wuppy||0)-(h.rod||0))
   if(x.poison){
-    add(t.poisoner,t.venom)
-    for(const m of packets)add(m.from,m.poison)
+    const stacks=t.venom+packets.reduce((n,m)=>n+(m.poison||0),0)+x.hits.reduce((n,h)=>n+(h.coated||0),0)
+    const share=(x.poisonLoss??x.poison)/(stacks||1)
+    add(t.poisoner,t.venom*share)
+    for(const m of packets)if(m.poison)add(m.from,m.poison*share)
+    for(const h of x.hits)if(h.coated)add(h.id,h.coated*share)
   }
   if(x.capLimit)for(const [id,n] of damage)damage.set(id,Math.min(n,x.capLimit))
   for(const m of packets){
-    if(m.direct&&!x.bufferedDirect)add(m.from,t.kit?.intangible?1:m.direct)
+    if(m.direct&&!x.bufferedDirect)add(m.from,(t.kit?.intangible?1:m.direct)*(1-(x.rodDirect||0)/(x.direct||1)))
     if(x.executed&&(m.doom||m.immediateDoom||m.execute&&t.hp<=m.execute))add(m.from,m.doom||t.hp)
   }
   let best=0,leader=null
@@ -9776,7 +11056,7 @@ function meleePlan(g,p,foes,level,rng,plan){
       const buffer=(before.buffer||0)-(x.buffer||0)
       const poison=Math.max(0,x.stacks-before.stacks)
       let value=net*(1+.28*(plan.attack-1))+pet*.58+buffer*2.6+Math.min(10,poison*.9)*plan.dot
-      const killed=x.lose>=t.hp
+      const killed=x.lose>=t.hp&&!hasRescue(t)
       if(killed){
         const winner=leadingSource(t,x,wave)
         const claim=winner===p.id
@@ -9796,8 +11076,8 @@ function meleePlan(g,p,foes,level,rng,plan){
       }
       score+=value*priority*(uncertain?.35:1)
     }
-    const hp=q.hp-self.lose-reflected-fatigue
-    score-=reflected*reserve
+    const {hp,reflect,tail,fairy}=waveHealth(q,self.lose,fatigue,reflected)
+    score-=reflect*reserve+(tail+fairy)*.4
     // A delayed strike from a fallen attacker is cancelled. A simultaneous
     // trade still scores, but prefer a line that leaves us in the game.
     return {score:score-(hp<=0?10000:0),after:self}
@@ -9807,6 +11087,7 @@ function meleePlan(g,p,foes,level,rng,plan){
 
 ;
 // core/duo-ai
+
 
 
 
@@ -9907,31 +11188,30 @@ function duoPlan(g,p,foes,mate,level,rng,plan){
     if(friend)players[friend.id]=friend
     const sim={...g,players}
     const me=duoImpact(sim,q),ally=friend&&duoImpact(sim,friend)
-    const health=(t,x)=>t.hp-x.lose-fatigue
-    let own=health(q,me),partner=friend?health(friend,ally):0
+    let returned=0,allyReturned=0
     const enemies=targets.map(({t,landing,response})=>{
       const raw=duoImpact(sim,t)
       const packets=echo?raw.next:relay?raw.inbound.concat(raw.next):raw.inbound
       const x=echo||relay?meleeImpact(sim,landing,packets):raw
       if(!echo&&!relay){
-        own-=reflectedAt(t,x,p.id)
-        if(friend)partner-=reflectedAt(t,x,friend.id)
+        returned+=reflectedAt(t,x,p.id)
+        if(friend)allyReturned+=reflectedAt(t,x,friend.id)
       }
-      let hp=landing.hp-x.lose-(echo?0:fatigue)
-      if(!relay){
-        hp-=reflectedAt(q,me,t.id)
-        if(friend)hp-=reflectedAt(friend,ally,t.id)
-      }
+      const reflect=relay?0:reflectedAt(q,me,t.id)+(friend?reflectedAt(friend,ally,t.id):0)
+      const {hp,lose,tail,fairy}=waveHealth(landing,x.lose,echo?0:fatigue,reflect)
       // A queued hit can still meet fresh block. Test a plausible reply
       // only on lethal lines, without reading a single opposing card.
       let surviving=hp
       if(response&&hp<=0&&landing.hp>0){
         const guarded=meleeImpact(sim,{...landing,guard:landing.guard+response},packets)
-        surviving+=x.lose-guarded.lose
+        surviving=waveHealth(landing,guarded.lose,echo?0:fatigue,reflect).hp
       }
-      return {x,hp,surviving}
+      return {x,hp,surviving,lose,spent:tail+fairy}
     })
-    return {me,ally,friend,own,partner,enemies,value,early}
+    const mine=waveHealth(q,me.lose,fatigue,returned)
+    const theirs=friend&&waveHealth(friend,ally.lose,fatigue,allyReturned)
+    const spent=mine.tail+mine.fairy+(friend?theirs.tail+theirs.fairy:0)
+    return {me,ally,friend,own:mine.hp,partner:theirs?.hp||0,enemies,value,early,spent}
   }
   const before=position(p)
   const risk=before.own<=p.max*.25||!!mate&&before.partner<=mate.max*.25
@@ -9950,7 +11230,7 @@ function duoPlan(g,p,foes,mate,level,rng,plan){
   function evaluatePlan(q){
     if(q===p)return {score:0,after:p.kit&&before.me}
     const now=position(q)
-    let score=now.value+now.early+safety(p,before.own,now.own,before.me,now.me)
+    let score=now.value+now.early+1.8*(before.spent-now.spent)+safety(p,before.own,now.own,before.me,now.me)
     if(mate){
       score+=safety(mate,before.partner,now.partner,before.ally,now.ally)
       if(mate.kit)score+=((now.friend.kit.osty-now.ally.pet)-(mate.kit.osty-before.ally.pet))*.85+
@@ -9959,7 +11239,7 @@ function duoPlan(g,p,foes,mate,level,rng,plan){
     for(const [i,{t,attention,landing,pressure}] of targets.entries()){
       const b=before.enemies[i],a=now.enemies[i]
       if(!landing.hp||b.surviving<=0&&a.surviving<=0)continue
-      const dealt=Math.max(0,b.hp)-Math.max(0,a.hp)
+      const dealt=a.lose-b.lose+.3*(a.spent-b.spent)
       const finish=e=>e.hp>0?0:e.surviving>0?[9,5,4][level]:echo||relay?22:32
       let value=dealt*pressure+(a.x.stacks-b.x.stacks)*1.45*plan.dot+
         ((a.x.pet||0)-(b.x.pet||0)+(a.x.wuppy||0)-(b.x.wuppy||0))*.73+
@@ -9994,16 +11274,13 @@ function duoPlan(g,p,foes,mate,level,rng,plan){
 
 
 
+
+
 function chooseDraft(g,p,rng,level,hint) {
   const {cards}=gamePack(g)
   const plan=botPlan(g,p,level)
   if(g.phase==='boon'){
-    const values={whet:5,heart:p.hp<25?10:4,shroud:5,bell:2,lens:3.5,briar:4,wing:6,core:p.hp<p.max-8?5.5:3,tower:p.trait==='retain'?4:2}
-    values.whet*=plan.attack
-    values.briar*=plan.block+plan.adapt*plan.threat.chain*.45
-    values.shroud*=plan.block
-    values.lens*=plan.setup
-    const ranked=p.choices.map((k,index)=>({index,score:values[k]+random(rng)*(level===2?2:5)}))
+    const ranked=p.choices.map((k,index)=>({index,score:relicValue(g,p,k,level)+random(rng)*[6,2.5,.8][level]}))
     return {type:'pick',index:ranked.sort((a,b)=>b.score-a.score)[0].index}
   }
   const reward=g.phase==='reward'
@@ -10139,7 +11416,8 @@ function evaluate(g,p,q,ctx,draws) {
     risk=tactics.risk
     after=result.after
   }else{
-    const pressure=Math.max(0,danger.damage-(danger.direct||0)-(danger.shield-p.guard)+potential)
+    const oldGuard=endGuard(p,passiveGuard(p))
+    const pressure=Math.max(0,danger.damage-(danger.direct||0)-(danger.shield-p.guard-oldGuard)+potential)
     const limit=g.rules.cap?Math.ceil(q.max*g.rules.cap/100):Infinity
     const before=Math.min(limit,pressure+danger.poison)
     const counter=danger.inbound.length&&q.moves.some((m,i)=>i>=p.moves.length&&(m.weak||m.sap||m.strDown))
@@ -10147,17 +11425,19 @@ function evaluate(g,p,q,ctx,draws) {
     const attack=x=>x.damage-(x.direct||0)-x.penalty
     const expected=projected?Math.max(0,pressure-attack(danger)+attack(projected)):pressure
     risk=q.hp<=before+hpLoss(g)+4
-    const guardValue=q.guard+(q.kit?passiveGuard(q)-passiveGuard(p):0)
+    const guardValue=q.guard+endGuard(q,passiveGuard(q))
     const covered=before-Math.min(limit,Math.max(0,expected-guardValue)+danger.poison)
     score+=covered*(risk?1.8:(expert&&!danger.inbound.length?.93:1.02)*plan.block)
-    const retain=first?16:((q.trait==='retain'?5:0)+(q.relics.includes('tower')?8:0))
-    score+=Math.min(retain,Math.max(0,q.guard-expected))*(first?.64:.54)*plan.block
+    const retain=first?16:((q.trait==='retain'?5:0)+(q.relics.includes('STURDY_CLAMP')?10:0))
+    score+=Math.min(retain,Math.max(0,guardValue-expected))*(first?.64:.54)*plan.block
     score+=Math.min(q.thorns,12)*(expected?1:.28)
     score+=(q.hp-p.hp)*(risk?1.5:.9)
-    if(expert&&risk&&q.hp>Math.min(limit,Math.max(0,expected-q.guard-(q.kit?.osty||0))+danger.poison)+hpLoss(g))score+=15
-    if(danger.lose+hpLoss(g)>=p.hp&&q!==p){
+    if(expert&&risk&&q.hp>Math.min(limit,Math.max(0,expected-guardValue-(q.kit?.osty||0))+danger.poison)+hpLoss(g))score+=15
+    if(q!==p&&danger.lose+hpLoss(g)>=p.hp){
       const response=projected||preview({...g,players:g.players.map(t=>t.id===q.id?q:t)},q)
-      if(response.lose+hpLoss(g)<q.hp)score+=120
+      const old=waveHealth(p,danger.lose,hpLoss(g)),now=waveHealth(q,response.lose,hpLoss(g))
+      if(!old.hp&&now.hp)score+=120
+      else if((old.tail||old.fairy)&&now.hp&&!now.tail&&!now.fairy)score+=25
     }
   }
   const setup=risk?Math.min(1,plan.setup):plan.setup
@@ -10168,7 +11448,7 @@ function evaluate(g,p,q,ctx,draws) {
   score+=(q.charge-p.charge)*1.1+(q.soul-p.soul)*.95
   score+=(q.next-p.next)*5+(p.venom-q.venom)*1.4+(p.weak&&!q.weak?4:0)
   score+=draws*(q.energy>0?(expert?3.35:2.2):.76)
-  if(q.relics.includes('bell')&&q.energy)score+=3
+  if(q.relics.includes('ICE_CREAM')&&q.energy)score+=Math.min(10,q.energy*3)
   if(q.kit){
     score+=weakenValue(g,p,q,ctx)
     score+=storedValue(q.kit,risk,after)-storedValue(p.kit,risk,tactics?.exposed)
@@ -10226,7 +11506,7 @@ function evaluate(g,p,q,ctx,draws) {
     const maximum=g.rules.cap?Math.ceil(t.max*g.rules.cap/100):Infinity
     const remaining=t.hp-(t.kit?.doom||0)-doom-direct-Math.min(pending,maximum)
     const kill=Math.max(0,Math.min(maximum,remaining)+guard-incoming-allyPoison)
-    if(remaining<=0&&(doom||direct))score+=12
+    if(remaining<=0&&(doom||direct)&&!hasRescue(t))score+=12
     if(remaining<=0||allyPoison>=remaining||!kill)continue
     const focus=.12*(1-t.hp/t.max)
     const marked=g.focus?.[p.team]===t.id
@@ -10239,13 +11519,13 @@ function evaluate(g,p,q,ctx,draws) {
       const reflected=reflectedAt(t,outcome,p.id)
       if(reflected){
         score-=reflected
-        if(reflected>=q.hp)score-=150
+        if(reflected>=q.hp&&!hasRescue(q))score-=150
       }
-      hits=Math.max(0,hits-outcome.buffered-outcome.pet*.4-outcome.wuppy*.4)
+      hits=Math.max(0,hits-(outcome.rod||0)-outcome.buffered-outcome.pet*.4-outcome.wuppy*.4)
     }
     score+=Math.min(kill,hits)*(1+focus+(marked?.55:0))*plan.attack+Math.min(kill,venom)*plan.dot
     score+=Math.min(venom*1.2,12)*plan.dot
-    if(kill&&(dmg+venom>=kill||venom+allyPoison>=remaining)&&maximum>=remaining)score+=clash?14:4
+    if(kill&&(dmg+venom>=kill||venom+allyPoison>=remaining)&&maximum>=remaining)score+=hasRescue(t)?3:clash?14:4
   }
   for(const mate of mates){
     // Allies also keep their hands private, including passive hand damage.
@@ -10299,6 +11579,7 @@ function botAction(g,id,override,hint) {
   const p=g.players[id], level=override??p.level
   const base=(g.seed+Math.imul(id+1,314159)+g.round*121)>>>0
   const rng={seed:(base+Math.imul(p.rev+1,491))>>>0}
+  if((g.phase==='break'||g.stop?.gifts)&&p.prizes?.length)return prizeBot(g,p,level)
   if(g.phase==='break')return {type:'end'}
   if(g.phase==='journey')return travelBot(g,p,level,!!hint)
   if(g.phase!=='play')return chooseDraft(g,p,rng,level,hint)
@@ -10321,7 +11602,7 @@ function botAction(g,id,override,hint) {
   if(thirsty&&hint?.index==null){
     const index=travelBottle(g,p,danger,preview)
     if(index!==-1){
-      const vial=potionBook[p.trip.potions[index]]
+      const vial=travelGoods[p.trip.potions[index]]
       if(!vial?.enemy)return {type:'drink',index}
       const hit=vial.hit
       const score=t=>{
@@ -10621,6 +11902,8 @@ function advance(g,now,speed=1,delegated=()=>false){
 
 
 
+
+
 const stopArt={
   event:'<path d="M20 2 36 19 20 38 4 19Z"/><path d="M14 15c0-8 13-8 13-1 0 6-7 5-7 10M20 29v.4" stroke-width="3.5"/>',
   fire:'<path d="m5 35 29-7M6 28l29 7M17 26C4 22 11 10 14 9c-1 4 2 5 2 5s6-6 4-12c16 12 13 20 4 24 3-5-2-8-2-8s-1 5-5 8Z"/>',
@@ -10638,7 +11921,7 @@ function nextStop(g){
 }
 // The shop can reserve space before checkout. Read the belt's capacity
 // without that reservation and keep pending bottles out of the held count.
-const vialCapacity=p=>p.trip.potions.length+vialSpace({...p,visit:null})
+const vialCapacity=p=>checkoutCapacity(p)
 function pendingVials(p){
   const shop=p.visit?.side||p.visit
   if(shop?.path!=='shop')return []
@@ -10651,6 +11934,7 @@ function potionBar(g,p){
   const slot=(id,i)=>{
     const reserved=pending[i-potions.length]
     if(!id&&reserved)return `<span class="vial-empty vial-reserved" title="${esc(reserved.name)} · 结账后放入">预留</span>`
+    if(!id&&i>=potionLimit(p))return '<span class="vial-empty vial-reserved" title="买下药水腰带后解锁">待扩</span>'
     if(!id)return `<span class="vial-empty" title="空药水栏">${travelIcon('potion',17)}</span>`
     const item=travelGoods[id],name=esc(item.name.slice(0,2))
     if(atStop)return `<span class="vial-held vial-${id}" title="${esc(item.name+' · '+item.text)}">${travelIcon('potion',18)}${name}${item.foul?' ×'+foul:''}</span>`
@@ -10709,11 +11993,12 @@ function bagPanel(g){
   const p=g.players[g.me],t=p.trip
   const can=g.phase==='play'&&isActive(g,p)&&!hasChoice(p)&&!p.owing
   const v=p.visit,atStop=g.phase==='journey'
-  const drop=can||atStop&&isActive(g,p)&&v&&(!v.committed||v.bottle&&!v.picked&&!v.left)
+  const drop=can||p.prizes?.[0]?.kind==='bottles'||atStop&&isActive(g,p)&&v&&(!v.committed||v.bottle&&!v.picked&&!v.left)
   const gear=(id,i)=>{
     const item=travelGoods[id]||relics[id]
+    const progress=relicCounter(p,id)
     const blocked=can&&item.potion?bottleReason(p,item):''
-    return `<div class="bag-row">${art(item.art)}<div><b>${item.name}${item.foul?' ×'+t.foul+'（单独携带）':''}${id==='WUPPY'?' · 剩余生命 '+(p.kit.wuppy||0):''}</b><p>${item.text||item.desc}${blocked&&!item.passive?' · '+esc(blocked):''}</p></div>
+    return `<div class="bag-row">${art(item.art)}<div><b>${item.name}${progress?' · '+progress:''}${item.foul?' ×'+t.foul+'（单独携带）':''}${id==='WUPPY'?' · 剩余生命 '+(p.kit.wuppy||0):''}</b><p>${item.text||item.desc}${blocked&&!item.passive?' · '+esc(blocked):''}</p></div>
       ${item.potion?`<div class="vial-actions">${can?btn('drink',item.passive?'自动触发':item.foul?'全场伤害':item.enemy?'投掷':'使用','secondary',`data-i="${i}" ${blocked?'disabled':''}`):''}
         ${drop?btn('ask-drop','丢弃','text-btn',`data-i="${i}" data-value="${esc(item.name)}" aria-label="丢弃一瓶${esc(item.name)}"`):''}</div>`:''}</div>`
   }
@@ -10771,7 +12056,8 @@ function roadBook(interval,school,canPractice=false,auto=false){
   return `<div class="road-book"><p>${interval?auto?'选牌、问号房、商店和火堆随机穿插。前 3 站能遇到药水，前 5 站能遇到遗物。药水要点「捡起」，满栏先丢一瓶。短事件跨幕抽取。完整事件可在「自选路线」或人机首站练习体验。':'每站随机出现一个问号事件和一位先古，也可以去火堆或商店。':'当前为仅对战。开局时选择「随机遭遇」或「自选路线」开启旅途。'}选择地点查看选项，点牌名看效果。卡牌详情里的资料获取途径供参考，本局使用以下对战规则。</p>
     ${[1,2,3].map(act).join('')}</div>`
 }
-function routeOption(p,o,i,v=p.visit){
+function routeOption(g,p,o,i,v=p.visit){
+  if(o.requires!=null&&(!v.basket.includes(o.requires)||!p.relics.includes('THE_COURIER')&&!v.basket.some(n=>v.options[n].item==='THE_COURIER')))return ''
   const selected=v.basket.includes(i),shop=v.path==='shop'||o.special==='fake'
   const result=o.replace?.[1]||o.add?.[0]||o.into
   const image=cards[result]?.art??travelGoods[o.item]?.art
@@ -10779,8 +12065,9 @@ function routeOption(p,o,i,v=p.visit){
   const disabled=blocked&&blocked!=='还需选择一张牌'
   const mark=selected?icon('check',18):disabled?icon('lock',15):''
   const head=`<span class="road-icon">${image!=null?art(image):o.special==='upgrade'?travelIcon('hammer',31):icon(({rest:'heart',remove:'close',transform:'swap',rare:'deck',relic:'trophy'})[o.special]||(o.challenge?'swords':o.gold>0?'plus':'flame'),26)}</span>`
-  const body=`${head}<span class="road-info">${o.kind?'<small>'+esc(o.kind)+'</small>':''}<strong>${esc(o.label)}</strong>
-    ${o.price?'<b class="road-price">'+o.price+' 金</b>':''}<span>${esc(o.text)}</span>
+  const timing=relicTiming(g,o.item||o.relic||o.receive)
+  const body=`${head}<span class="road-info">${o.kind?'<small>'+(o.requires!=null?'补货 · ':'')+esc(o.exclusive?'商店专属':o.kind)+'</small>':''}<strong>${esc(o.label)}</strong>${timing?'<small class="timing-note">'+timing+'</small>':''}
+    ${o.price?'<b class="road-price">'+shelfPrice(v,i)+' 金</b>':''}<span>${esc(o.text)}</span>
     ${disabled?'<em>'+esc(blocked==='药水栏已满'?'药水已满，点顶栏药水可丢弃':blocked)+'</em>':''}</span><i>${mark}</i>`
   const links=[...new Set([...(o.add||[]),o.replace?.[1],o.into,o.special==='cross'&&o.remove[0]].filter(Boolean))]
   return `<article class="road-option${selected?' selected':''}${disabled?' unavailable':''}">
@@ -10877,7 +12164,7 @@ function roadFind(g,p){
     return `<div class="held-vial"><span><b>${esc(b.name)}</b> · ${esc(b.text)}</span>${btn('ask-drop','丢弃','text-btn',`data-i="${i}" data-value="${esc(b.name)}" aria-label="丢弃已有的${esc(b.name)}"`)}</div>`
   }).join('')
   if(v.picked||v.left)return '<aside class="road-find found-done">'+travelIcon('potion',23)+(v.picked?'已捡起':'已放弃')+'「'+esc(item.name)+'」</aside>'
-  const note=full?p.trip.potions.length>=vialCapacity(p)?'先丢弃一瓶，再捡起':'空位已为购物预留':'离站未捡则放弃'
+  const note=full?p.trip.potions.length>=potionLimit(p)?'先丢弃一瓶，再捡起':'空位已为购物预留':'离站未捡则放弃'
   return `<aside class="road-find" aria-label="药水掉落">
     <div class="find-main">${travelIcon('potion',34)}<div><small>${item.rarity}${item.role?' · 角色专属':''}</small><b>${esc(item.name)}</b><p>${esc(item.text)}</p></div></div>
     ${held&&full?'<div class="held-vials">'+held+'</div>':''}
@@ -10888,19 +12175,21 @@ function campScreen(g,p,start,stats){
   const v=p.visit,o=v.options[v.basket[0]],target=journeyTarget(v)
   const key=target?.targets[v.targets[0]],why=journeyReason(p)
   const pending=p.incoming.reduce((sum,m)=>sum+packetDamage(p,m),0)
-  const status=key?'锻造「'+cards[key].name+'」':o?.special==='rest'?o.text:target?'选择 1 张牌升级':'选择休息或锻造'
+  const tent=hasRelic(p,'MINIATURE_TENT')
+  const status=target&&!key?'选择 1 张牌升级':tent?v.basket.map(i=>v.options[i].label).join('、')||'可多选':
+    key?'锻造「'+cards[key].name+'」':o?.special==='rest'?o.text:o?.label||'选择火堆行动'
   return start+`<main class="road-content road-camp" data-path="fire">
     <div class="road-head"><div><h2>火堆 <small>第 ${g.round} 轮结束</small></h2>
       ${pending?'<p><b>下轮来袭 '+pending+'，可用格挡抵消。</b></p>':''}</div>${stats}</div>
     ${roadFind(g,p)}
     <section class="road-scene">
-      <div class="camp-heading">${travelIcon('fire',44)}<p>${esc(g.stop.text)}</p></div>
-      <div class="road-grid camp-choices">${v.options.map((option,i)=>routeOption(p,option,i)).join('')}</div>
+      <div class="camp-heading">${travelIcon('fire',44)}<p>${tent?'微型帐篷 · 可多选，再点取消':v.options.length>2?'选择一项火堆行动':esc(g.stop.text)}</p></div>
+      <div class="road-grid camp-choices">${v.options.map((option,i)=>routeOption(g,p,option,i)).join('')}</div>
       ${target?routeTargets(v,target):''}
     </section>
   </main>
   <footer class="road-actions"><div><p aria-live="polite">${esc(status)}</p>
-    ${btn('skip',v.picked?'跳过其余':'跳过本次','secondary')}${btn('end','确认'+(o?o.label:'选择'),'primary',why?'disabled':'')}</div></footer></section>`
+    ${btn('skip',v.picked?'跳过其余':'跳过本次','secondary')}${btn('end','确认'+(o&&!tent?o.label:'选择'),'primary',why?'disabled':'')}</div></footer></section>`
 }
 function sharedStop(g,p,start,stats,key,cardsView,refresh){
   const v=p.visit,s=v.side,shop=s.path==='shop',o=v.options[0]
@@ -10913,10 +12202,11 @@ function sharedStop(g,p,start,stats,key,cardsView,refresh){
     deleted&&'移除「'+cards[deleted].name+'」',purge&&!deleted&&'请选择要移除的牌'].filter(Boolean)
   const button=goods.length?shop?'确认 · '+price+' 金':'确认选择':key?shop?'加入牌组':'确认移除':'确认选择'
   const choices=`<section class="road-scene quick-options">
-    <h3>${travelIcon(s.path,24)}${shop?'商店':esc(event.name)}<small>${shop?cash+' 金 · 遗物限购 1 件':'任选一项'}</small></h3>
+    <h3>${travelIcon(s.path,24)}${shop?'商店':esc(event.name)}<small>${shop?cash+' 金 · 可多选':'任选一项'}</small></h3>
     ${shop?'':'<p>'+esc(event.text)+'</p>'}
+    ${v.arrival?'<p class="road-up">到站回复 '+v.arrival+' 生命</p>':''}
     ${event?.options.some(a=>a.challenge)?'<p class="challenge-note">挑战计算随后两轮的命中，按格挡前伤害累计。</p>':''}
-    <div class="road-grid${shop?' stock':''}">${s.options.map((option,i)=>routeOption(p,option,i,s)).join('')}</div>
+    <div class="road-grid${shop?' stock':''}">${s.options.map((option,i)=>routeOption(g,p,option,i,s)).join('')}</div>
   </section>`
   const primary=`<section class="road-scene quick-main">
     <h3>${icon('deck',22)}${shop?'免费选牌':'免费删牌'}<small>可跳过</small></h3>
@@ -10948,6 +12238,35 @@ function automaticScreen(g,p,start,stats){
   <footer class="road-actions"><div><p aria-live="polite">${key?(remove?'将移除':'已选')+'「'+esc(cards[key].name)+'」':'还未选牌'} · 第 ${g.round+1} 轮继续</p>
     ${btn('skip',v.picked?'跳过其余':'跳过本次','secondary')}${btn('end',label,'primary',journeyReason(p)?'disabled':'')}</div></footer></section>`
 }
+function prizeScreen(g,p,top){
+  const q=p.prizes[0],source=prizeSource(q.source),batch=p.prizes.filter(item=>item.source===q.source).length
+  const bottles=q.kind==='bottles',full=bottles&&p.trip.potions.length>=potionLimit(p)
+  const action=bottles?'捡起':q.kind==='cards'?'选取':q.enchant?'附魔':'复制'
+  const choices=q.ids.map((key,i)=>{
+    const item=bottles?travelGoods[key]:cards[key]
+    const result=q.enchant?cards[enchantKey(key,q.enchant)]:null
+    const body=`${art(item.art)}<span><strong>${esc(item.name)}</strong>
+       ${bottles?'<small>'+esc(item.text)+'</small>':targetEffect(item,result,false)}
+       ${full||q.enchant?'':'<b class="road-price">'+action+'</b>'}</span>`
+    return btn('prize',body,'road-option road-target',`data-i="${i}" ${full?'disabled':''}`)
+  }).join('')
+  const held=bottles?vialIds(p).map((id,index)=>{
+    const item=travelGoods[id]
+    return `<div class="held-vial"><span><b>${esc(item.name)}</b> · ${esc(item.text)}</span>
+      ${btn('ask-drop','丢弃','text-btn',`data-i="${index}" data-value="${esc(item.name)}"`)}</div>`
+  }).join(''):''
+  const summary=bottles?'药水 '+p.trip.potions.length+' / '+potionLimit(p)+(full?' · 先丢弃再捡起':' · 可逐瓶捡起'):
+    q.kind==='cards'?'本次选一张 · 还剩 '+batch+' 次':q.enchant?'还可附魔 '+q.left+' 张':'选择一张牌复制'
+  return `<section class="screen interior road-screen">${top}
+    <main class="road-content gift-stop">
+      <div class="road-head"><div><h2>${esc(source.name)} <small>${source.event?'旅途奖励':'遗物奖励'}</small></h2><p>${esc(source.desc)}</p></div>
+        ${btn('deck',icon('deck',17)+'我的牌组 '+p.deck.length,'text-btn')}</div>
+      ${held?'<section class="road-scene"><h3>已携带</h3><div class="held-vials">'+held+'</div></section>':''}
+      <section class="road-scene"><h3>${summary}</h3><div class="road-grid">${choices}</div></section>
+    </main>
+    <footer class="road-actions"><div><p>点选即生效</p>${btn('prize',q.kind==='cards'?'跳过本次':'放弃剩余','secondary','data-i="-1"')}</div></footer>
+  </section>`
+}
 function travelScreen(g,p,top){
   const v=p.visit,stop=g.stop,alive=g.players.filter(x=>x.hp>0)
   const ready=alive.filter(x=>x.lock).length
@@ -10959,16 +12278,18 @@ function travelScreen(g,p,top){
     ${g.last?btn('resolved',icon('note',16)+'最近结算','text-btn'):''}
     ${showReady?'<span>'+ready+' / '+alive.length+' 已确认</span>':''}</div>`
   const camp=v?.auto&&v.path==='fire'
-  if(locked)return start+`<main class="road-wait">${travelIcon(v?.side?.path||'fire',60)}<h2>${!p.hp?'观战中':!v?.basket.length&&!v?.side?.basket.length?'已略过据点':'已确认 · '+(camp?v.options[v.basket[0]].label:stop.title||roadNames[v.path])}</h2>
+  if(locked)return start+`<main class="road-wait">${travelIcon(v?.side?.path||'fire',60)}<h2>${!p.hp?'观战中':stop.gifts?'等待领取奖励':!v?.basket.length&&!v?.side?.basket.length?'已略过据点':'已确认 · '+(camp?v.options[v.basket[0]].label:stop.title||roadNames[v.path])}</h2>
     <p>等待 ${alive.filter(x=>!x.lock).map(x=>esc(x.name)).join('、')} 选择完毕后，进入第 ${g.round+1} 轮。</p>${stats}</main></section>`
   if(camp)return campScreen(g,p,start,stats)
   if(stop.auto)return automaticScreen(g,p,start,stats)
   const bonus=roadBonuses[stop.bonus]
   const event=encounters.find(e=>e.id===v.event),ancient=encounters.find(e=>e.id===stop.ancient)
   const main=v.options[v.basket[0]],shop=v.path==='shop'||main?.special==='fake',price=journeyPrice(v),balance=journeyFunds(p,v)
-  const rooms={event,ancient,fire:{name:'火堆'},
-    shop:{name:'商店',text:'可多选，再点取消。新牌放入抽牌堆顶。'+(p.trip.items.includes('pass')?'会员卡已生效，标价已减半。':'')+(v.treasure?'购物时交付藏宝图，获得 600 金币。':'')}}
+  const rooms={event,ancient,fire:{name:'火堆',text:hasRelic(p,'MINIATURE_TENT')?'微型帐篷 · 可多选，再点取消':''},
+    shop:{name:'商店',text:'可多选，再点取消。新牌放入抽牌堆顶。'+(hasRelic(p,'MEMBERSHIP_CARD')?'会员卡已生效，标价已减半。':'')+(v.treasure?'购物时交付藏宝图，获得 600 金币。':'')}}
   const room=rooms[v.path],target=journeyTarget(v),why=journeyReason(p)
+  const healOnArrival=Math.min(p.max-p.hp,v.path==='shop'&&hasRelic(p,'MEAL_TICKET')?15:
+    v.path==='event'&&hasRelic(p,'PLANISPHERE')?5:v.path==='fire'&&hasRelic(p,'ETERNAL_FEATHER')?Math.floor(p.deck.length/5)*3:0)
   const hints={event:event.name,fire:p.trip.rested===stop.act?'本幕已休息':'休息 · 锻造',shop:p.kit.gold+v.treasure+' 金可用',ancient:p.trip.blessed===stop.act?'本幕已领':ancient.name}
   const pending=p.incoming.reduce((s,m)=>s+packetDamage(p,m),0)
   const settled=[...(g.prior||[]),g.last].filter(f=>f?.round===g.round).flatMap(f=>f.events).filter(e=>e.id===p.id)
@@ -10984,9 +12305,9 @@ function travelScreen(g,p,top){
     <nav aria-label="选择据点路线">${Object.entries(roadNames).map(([key,name])=>
       btn('path',travelIcon(key)+'<span>'+name+'<small>'+esc(hints[key])+'</small></span>','road-path',`aria-pressed="${v.path===key}" data-value="${key}" ${v.committed?'disabled':''}`)).join('')}</nav>
     <section class="road-scene">
-      <h2>${esc(room.name)}</h2>${room.text?'<p>'+esc(room.text)+'</p>':''}
+      <h2>${esc(room.name)}${healOnArrival?'<small>到站可回 '+healOnArrival+' 生命</small>':''}</h2>${room.text?'<p>'+esc(room.text)+'</p>':''}
       ${v.path==='event'&&event.options.some(o=>o.challenge)?'<p class="challenge-note">挑战按接下来两轮实际命中的伤害累计，计入在途攻击，按格挡前计算。</p>':''}
-      <div class="road-grid${shop?' stock':''}">${v.options.map((o,i)=>o.path===v.path&&(!v.committed||main===o)?routeOption(p,o,i):'').join('')}</div>
+      <div class="road-grid${shop?' stock':''}">${v.options.map((o,i)=>o.path===v.path&&(!v.committed||main===o)?routeOption(g,p,o,i):'').join('')}</div>
       ${activityPanel(v,main,p)}
       ${roadFind(g,p)}
       ${target?routeTargets(v,target):''}
@@ -11002,20 +12323,15 @@ function travelScreen(g,p,top){
 
 
 
+
 // The board and a single speculative cast must agree on the starting HP.
 // Exact projections are only present when all opponents have committed.
 function forecastHealth(g,p,live){
   const project=g.projection?.[p.id]
-  const fatigue=project?.fatigue??(g.active===null?hpLoss(g):0)
-  if(!project&&p.hp&&p.trip?.potions?.includes('FAIRY_IN_A_BOTTLE')&&live.lose+fatigue>=p.hp){
-    const restore=Math.ceil(p.max*.3)
-    const tick=live.lose>=p.hp?Math.min(restore,fatigue):0
-    const second=tick===restore&&p.trip.potions.filter(id=>id==='FAIRY_IN_A_BOTTLE').length>1
-    return {fatigue,lose:p.hp+tick,hp:second?restore:restore-tick,fairy:restore*(second?2:1)}
-  }
-  const lose=project?.lose??Math.min(p.hp,live.lose+fatigue)
-  const hp=project?.hp??Math.max(0,p.hp-lose)
-  return {fatigue,lose,hp}
+  if(project)return {fatigue:project.fatigue||0,lose:project.lose,hp:project.hp}
+  const x=waveHealth(p,live.lose,g.active===null?hpLoss(g):0)
+  return {fatigue:x.fatigue,lose:x.lose,hp:x.hp,...(x.tail?{tail:x.tail}:{}),
+    ...(x.fairy?{fairy:x.fairy}:{}),...(x.rod?{rod:(live.rod||0)+x.rod}:{})}
 }
 
 // Look at one member of a group without changing who the card actually hits.
@@ -11158,7 +12474,7 @@ function dragForecast(g,index,to){
       if(uncertain||exact&&(exact.lose!==prior.lose||exact.shield!==prior.shield||exact.reflect||exact.killHeal)||
         g.active===null&&hpLoss(g))continue
       const {id,hp:life,max}=defender
-      const hp=life-prior.lose,after=response.players[id].hp-later.lose
+      const hp=waveHealth(defender,prior.lose).hp,after=waveHealth(response.players[id],later.lose).hp
       ;(result.defenses??=[]).push({id,life,max,hp,after,totals:{attack:to,shield:later.shield,lose:later.lose}})
     }
   }
@@ -11178,7 +12494,8 @@ function dragForecast(g,index,to){
     projection.attack!==before.damage-(before.direct||0)-before.penalty||projection.killHeal||
     projection.reflect||projection.fatigue))result.partial=true
   if(projection&&projection.shield!==before.shield)delete result.blocked
-  const remaining=Math.max(0,Math.min(receiver.max,hp+receiver.hp-t.hp+before.lose-after.lose))
+  const remaining=hasRescue(receiver)?waveHealth(receiver,after.lose,g.active===null?hpLoss(g):0).hp:
+    Math.max(0,Math.min(receiver.max,hp+receiver.hp-t.hp+before.lose-after.lose))
   if(!result.partial&&(!enemy||g.rules.mode==='clash')){
     result.totals={attack:after.damage-(after.direct||0)-after.penalty,shield:after.shield,lose:after.lose}
     if(!enemy&&after.extraBlocked>before.extraBlocked)result.extraBlocked=after.extraBlocked-before.extraBlocked
@@ -11268,6 +12585,7 @@ function aimDetails(g,t,aim){
 
 
 
+
 const sum=(arr,k)=>arr.reduce((s,x)=>s+(x[k]||0),0)
 const ratio=(p)=>Math.max(0,100*p.hp/p.max)
 const group=(g,p)=>p.team===g.players[g.me].team
@@ -11289,15 +12607,17 @@ function forecastOf(g,p){
   const hidden=concealed(g,p)
   const attack=project?.attack??Math.max(0,live.damage-(live.direct||0)-live.penalty)
   const data=project||live
-  const {fatigue,lose,hp,fairy}=forecastHealth(g,p,live)
+  const health=forecastHealth(g,p,live)
   const incoming=attack+data.poison+directAmount(data)+data.penalty
-  return {...live,...data,attack,hidden,lose,hp,incoming,fatigue,reflect:data.reflect||0,...(fairy?{fairy}:{})}
+  return {...live,...data,attack,hidden,incoming,reflect:data.reflect||0,...health}
 }
 const directAmount=x=>(x.direct||0)+(x.bufferedDirect||0)
 function mitigationNotes(x,compact=false){
   const notes=[]
   if(x.extraBlocked)notes.push('集火额外抵挡 '+x.extraBlocked)
   if(x.buffered)notes.push('缓冲抵消 '+x.buffered)
+  if(x.rod)notes.push('钨合金棍减免 '+x.rod)
+  if(x.tail)notes.push('蜥蜴尾巴回复 '+x.tail)
   if(x.fairy)notes.push('瓶中精灵回复 '+x.fairy)
   if(x.capSaved)notes.push('上限减免 '+x.capSaved+'（封顶 '+x.capLimit+'）')
   if(x.executed)notes.push(executionNote(x,compact))
@@ -11433,7 +12753,7 @@ function publicCounters(g,p,orders){
 }
 function statuses(p,counters){
   const cut=sum(counters,'strDown')+sum(counters,'sap')
-  const power=cut?p.power+'→'+Math.max(-50,p.power-cut):p.power
+  const raw=p.power+skullPower(p),power=cut?raw+'→'+Math.max(-50,raw-cut):raw
   return [[power,'力量'],[p.frail,'脆弱'],[p.dex,'敏捷'],[p.venom,'中毒'],[p.thorns,'反震'],[p.charge,'电荷'],[p.soul,'魂火'],[p.next,'预备']].filter(x=>x[0])
 }
 // Read pending effects from the same public orders as the field. In Echo the
@@ -11508,7 +12828,7 @@ function info(g,id){
     ${x.penalty?'<p>滞留在手中的牌将造成 '+x.penalty+' 伤害，已计入预计掉血。</p>':''}
     ${incoming.length?'<h4>本轮收到的攻击与援护</h4>'+incoming.map(a=>packetLine(g,a)).join(''):''}
     ${statuses(p,counters).map(([v,k])=>`<p><b>${k} × ${v}</b>　${glossary.find(x=>x[0].includes(k))?.[1]??'下轮额外获得能量。'}</p>`).join('')}
-    ${p.relics.map(k=>relicCard(k)).join('')}
+    ${p.relics.map(k=>relicCard(k,'',0,p)).join('')}
     ${p.id===g.me?btn('deck',icon('deck')+'查看我的牌组','secondary wide'):''}
     </div>`
 }
@@ -11808,7 +13128,7 @@ function cardReward(g,p){
 function boon(g,p){
   return `<div class="selection blessings">
     <h2>${p.lock||!p.hp?'等待其他玩家选择':'选择一件遗物'}</h2><p>持续到本场结束 · 下一轮为第 ${g.round+1} 轮</p>
-    <div class="boons">${p.offer.map((id,i)=>relicCard(id,'pick',i)).join('')}</div>
+    <div class="boons">${p.offer.map((id,i)=>relicCard(id,'pick',i,p,false,g)).join('')}</div>
     ${btn('deck',icon('deck')+'查看牌组','text-btn')}</div>`
 }
 // Tapping a card should give the same comparison as dragging it across the
@@ -12007,7 +13327,7 @@ function receivedSummary(hits,round,names){
   const parts=[]
   for(const hit of hits){
     const text=hitReview([hit]),last=parts.at(-1)
-    const simple=!hit.blocked&&!hit.times&&!hit.wuppy&&!hit.pet&&!hit.buffered&&!hit.coated&&!hit.nether
+    const simple=!hit.blocked&&!hit.times&&!hit.wuppy&&!hit.pet&&!hit.buffered&&!hit.rod&&!hit.boot&&!hit.drill&&!hit.coated&&!hit.nether
     if(simple&&last?.simple&&last.text===text)last.count++
     else parts.push({text,simple,count:1})
   }
@@ -12119,6 +13439,7 @@ function choiceOverlay(p){
 function board(g,pref,select,room,filter){
   const me=g.me,p=g.players[me],can=isActive(g,p)
   const top=header(g,pref,room)
+  if(can&&p.prizes?.length&&(g.phase==='break'||g.stop?.gifts))return prizeScreen(g,p,top)
   if(g.phase==='break')return intermission(g,p,top)
   if(g.phase==='journey')return travelScreen(g,p,top)
   if(g.phase==='reward')return `<section class="screen interior choosing">${top}${cardReward(g,p)}</section>`
@@ -12176,7 +13497,8 @@ function board(g,pref,select,room,filter){
           const why=blocked?` title="${esc(msg)}" aria-description="${esc(msg)}"`:''
           return card(k,'card',`data-i="${i}" data-key="${k}" aria-disabled="${!!msg}"`+why,
             (msg?'unavailable ':discarding?'discarding ':picking?'hold-option ':'')+(held===i?'held ':'')+(i===select?'chosen':''),
-            pref.keys&&i<9?String(i+1):'',blocked?blockedLabel(msg):liveText(g,p,cards[k],i),cardExpense(p,cards[k]))
+            pref.keys&&i<9?String(i+1):'',blocked?blockedLabel(msg):liveText(g,p,cards[k],i),cardExpense(p,cards[k]),
+            p.kit?.counters.ghostSeed&&['打击','防御'].includes(cards[k].code)&&!cards[k].ethereal)
         }).join('')||watchRelay(g,orders)||`<p class="empty">${!p.hp?'观战中':p.lock?'等待下一轮…':'手牌已出完'}</p>`}
         </div>
         <div class="actions${canHold?' reservable':''}">
@@ -12207,6 +13529,7 @@ function intermission(g,me,top){
       <h1>第 ${g.series.bout} 局结束</h1>
       ${scoreboard(g)}
       <div class="bout-record">${falls||'<p>本局无人倒下。</p>'}${fallLink(g)}</div>
+      ${g.last?.eliteLoot?.[me.id]?'<p class="bout-goal">精英奖励 · '+esc(g.last.eliteLoot[me.id])+'</p>':''}
       <p>保留构筑和旅途收获，回满生命、重置战斗状态。</p>
       <div class="ready-list">${g.players.map(p=>`<span class="${p.lock?'ready':''}">${esc(p.name)}${p.id===me.id?'（我）':''} · ${p.lock?'已就绪':'未就绪'}</span>`).join('')}</div>
       <p class="ready-count">${ready} / ${g.players.length} 人就绪 · 全员确认后开始第 ${g.series.bout+1} 局</p>
@@ -13243,7 +14566,7 @@ function assistTable(view,pack){
   }
   p.choices=p.offer
   p.offers=view.rules.build==='draft'?[...p.picks.map(()=>[]),p.offer]:p.offer
-  if(view.phase==='journey'){
+  if(view.phase==='journey'&&p.visit){
     const v=p.visit
     // Respect the player's current route and any choices already made.
     p.bot=true
@@ -13292,7 +14615,8 @@ function assistPlan(view,selected=-1,pack=activePack,visible){
     const o=journeyTarget(p.visit)
     return {act:'target',index:a.index,remove:o.special==='remove'}
   }
-  if(g.phase==='journey'){
+  if(a.type==='drop-vial')return {act:'ask-drop',index:a.index,remove:true}
+  if(g.phase==='journey'&&p.visit){
     const v=p.visit,o=v.options[a.type==='pick'?a.index:v.basket[0]]
     if(a.type==='road-target'||a.type==='road-pick'&&v.side?.options[a.index].special==='remove')
       return {act:a.type,index:a.index,remove:true}
@@ -14298,7 +15622,7 @@ function show(id){
       break
     case 'settings':layers.innerHTML=popup('游戏设置',settings(prefs));break
     case 'guide':layers.innerHTML=popup('玩法指南',guide(onPages),'medium guide-dialog');break
-    case 'codex':layers.innerHTML=popup('卡牌图鉴 · '+catalogCount()+' 种',codex(page,bookFilter),'big');break
+    case 'codex':layers.innerHTML=popup(page===-2&&activePack.handbook?'遗物图鉴 · '+Object.keys(relics).length+' 件':'卡牌图鉴 · '+catalogCount()+' 种',codex(page,bookFilter),'big');break
     case 'starter':layers.innerHTML=popup(suit(form.seats[form.me].school)+' · 起始牌组',gallery(startingDeck(form.rules,activePack,form.seats[form.me].school)),'big');break
     case 'vial-aim':{
       if(game.phase!=='play'||vialAim.epoch!==game.epoch||vialAim.rev!==p.rev||p.lock)return close()
@@ -14668,7 +15992,7 @@ function clickAction(el){
       break
     }
     case 'take-vial':case 'leave-vial':case 'skip':command({type:act});break
-    case 'road-pick':case 'road-target':
+    case 'prize':case 'road-pick':case 'road-target':
     case 'pass-tier':case 'reveal':case 'reroll':case 'target':case 'pick':case 'remove':command({type:act,index:i});break
     case 'resolve-card':command({type:'select',index:i});break
     case 'reserve':
@@ -15112,6 +16436,18 @@ function filterGuide(input){
 }
 document.addEventListener('input',e=>{
   if(e.target.id==='guide-search')filterGuide(e.target)
+  if(e.target.id==='relic-search'||e.target.id==='relic-source'){
+    const term=layers.querySelector('#relic-search').value.trim().toLowerCase()
+    const filter=layers.querySelector('#relic-source').value
+    let count=0
+    for(const row of layers.querySelectorAll('.relic-library .relic')){
+      const source=row.dataset.source
+      row.hidden=!!(filter&&(filter==='road'?source==='store':filter!==source))||!row.textContent.toLowerCase().includes(term)
+      if(!row.hidden)count++
+    }
+    layers.querySelector('#relic-count').textContent=count+' 件'
+    layers.querySelector('#relic-none').hidden=!!count
+  }
   if(e.target.id==='card-search')changeIndex('input',e.target.value)
   if(e.target.id==='choice-search')filterChoices(e.target.value)
   if(e.target.id==='pile-search'&&isPile(pop)){
