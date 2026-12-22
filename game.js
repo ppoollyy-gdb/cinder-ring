@@ -11698,6 +11698,20 @@ function botEnd(g,p,level=p.level,plan){
   }
   return end
 }
+function bottleTarget(g,p,vial,danger=preview(g,p)){
+  const hit=vial.hit
+  const score=t=>{
+    if(hit.weak||hit.beetle){
+      const packets=hit.beetle?[...danger.inbound,...danger.next]:danger.inbound
+      const pressure=packets.reduce((n,m)=>m.from===t.id&&isAttackPacket(g,m)?n+packetDamage(p,m):n,0)
+      const covered=hit.weak&&t.weak?8:hit.beetle?Math.min(hit.beetle,t.kit?.beetle||0)*2:0
+      return pressure+Math.max(0,t.power)*2-covered
+    }
+    return (g.focus?.[p.team]===t.id?12:0)+(hit.dmg&&t.hp<=hit.dmg?50:0)-t.hp+(hit.doom?t.kit?.doom||0:0)
+  }
+  return enemies(g,p).sort((a,b)=>score(b)-score(a))[0]
+}
+
 // The human advisor can constrain the first move to the card being aimed.
 // Keep all speculative choices separate from the executable bot action.
 function botAction(g,id,override,hint) {
@@ -11730,13 +11744,7 @@ function botAction(g,id,override,hint) {
     if(index!==-1){
       const vial=travelGoods[p.trip.potions[index]]
       if(!vial?.enemy)return {type:'drink',index}
-      const hit=vial.hit
-      const score=t=>{
-        const pressure=danger.inbound?.filter(m=>m.from===t.id).reduce((n,m)=>n+(m.dmg||0),0)||0
-        if(hit.weak||hit.beetle)return pressure+Math.max(0,t.power)*2-(hit.weak&&t.weak?8:0)
-        return (g.focus?.[p.team]===t.id?12:0)+(hit.dmg&&t.hp<=hit.dmg?50:0)-t.hp+(hit.doom?t.kit?.doom||0:0)
-      }
-      const target=enemies(g,p).sort((a,b)=>score(b)-score(a))[0]
+      const target=bottleTarget(g,p,vial,danger)
       if(target)return {type:'drink',index,to:target.id}
     }
   }
@@ -14735,6 +14743,7 @@ function createWebRoom(Peer){
 
 
 
+
 // Work solely from the same projection used by the board. In particular,
 // never consult the solo game's seed, draw order, undo stack or hidden moves.
 function assistTable(view,pack){
@@ -14759,6 +14768,16 @@ function assistTable(view,pack){
     }
   }
   return {...view,players,seed:1,catalog:pack,undo:players.map(()=>[]),focus:{[p.team]:view.focus}}
+}
+
+// Choosing a bottle fixes the item. Recommend a target even when the general
+// advisor would use another bottle or play a card first.
+function assistVialTarget(view,index,pack=activePack){
+  const me=view.players[view.me]
+  const vial=travelGoods[me.trip?.potions[index]]
+  if(view.phase!=='play'||me.bot||!isActive(view,me)||me.owing||hasChoice(me)||!vial?.enemy)return null
+  const g=assistTable(view,pack)
+  return bottleTarget(g,g.players[g.me],vial)?.id??null
 }
 
 // Output describes UI controls only. There is no dispatch or confirmation here.
@@ -15818,8 +15837,13 @@ function show(id){
       if(game.phase!=='play'||vialAim.epoch!==game.epoch||vialAim.rev!==p.rev||p.lock)return close()
       const item=travelGoods[p.trip.potions[vialAim.index]]
       const foes=game.players.filter(t=>t.hp>0&&t.team!==p.team)
+      const recommended=prefs.assist?assistVialTarget(game,vialAim.index):null
       layers.innerHTML=popup(item.name+' · 选择目标',`<p>${esc(item.text)}</p>`+
-        foes.map(t=>btn('throw-vial',esc(t.name)+' · '+t.hp+' / '+t.max,'secondary wide',`data-i="${t.id}"`)).join('')+primary('close','取消'))
+        foes.map(t=>{
+          const hint=t.id===recommended
+          const label=esc(t.name)+' · '+t.hp+' / '+t.max
+          return btn('throw-vial',label+(hint?' · 推荐':''),'secondary wide',`data-i="${t.id}"`+(hint?' data-assist="main"':''))
+        }).join('')+primary('close','取消'))
       break
     }
     case 'foul-warning':
