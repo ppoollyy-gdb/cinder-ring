@@ -6776,7 +6776,9 @@ function impact(g,p,inbound,shield,penalty,packetDamage){
       }
       const intercepted=m.pure?0:Math.min(wuppy,damage)
       wuppy-=intercepted;result.wuppy+=intercepted
-      const absorb=m.pure?0:Math.min(pet,damage-intercepted)
+      // Pure hits (such as orbs) still deal damage. Poison, direct HP loss
+      // and Doom resolve separately below without consuming Osty.
+      const absorb=Math.min(pet,damage-intercepted)
       pet-=absorb;result.pet+=absorb
       let net=damage-intercepted-absorb
       if(net&&result.buffer>0){result.buffer--;net=0}
@@ -13015,7 +13017,7 @@ function kitPanel(g,p){
     ${pending.length?'<p><b>跨回合待触发</b>　'+pending.join(' · ')+'</p>':''}
     ${p.trip?gearList(p):''}
     ${k.stuck.map(a=>'<p>箭矢在 '+esc(g.players[a.to].name)+' 身上，再命中 '+a.left+' 次收回。</p>').join('')}
-    ${k.role==='necro'||k.osty?'<p>奥斯提生命 '+k.osty+' / '+k.ostyMax+'，先于本体承受穿透格挡的攻击。</p>':''}
+    ${k.role==='necro'||k.osty?'<p>奥斯提生命 '+k.osty+' / '+k.ostyMax+'，替本体承受穿过格挡的伤害（含充能球）。毒、灾厄和直接失血绕过奥斯提。</p>':''}
     ${active.length?'<p><b>已生效的能力</b>　'+active.map(([name,value])=>esc(name)+(value>1?' × '+value:'')).join(' · ')+'</p>':''}
   </section>`
 }
